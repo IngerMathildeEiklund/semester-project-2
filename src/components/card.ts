@@ -2,8 +2,6 @@ import type { Listing, Bid, SellerProfile } from "../utils/types";
 import { getIdByParams, getLoggedInUser, transformDate } from "../utils/helpers";
 import {  editListingFormPopUp } from "./updateListingModal";
 import { buildDeleteListingModal } from "./deleteListing";
-import { toastNotification } from "../messages/toastnotifications";
-import { getErrorMessage } from "../error/apiError";
 
 export const NO_IMAGE = "../src/assets/io-images-photo-1103595_640.png";
 const CURRENCY = '$';

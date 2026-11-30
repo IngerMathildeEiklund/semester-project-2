@@ -17,7 +17,7 @@ type RegisterFormElements = HTMLFormControlsCollection & {
   bannerAlt: HTMLInputElement;
 };
 
-type FieldError = {
+export type FieldError = {
   inputId: string;
   errorId: string;
   message: string;
@@ -30,7 +30,7 @@ const registrationForm = document.getElementById(
 const submitBTN = document.getElementById("submit-button") as HTMLButtonElement;
 const statusText = document.getElementById('registration-status') as HTMLParagraphElement;
 
-const isValidImage = (value: string) => 
+export const isValidImage = (value: string) => 
   new Promise<boolean>((resolve) => {
     try {
       const { protocol } = new URL(value);
@@ -94,7 +94,13 @@ registrationForm?.addEventListener("submit", async (event) => {
 
   const bannerUrl = elements.bannerUrl.value.trim();
   const bannerAlt = elements.bannerAlt.value.trim();
-
+    
+  const resetSubmit = () => {
+        submitBTN.disabled = false;
+        submitBTN.removeAttribute('aria-disabled');
+        submitBTN.textContent = 'Save changes';
+        statusText.textContent = '';
+    }
   const formData: RegisterData = {
     name: elements.name.value.trim(),
     email: elements.email.value.trim().toLowerCase(),
@@ -206,9 +212,7 @@ registrationForm?.addEventListener("submit", async (event) => {
   }
 
   if (errors.length > 0) {
-    submitBTN?.setAttribute('aria-disabled', "false");
-    submitBTN.textContent = 'Sign up';
-    statusText.textContent = '';
+    resetSubmit();
     showFieldErrors(errors);
     toastNotification("Please fix the highlighted fields", "warning");
     return;

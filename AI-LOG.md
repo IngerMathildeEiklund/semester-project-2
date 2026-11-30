@@ -151,3 +151,12 @@ Changes made: Added createPaginatedList which builds one reusable paginated list
 Prompt: I can't get the fetch function for getting all the listings the user has bid on to work, what am I missing?
 
 Changes made: Because the function returns an array of bids the user has made, with nested listings without `_count`, using createCard won't work. The fix was to fetch again after listing id so it includes the bid data and that fetch returns listings in the ListingResponse shape with pagination meta, making it possible to use the createCard function on it.
+
+
+30.11.2026 11:34 
+
+Prompt: When I update my profile, on refresh the changes have been applied, but opening the modal again the bio is empty. What is going wrong here?
+
+Changes made: My way of getting the logged in profile uses stale data from when the user logs in, when updating the data it will be different from what was there on login. Fetched the user again to get updated data. 
+
+

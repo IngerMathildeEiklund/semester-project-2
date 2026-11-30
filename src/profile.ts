@@ -17,6 +17,7 @@ import { createCard } from "./components/card";
 import { formatCurrency } from "./components/card";
 import { getLoggedInUser } from "./utils/helpers";
 import type { ListingQueryOneUser } from "./utils/types";
+import { logOut } from "./api/auth";
 import { ALL_LISTINGS_URL } from ".";
 import { updateProfileFormModal } from "./components/editProfile";
 export const ALL_PROFILES_URL = "/auction/profiles";
@@ -67,7 +68,6 @@ export async function fetchAllListingsUserHasBidOn({
   const response = await get<BidOnResponse>(
     `${ALL_PROFILES_URL}/${encodeURIComponent(name)}/bids?${params.toString()}`,
   );
-  console.log(response?.data);
   if (!response?.data) {
     throw new Error("Failed to get listings");
   }
@@ -208,7 +208,8 @@ export async function getOneProfile(
   if (!container) return;
   container.innerHTML = "";
 
-  const name = getNameByParams();
+  const name = getNameByParams() ?? getLoggedInUser()?.name;
+
   if (!name) return;
   try {
     const response = await fetchProfileByName(name);
@@ -238,6 +239,9 @@ export function renderOneProfile(profile: OneProfile): HTMLElement {
         updateProfileFormModal();
     })
     const logOutBTN = document.createElement("button");
+    logOutBTN.addEventListener('click', () => {
+      logOut();
+    })
     editProfileBTN.id = "edit-profile-btn";
     logOutBTN.id = "logout-btn";
     editProfileBTN.textContent = "Edit profile";
@@ -325,6 +329,10 @@ function changeHeaderText(profile: OneProfile): void {
   ownListingsHeader.textContent = `${profile.name}'s listings`;
   bidOnListingsHeader.textContent = `Listings ${profile.name} has bid on`;
   listingsWonHeader.textContent = `Listings ${profile.name} has won`;
+}
+
+export async function reRenderProfilePage(): Promise<void>{
+  return getOneProfile();
 }
 
 getOneProfile();
