@@ -15,11 +15,13 @@ export function createImageField(
         <label for="${id}-url">Image url</label>
         <p id="${id}-url-hint" class="text-sm">Get correct image format by right clicking an image and selecting "Copy image address"</p>
         <input class="input" id="${id}-url" type="url" aria-describedby="${id}-url-hint" name="imageUrl">
+        <p id="${id}-url-error" class="text-sm text-red-800"></p>
         
 
         <label for="${id}-alt">Image description</label>
           <p id="${id}-alt-hint" class="text-sm">Describe your image</p>
         <input class="input" id="${id}-alt" aria-describedby="${id}-alt-hint" type="text" name="imageAlt">
+        <p id="${id}-alt-error" class="text-sm text-red-800"></p>
       
         <button type="button" class="btn-secondary delete-image-btn">Remove image</button>
         `;
@@ -68,7 +70,7 @@ export function setupImageFields(
     field.remove();
     renumberImageFields(container);
 
-    const urlInputs = container.querySelectorAll<HTMLInputElement>('input[name="imageUrl]"');
+    const urlInputs = container.querySelectorAll<HTMLInputElement>('input[name="imageUrl"]');
     const nextToFocus = urlInputs[index] ?? urlInputs[index - 1] ?? addButton;
     nextToFocus.focus();
     announceChange(`Image removed. ${urlInputs.length} left.`);

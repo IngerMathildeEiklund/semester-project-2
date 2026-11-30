@@ -13,6 +13,8 @@ import { getErrorMessage } from "../error/apiError";
 import { setupImageFields } from "../utils/imageFields";
 import { collectListingMedia } from "../utils/imageFields";
 import { reRenderOneListing } from "../listing";
+import type { FieldError } from "../register";
+import { validateImageFields } from "../createListing";
 
 export async function editListing(
   listingId: string,
@@ -37,6 +39,30 @@ export function escapeHTML(text: string): string {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
 }
+
+/*   
+const errors: FieldError[] = [];
+
+function clearFieldErrors() {
+  for (const { inputId, errorId } of FIELDS) {
+    document.getElementById(inputId)?.setAttribute("aria-invalid", "false");
+    const errorEl = document.getElementById(errorId);
+    if (errorEl) errorEl.textContent = "";
+  }
+}
+
+function showFieldErrors(errors: FieldError[]) {
+  for (const { inputId, errorId, message } of errors) {
+    document.getElementById(inputId)?.setAttribute("aria-invalid", "true");
+    const errorEl = document.getElementById(errorId);
+    if (errorEl && !errorEl.textContent) errorEl.textContent = message;
+  }
+  const firstError = document.getElementById(
+    errors[0].inputId,
+  ) as HTMLInputElement | null;
+  firstError?.focus();
+}
+ */
 
 export async function editListingFormPopUp() {
 
@@ -129,11 +155,13 @@ function buildEditListingForm(listing: Listing) {
         <label for="listing-description"> Description </label>
         <p id="description-hint" class="text-sm"> Add a description about what you're selling up to 260 characters </p>
         <textarea class="input" id="listing-description" maxlength="260" aria-describedby="description-hint" name="description">${escapeHTML(listing.description ?? "")}</textarea>
+        <p id="title-error" class="text-red-800 text-sm" aria-live="polite"></p>
 
         <label for="listing-tags">Tags</label>
         <p id="tags-hint" class="text-sm">Add tags separated with commas, eg "train, collectible" </p>
         <input class="input" id="listing-tags" aria-describedby="tags-hint" name="tags" type="text" value="${escapeHTML(listing.tags?.join(", ") ?? "")}" maxlength="24">
-        
+        <p id="title-error" class="text-red-800 text-sm" aria-live="polite"></p>
+        <p id="avatar-banner-url-hint" class="text-blue-950 bg-blue-100 border-blue-960 border rounded-2xl p-4 mb-2 mt-2"><b>Hint! </b>Get an accessible image url and banner url by right clicking an image and selecting "copy image address" </p>
         <div id="images-container" class="flex flex-col"></div>
         <p id="image-status" class="sr-only" role="status"></p>
         <button class="btn" id="add-image-btn" type="button">Add image</button>

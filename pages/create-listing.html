@@ -9,14 +9,13 @@
 <body>
 <a class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-2 focus:underline" href="#main"> Skip to content</a>
 <main id="main" tabindex="-1" class="container mx-auto flex flex-col p-2">
-    <h1> Create a new listing </h1>
+    <h1 class="text-2xl mb-4"> Create a new listing </h1>
     <div id="successful-listing" class="hidden p-4 bg-green-300 border rounded-2xl border-b-green-600 items-center justify-center" aria-live="polite" role="status">
         <p class="text-green-900"> Listing successfully created </p>
         <a href="" class="text-green-900"> Click here to view the newly created listing </a>
-
     </div>
     <form id="create-listing-form" class="flex flex-col" novalidate>
-
+        <p id="status" role="status" class="sr-only"></p>
         <label for="listing-title"> Title (required) </label>
         <p id="title-hint" class="text-sm">Add a descriptive title up to 160 characters </p>
         <input class="input" id="listing-title" aria-describedby="title-error title-hint" name="title" type="text" maxlength="160" required>
@@ -25,11 +24,13 @@
         <label for="listing-description"> Description </label>
         <p id="description-hint" class="text-sm"> Add a description about what you're selling </p>
         <textarea class="input" id="listing-description" aria-describedby="description-hint" maxlength="260" name="description" type="text"></textarea>
+        <p id="description-error" class="text-red-800 text-sm" aria-live="polite"></p>
 
         <label for="listing-tags">Tags</label>
         <p id="tags-hint" class="text-sm">Add tags separated with commas, eg "train, collectible" </p>
         <input class="input" id="listing-tags" aria-describedby="tags-hint" name="tags" type="text" maxlength="24">
-        
+        <p id="tags-error" class="text-red-800 text-sm" aria-live="polite"></p>
+<p id="avatar-banner-url-hint" class="text-blue-950 bg-blue-100 border-blue-960 border rounded-2xl p-4 mb-2 mt-2"><b>Hint! </b>Get an accessible image url and banner url by right clicking an image and selecting "copy image address" </p>
         <div id="images-container" class="flex flex-col"></div>
         <p id="image-status" class="sr-only" role="status"></p>
         <button class="btn" id="add-image-btn" type="button">Add image</button>

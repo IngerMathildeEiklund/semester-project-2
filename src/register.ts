@@ -59,7 +59,7 @@ const FIELDS: { inputId: string; errorId: string }[] = [
   { inputId: "banner-alt", errorId: "registration-banner-alt-error" },
 ];
 
-function clearFieldErrors() {
+export function clearFieldErrors() {
   for (const { inputId, errorId } of FIELDS) {
     document.getElementById(inputId)?.setAttribute("aria-invalid", "false");
     const errorEl = document.getElementById(errorId);
@@ -67,7 +67,7 @@ function clearFieldErrors() {
   }
 }
 
-function showFieldErrors(errors: FieldError[]) {
+export function showFieldErrors(errors: FieldError[]) {
   for (const { inputId, errorId, message } of errors) {
     document.getElementById(inputId)?.setAttribute("aria-invalid", "true");
     const errorEl = document.getElementById(errorId);
