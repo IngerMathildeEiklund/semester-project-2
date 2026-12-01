@@ -124,7 +124,6 @@ export function createSellerInfo(seller: SellerProfile): HTMLElement {
   const sellerName = document.createElement('p');
   sellerName.textContent = seller.name;
   const currentUser = getLoggedInUser();
-  console.log(currentUser);
 
   if (currentUser && currentUser.name === seller.name) {
     const editBTN = document.createElement('button');
@@ -201,10 +200,6 @@ const now = new Date();
     cardImage.onerror = null;
     cardImage.src = NO_IMAGE;
   };
-/*     const currentUser = getLoggedInUser();
-  if (listing?.seller?.name === currentUser?.name){
-  } */
-
 
     card.append(detailed ? createImageGallery(listing.media, listing.title): cardImage);
 

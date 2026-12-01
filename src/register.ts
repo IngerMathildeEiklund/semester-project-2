@@ -2,8 +2,7 @@ import { registerUser } from "./api/auth";
 import { ApiError, getErrorMessage } from "./error/apiError";
 import { toastNotification } from "./messages/toastnotifications";
 import { storage } from "./storage/storage";
-import { isValidImage } from "./utils/helpers";
-import {showFieldErrors, clearFieldErrors} from "./utils/helpers";
+import { isValidImage, showFieldErrors, clearFieldErrors  } from "./utils/helpers";
 import type { RegisterData, FieldError } from "./utils/types";
 
 type RegisterFormElements = HTMLFormControlsCollection & {

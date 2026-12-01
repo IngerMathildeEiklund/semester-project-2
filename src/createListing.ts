@@ -4,15 +4,12 @@ import type {
   CreateNewListingFormElements,
   CreateListing,
   CreateListingResponse,
-  Media,
+  Media, FieldError
 } from "./utils/types";
 import { ALL_LISTINGS_URL } from "./index";
 import { getErrorMessage } from "./error/apiError";
 import { collectListingMedia, setupImageFields } from "./utils/imageFields";
-import type { FieldError } from "./utils/types";
-import { showFieldErrors } from "./utils/helpers";
-import { clearFieldErrorsSeveralImages } from "./utils/helpers";
-import { validateImageFields } from "./utils/helpers";
+import { showFieldErrors, clearFieldErrorsSeveralImages, validateImageFields } from "./utils/helpers";
 
 async function createNewListing(
   title: string,
@@ -58,6 +55,9 @@ const createListingForm = document.getElementById(
   const addImageBTN = document.getElementById(
     "add-image-btn",
   ) as HTMLButtonElement;
+const statusText = document.getElementById(
+    "status",
+  ) as HTMLParagraphElement;
 
 setupImageFields(addImageBTN, imagesContainer);
 
@@ -67,6 +67,13 @@ createListingForm?.addEventListener("submit", async (event) => {
   clearFieldErrorsSeveralImages(createListingForm);
 
   const elements = createListingForm.elements as CreateNewListingFormElements;
+
+      const resetSubmit = () => {
+    submitFormBTN.disabled = false;
+    submitFormBTN.removeAttribute("aria-disabled");
+    submitFormBTN.textContent = "Save changes";
+    statusText.textContent = "";
+  };
 
   const formData: CreateListing = {
     title: elements.title.value.trim(),
@@ -97,16 +104,18 @@ createListingForm?.addEventListener("submit", async (event) => {
       message: "Listing must have a set expiration date",
     });
   }
+      if (formData.media && formData.media.length > 0) {
+      statusText.textContent = "Validating images...";
+      submitFormBTN.textContent = "Validating images...";
+    }
   errors.push(...(await validateImageFields(imagesContainer)));
 
   if (errors.length > 0) {
+    resetSubmit();
     showFieldErrors(errors);
     toastNotification("Please fix the highlighted fields", "error");
-    submitFormBTN.disabled = false;
-    createListingForm.removeAttribute("aria-busy");
     return;
   }
-
   submitFormBTN.disabled = true;
   createListingForm.setAttribute("aria-busy", "true");
   try {
@@ -126,8 +135,6 @@ createListingForm?.addEventListener("submit", async (event) => {
   } catch (error) {
     toastNotification(getErrorMessage(error), "error");
   } finally {
-    submitFormBTN.disabled = false;
-    submitFormBTN.textContent = "Create listing";
-    createListingForm.removeAttribute("aria-busy");
+    resetSubmit();
   }
 });

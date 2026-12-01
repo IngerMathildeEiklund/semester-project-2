@@ -23,22 +23,24 @@
 
         <label for="listing-description"> Description </label>
         <p id="description-hint" class="text-sm"> Add a description about what you're selling </p>
-        <textarea class="input" id="listing-description" aria-describedby="description-hint" maxlength="260" name="description" type="text"></textarea>
+        <textarea class="input" id="listing-description" aria-describedby="description-hint description-error" maxlength="260" name="description" type="text"></textarea>
         <p id="description-error" class="text-red-800 text-sm" aria-live="polite"></p>
 
         <label for="listing-tags">Tags</label>
         <p id="tags-hint" class="text-sm">Add tags separated with commas, eg "train, collectible" </p>
-        <input class="input" id="listing-tags" aria-describedby="tags-hint" name="tags" type="text" maxlength="24">
+        <input class="input" id="listing-tags" aria-describedby="tags-hint tags-error" name="tags" type="text" maxlength="24">
         <p id="tags-error" class="text-red-800 text-sm" aria-live="polite"></p>
-<p id="avatar-banner-url-hint" class="text-blue-950 bg-blue-100 border-blue-960 border rounded-2xl p-4 mb-2 mt-2"><b>Hint! </b>Get an accessible image url and banner url by right clicking an image and selecting "copy image address" </p>
+
+        <p id="avatar-banner-url-hint" class="text-blue-950 bg-blue-100 border-blue-960 border rounded-2xl p-4 mb-2 mt-2"><b>Hint!</b>Get an accessible image url and banner url by right clicking an image and selecting "copy image address" </p>
         <div id="images-container" class="flex flex-col"></div>
         <p id="image-status" class="sr-only" role="status"></p>
         <button class="btn" id="add-image-btn" type="button">Add image</button>
 
         <label for="listing-endtime"> Expiration (required) </label>
         <p id="endtime-hint" class="text-sm"> Select date and time the listing ends</p>
-        <input class="input" type="datetime-local" name="endsAt" id="listing-endtime" required aria-describedby="endtime-error endtime-hint" value="">
+        <input class="input" type="datetime-local" name="endsAt" id="listing-endtime"  aria-describedby="endtime-error endtime-hint" value="" required>
         <p id="endtime-error" class="text-red-800 text-sm" aria-live="polite"></p>
+        <p id="status" role="status" aria-live="polite" class="text-sm"></p>
 
         <div class="flex flex-row gap-4 items-center justify-center mt-8"> 
             <a href="./index.html">Return to homepage </a>

@@ -1,8 +1,6 @@
-import type { UserProfile } from "./types";
-import { GUEST_PROFILE } from "./types";
+import type { UserProfile, FieldError, FieldReference } from "../utils/types";
+import { GUEST_PROFILE } from "../utils/types";
 import { storage } from "../storage/storage";
-import type { FieldError } from "../utils/types";
-import type { FieldReference } from "../utils/types";
 
 export function getIdByParams(): string | undefined {
   const urlParams = new URLSearchParams(window.location.search);

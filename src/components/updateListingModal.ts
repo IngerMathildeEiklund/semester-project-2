@@ -3,21 +3,14 @@ import type {
   UpdateListing,
   ListingResponse,
   Listing,
-  UpdateListingFormElements,
+  UpdateListingFormElements, FieldError
 } from "../utils/types";
 import { ALL_LISTINGS_URL } from "..";
-import { getIdByParams } from "../utils/helpers";
-import { fetchOneListing } from "../listing";
+import { getIdByParams, validateImageFields,showFieldErrors, clearFieldErrorsSeveralImages  } from "../utils/helpers";
+import { fetchOneListing, reRenderOneListing  } from "../listing";
 import { toastNotification } from "../messages/toastnotifications";
 import { getErrorMessage } from "../error/apiError";
-import { setupImageFields } from "../utils/imageFields";
-import { collectListingMedia } from "../utils/imageFields";
-import { reRenderOneListing } from "../listing";
-import type { FieldError } from "../utils/types";
-import { validateImageFields } from "../utils/helpers";
-import {showFieldErrors} from "../utils/helpers";
-import {clearFieldErrorsSeveralImages} from "../utils/helpers";
-
+import { setupImageFields, collectListingMedia } from "../utils/imageFields";
 
 export async function editListing(
   listingId: string,
@@ -74,6 +67,7 @@ const cancelBTN = modal.querySelector('#cancel-btn') as HTMLButtonElement;
 const addImageBTN = modal.querySelector('#add-image-btn') as HTMLButtonElement;
 const imagesContainer = modal.querySelector('#images-container') as HTMLDivElement;
 const submitBTN = modal.querySelector('#save-changes-btn') as HTMLButtonElement;
+const statusText = modal.querySelector('#status') as HTMLParagraphElement;
 
   setupImageFields(addImageBTN, imagesContainer, listing.media)
 
@@ -82,6 +76,15 @@ const submitBTN = modal.querySelector('#save-changes-btn') as HTMLButtonElement;
     event.preventDefault();
     clearFieldErrorsSeveralImages(editlistingForm);
     const elements = editlistingForm.elements as UpdateListingFormElements;
+
+      const resetSubmit = () => {
+    submitBTN.disabled = false;
+    submitBTN.removeAttribute("aria-disabled");
+    submitBTN.textContent = "Save changes";
+    statusText.textContent = "";
+  };
+    submitBTN.disabled = true;
+  submitBTN.setAttribute("aria-disabled", "true");
 
     const updatedFormData: UpdateListing = {
         title: elements.title.value.trim(),
@@ -98,9 +101,14 @@ const submitBTN = modal.querySelector('#save-changes-btn') as HTMLButtonElement;
         message: 'Listing must contain a title',
       });
     }
-    errors.push(...(await validateImageFields(imagesContainer)));
+    if (updatedFormData.media && updatedFormData.media.length > 0) {
+      statusText.textContent = "Validating images...";
+      submitBTN.textContent = "Validating images...";
+    }
+    errors.push(...(await validateImageFields(imagesContainer))); 
 
     if (errors.length > 0) {
+      resetSubmit();
       showFieldErrors(errors);
       toastNotification('Please fix the highlighted fields', 'warning');
       return;
@@ -116,8 +124,7 @@ const submitBTN = modal.querySelector('#save-changes-btn') as HTMLButtonElement;
     }catch(error) {
         toastNotification(getErrorMessage(error), 'error');
     }finally{
-      submitBTN.disabled = false;
-      submitBTN.removeAttribute('aria-busy');
+      resetSubmit();
     }
   });
 
@@ -132,7 +139,6 @@ function buildEditListingForm(listing: Listing) {
   return `
     <p class="text-2xl"> Update listing </p>
         <form id="update-listing-form" class="flex flex-col" novalidate>
-        
         <label for="listing-title"> Title</label>
         <p id="title-hint" class="text-sm">Add a descriptive title up to 160 characters </p>
         <input class="input" id="listing-title" aria-describedby="title-error title-hint" name="title" type="text" value="${escapeHTML(listing.title)}" maxlength="160" required>
@@ -140,18 +146,19 @@ function buildEditListingForm(listing: Listing) {
 
         <label for="listing-description"> Description </label>
         <p id="description-hint" class="text-sm"> Add a description about what you're selling up to 260 characters </p>
-        <textarea class="input" id="listing-description" maxlength="260" aria-describedby="description-hint" name="description">${escapeHTML(listing.description ?? "")}</textarea>
-        <p id="title-error" class="text-red-800 text-sm" aria-live="polite"></p>
+        <textarea class="input" id="listing-description" maxlength="260" aria-describedby="description-hint description-error" name="description">${escapeHTML(listing.description ?? "")}</textarea>
+        <p id="description-error" class="text-red-800 text-sm" aria-live="polite"></p>
 
         <label for="listing-tags">Tags</label>
         <p id="tags-hint" class="text-sm">Add tags separated with commas, eg "train, collectible" </p>
-        <input class="input" id="listing-tags" aria-describedby="tags-hint" name="tags" type="text" value="${escapeHTML(listing.tags?.join(", ") ?? "")}" maxlength="24">
-        <p id="title-error" class="text-red-800 text-sm" aria-live="polite"></p>
+        <input class="input" id="listing-tags" aria-describedby="tags-hint tags-error" name="tags" type="text" value="${escapeHTML(listing.tags?.join(", ") ?? "")}" maxlength="24">
+        <p id="tags-error" class="text-red-800 text-sm" aria-live="polite"></p>
+        
         <p id="avatar-banner-url-hint" class="text-blue-950 bg-blue-100 border-blue-960 border rounded-2xl p-4 mb-2 mt-2"><b>Hint! </b>Get an accessible image url and banner url by right clicking an image and selecting "copy image address" </p>
         <div id="images-container" class="flex flex-col"></div>
         <p id="image-status" class="sr-only" role="status"></p>
         <button class="btn" id="add-image-btn" type="button">Add image</button>
-
+        <p id="status" role="status" aria-live="polite" class="text-sm"></p>
         <div class="flex flex-row gap-4 items-center justify-center mt-8">
             <button id="cancel-btn" class="btn" type="button"> Cancel </button>
         <button id="save-changes-btn" class="btn" type="submit"> Save changes </button>

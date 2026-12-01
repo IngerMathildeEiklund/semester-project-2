@@ -8,6 +8,7 @@ export function toastNotification(message: string, type: MessageType): void {
   toastElement.setAttribute("role", type === 'error' ? 'alert' : 'status');
   toastElement.classList.add("toast", type);
   toastElement.textContent = message;
+  toastElement.classList.add('word-break');
 
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
