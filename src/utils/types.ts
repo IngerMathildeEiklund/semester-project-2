@@ -29,7 +29,17 @@ export type Credentials = {
 export type RegisterData = UserProfile &{
 password: string;
 }
-
+export interface RegisterFormElements extends HTMLFormControlsCollection {
+  name: HTMLInputElement;
+  email: HTMLInputElement;
+  password: HTMLInputElement;
+  confirmPassword: HTMLInputElement;
+  bio: HTMLTextAreaElement;
+  avatarUrl: HTMLInputElement;
+  avatarAlt: HTMLInputElement;
+  bannerUrl: HTMLInputElement;
+  bannerAlt: HTMLInputElement;
+};
 export type AuthResponse = {
   data: {
     accessToken: string;
@@ -103,6 +113,8 @@ export type ListingQuery = {
   limit?: number;
   includeSeller?: boolean;
   includeBids?: boolean;
+  sort?: string;
+  sortOrder?: string;
 }
 export type BidWithListing = Bid & { listing?: Listing};
 

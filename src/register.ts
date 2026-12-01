@@ -2,20 +2,16 @@ import { registerUser } from "./api/auth";
 import { ApiError, getErrorMessage } from "./error/apiError";
 import { toastNotification } from "./messages/toastnotifications";
 import { storage } from "./storage/storage";
-import { isValidImage, showFieldErrors, clearFieldErrors  } from "./utils/helpers";
-import type { RegisterData, FieldError } from "./utils/types";
-
-type RegisterFormElements = HTMLFormControlsCollection & {
-  name: HTMLInputElement;
-  email: HTMLInputElement;
-  password: HTMLInputElement;
-  confirmPassword: HTMLInputElement;
-  bio: HTMLInputElement;
-  avatarUrl: HTMLInputElement;
-  avatarAlt: HTMLInputElement;
-  bannerUrl: HTMLInputElement;
-  bannerAlt: HTMLInputElement;
-};
+import {
+  isValidImage,
+  showFieldErrors,
+  clearFieldErrors,
+} from "./utils/helpers";
+import type {
+  RegisterData,
+  FieldError,
+  RegisterFormElements,
+} from "./utils/types";
 
 const registrationForm = document.getElementById(
   "registration-form",

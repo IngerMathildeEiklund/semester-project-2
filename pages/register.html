@@ -14,32 +14,13 @@
       <section>
         <form
           id="registration-form" novalidate
-          class="flex flex-col justify-center gap-8 p-4 md:gap-16 md:p-9"
+          class="flex flex-col justify-center gap-6 p-4 md:gap-8 md:p-9"
         >
-          <div class="flex w-full flex-col gap-2 self-center md:w-96">
+          <div class="flex w-full flex-col gap-2 self-center">
             <label
               for="registration-username"
               class="flex flex-row items-center gap-2"
-              >Username<svg
-                xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="icon icon-tabler icons-tabler-outline icon-tabler-asterisk"
-              >
-                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                <path d="M12 12l8 -4.5" />
-                <path d="M12 12v9" />
-                <path d="M12 12l-8 -4.5" />
-                <path d="M12 12l8 4.5" />
-                <path d="M12 3v9" />
-                <path d="M12 12l-8 4.5" />
-              </svg>
+              >Username
             </label>
             <p id="registration-username-hint" class="text-sm" >Only letters, numbers and underscores are allowed</p>
             <input
@@ -54,31 +35,13 @@
             <p id="registration-username-error" class="text-red-800"></p>
             
           </div>
-          <div class="flex w-full flex-col gap-2 self-center md:w-96">
+          <div class="flex w-full flex-col gap-2 self-center">
             <label
               for="registration-email"
               class="flex flex-row items-center gap-2"
             >
               Email
-              <svg
-                xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="icon icon-tabler icons-tabler-outline icon-tabler-asterisk"
-              >
-                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                <path d="M12 12l8 -4.5" />
-                <path d="M12 12v9" />
-                <path d="M12 12l-8 -4.5" />
-                <path d="M12 12l8 4.5" />
-                <path d="M12 3v9" />
-                <path d="M12 12l-8 4.5" /></svg></label>
+              </label>
                 <p id="registration-email-hint" class="text-sm">Valid email format '@stud.noroff.no'</p>
             <input
               class="input mb-4"
@@ -91,31 +54,13 @@
             
             <p id="registration-email-error" class="text-red-800"></p>
           </div>
-          <div class="flex w-full flex-col gap-2 self-center md:w-96">
+          <div class="flex w-full flex-col gap-2 self-center">
             <label
               for="registration-password"
               class="flex flex-row items-center gap-2"
             >
               Password
-              <svg
-                xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="icon icon-tabler icons-tabler-outline icon-tabler-asterisk"
-              >
-                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                <path d="M12 12l8 -4.5" />
-                <path d="M12 12v9" />
-                <path d="M12 12l-8 -4.5" />
-                <path d="M12 12l8 4.5" />
-                <path d="M12 3v9" />
-                <path d="M12 12l-8 4.5" /></svg></label>
+              </label>
                 <p id="registration-password-hint" class="text-sm"> Minimum 8 characters </p>
             <input
               class="input mb-4"
@@ -128,31 +73,13 @@
             
             <p id="registration-password-error" class="text-red-800"></p>
           </div>
-          <div class="flex w-full flex-col gap-2 self-center md:w-96">
+          <div class="flex w-full flex-col gap-2 self-center">
             <label
               for="registration-password-repeat"
               class="flex flex-row items-center gap-2"
             >
               Repeat password
-              <svg
-                xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="icon icon-tabler icons-tabler-outline icon-tabler-asterisk"
-              >
-                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                <path d="M12 12l8 -4.5" />
-                <path d="M12 12v9" />
-                <path d="M12 12l-8 -4.5" />
-                <path d="M12 12l8 4.5" />
-                <path d="M12 3v9" />
-                <path d="M12 12l-8 4.5" /></svg></label>
+              </label>
                 <p id="registration-password-repeat-hint" class="text-sm"> Passwords must match </p>
                 
             <input
@@ -166,18 +93,13 @@
             
             <p id="registration-password-repeat-error" class="text-red-800"></p>
           </div>
-          <div class="flex w-full flex-col gap-2 self-center md:w-96">
-            <label for="bio">Bio</label>
-            <p id="registration-bio-hint" class="text-sm"> Bio character limit: 160</p>
-            <input class="input mb-4" maxlength="160" type="text" name="bio" id="bio" aria-describedby="registration-bio-hint registration-bio-error"/>
-            
-            <p id="registration-bio-error" class="text-red-800"></p>
-          </div>
-          <div class="flex w-full flex-col gap-2 self-center md:w-96">
-            <label for="register-image-url"> Add an avatar image </label>            
+          <p id="optional-fields-hint" class="text-green-950 bg-green-100 border-blue-960 border rounded-2xl p-4 mb-2 mt-2"><b>Optional fields</b> The following fields are optional and can be added at a later date from your profile page</p>
+
+          <p id="avatar-banner-url-hint" class="text-blue-950 bg-blue-100 border-blue-960 border rounded-2xl p-4 mb-2 mt-2"><b>Hint! </b>Get an accessible image url and banner url by right clicking an image and selecting "copy image address" </p>
+          <div class="flex w-full flex-col gap-2 self-center">
+            <label for="register-image-url">Avatar image</label>            
             <p id="registration-image-url-hint" class="text-sm">
-              Right click an image and select "copy image address" for proper
-              format.
+              Must be an accessible and valid url
             </p>
             <input
               type="url"
@@ -189,8 +111,8 @@
             <p id="registration-image-url-error" class="text-red-800"></p>
 
           </div>
-          <div class="flex w-full flex-col gap-2 self-center md:w-96">
-            <label for="register-image-alt"> Describe your avatar image </label>
+          <div class="flex w-full flex-col gap-2 self-center">
+            <label for="register-image-alt"> Describe your avatar image</label>
             <p id="registration-alt-hint" class="text-sm">Max 120 characters</p>
             <input
               type="text"
@@ -201,9 +123,9 @@
             />
             <p id="registration-image-alt-error" class="text-red-800"></p>
           </div>
-          <div class="flex w-full flex-col gap-2 self-center md:w-96">
-            <label for="banner"> Add a banner</label>
-            <p id="registration-banner-hint"> Must be accessible and valid url</p>
+          <div class="flex w-full flex-col gap-2 self-center">
+            <label for="banner">Banner image</label>
+            <p id="registration-banner-hint" class="text-sm"> Must be an accessible and valid url</p>
             <input
               class="input mb-4"
               aria-describedby="registration-banner-hint registration-banner-error"
@@ -213,8 +135,8 @@
             />
             <p id="registration-banner-error" class="text-red-800"></p>
           </div>
-          <div class="flex w-full flex-col gap-2 self-center md:w-96">
-            <label for="banner-alt"> Banner description</label>
+          <div class="flex w-full flex-col gap-2 self-center">
+            <label for="banner-alt">Describe your banner image</label>
             <p id="registration-banner-alt-hint" class="text-sm"> Max characters: 120</p>
             <input
               type="text"
@@ -224,6 +146,18 @@
               name="bannerAlt"
             />
             <p id="registration-banner-alt-error" class="text-red-800"></p>
+          </div>          <div class="flex w-full flex-col gap-2 self-center">
+            <label for="bio">Bio</label>
+            <p id="registration-bio-hint" class="text-sm"> Write something about yourself (max 160 characters)</p>
+            <textarea
+              class="input mb-4"
+              maxlength="160"
+              type="text"
+              name="bio"
+              id="bio"
+              aria-describedby="registration-bio-hint registration-bio-error"
+            ></textarea>
+            <p id="registration-bio-error" class="text-red-800"></p>
           </div>
           <p class="mb-4">
             Already have an account? Login

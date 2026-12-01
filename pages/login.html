@@ -14,7 +14,7 @@
       <section id="login-section">
         <form
           id="login-form"
-          class="flex flex-col justify-center gap-8 p-4 md:gap-16 md:p-9"
+          class="flex flex-col justify-center gap-6 p-4 md:gap-16 md:p-9"
         >
           <div class="flex w-full flex-col gap-2 self-center md:w-96">
             <label for="login-email-input"> Email address </label>
@@ -41,12 +41,14 @@
               required
             />
           </div>
-          <p class="text-center">
-            Don't have an account?
-            <a class="font-bold" href="/pages/register.html"> Register here</a>
-          </p>
           <button id="login-button" class="btn" type="submit">Login</button>
         </form>
+          <p class="text-center mb-4">
+            Don't have an account?</p>
+            <div class="flex flex-row justify-center items-center gap-4"> 
+            <button type="button" class="btn"><a href="/pages/register.html"> Register an account </a></button>
+          <button type="button" id="continue-as-guest-btn" class="btn">Continue as a guest</button>
+          </div>
       </section>
     </main>
     <script type="module" src="/src/login.ts"></script>
