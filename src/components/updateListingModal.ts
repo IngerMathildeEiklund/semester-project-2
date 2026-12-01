@@ -13,8 +13,11 @@ import { getErrorMessage } from "../error/apiError";
 import { setupImageFields } from "../utils/imageFields";
 import { collectListingMedia } from "../utils/imageFields";
 import { reRenderOneListing } from "../listing";
-import type { FieldError } from "../register";
-import { validateImageFields } from "../createListing";
+import type { FieldError } from "../utils/types";
+import { validateImageFields } from "../utils/helpers";
+import {showFieldErrors} from "../utils/helpers";
+import {clearFieldErrorsSeveralImages} from "../utils/helpers";
+
 
 export async function editListing(
   listingId: string,
@@ -39,30 +42,6 @@ export function escapeHTML(text: string): string {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
 }
-
-/*   
-const errors: FieldError[] = [];
-
-function clearFieldErrors() {
-  for (const { inputId, errorId } of FIELDS) {
-    document.getElementById(inputId)?.setAttribute("aria-invalid", "false");
-    const errorEl = document.getElementById(errorId);
-    if (errorEl) errorEl.textContent = "";
-  }
-}
-
-function showFieldErrors(errors: FieldError[]) {
-  for (const { inputId, errorId, message } of errors) {
-    document.getElementById(inputId)?.setAttribute("aria-invalid", "true");
-    const errorEl = document.getElementById(errorId);
-    if (errorEl && !errorEl.textContent) errorEl.textContent = message;
-  }
-  const firstError = document.getElementById(
-    errors[0].inputId,
-  ) as HTMLInputElement | null;
-  firstError?.focus();
-}
- */
 
 export async function editListingFormPopUp() {
 
@@ -101,6 +80,7 @@ const submitBTN = modal.querySelector('#save-changes-btn') as HTMLButtonElement;
   editlistingForm?.addEventListener("submit", async (event) => {
     
     event.preventDefault();
+    clearFieldErrorsSeveralImages(editlistingForm);
     const elements = editlistingForm.elements as UpdateListingFormElements;
 
     const updatedFormData: UpdateListing = {
@@ -109,23 +89,29 @@ const submitBTN = modal.querySelector('#save-changes-btn') as HTMLButtonElement;
         tags: elements.tags?.value.split(",").map((tag) => tag.trim()).filter((tag) => tag.length > 0),
         media: collectListingMedia(imagesContainer),
     }
+    const errors: FieldError[] = [];
+
     if (!updatedFormData.title) {
-      const titleInput = elements.title;
-      const titleError = modal.querySelector<HTMLParagraphElement>('#title-error')!;
-      titleError.textContent = `Listing requires a title`;
-      titleInput.setAttribute('aria-invalid', 'true');
-      titleInput.setAttribute('aria-describedby', 'title-error title-hint');
-      titleInput.focus();
-        toastNotification('Listing requires a title', 'error');
-        return;
+      errors.push({
+        inputId: "listing-title",
+        errorId: 'title-error',
+        message: 'Listing must contain a title',
+      });
+    }
+    errors.push(...(await validateImageFields(imagesContainer)));
+
+    if (errors.length > 0) {
+      showFieldErrors(errors);
+      toastNotification('Please fix the highlighted fields', 'warning');
+      return;
     }
     submitBTN.disabled = true;
     submitBTN.setAttribute('aria-busy', 'true');
     try {
         await editListing(listing.id, updatedFormData);
+        submitBTN.textContent = 'Saving changes...';
         reRenderOneListing();
         toastNotification('Listing successfully updated', 'success');
-        
         modal.close();
     }catch(error) {
         toastNotification(getErrorMessage(error), 'error');

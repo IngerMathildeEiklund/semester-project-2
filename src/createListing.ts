@@ -9,8 +9,10 @@ import type {
 import { ALL_LISTINGS_URL } from "./index";
 import { getErrorMessage } from "./error/apiError";
 import { collectListingMedia, setupImageFields } from "./utils/imageFields";
-import { isValidImage } from "./register";
-import type { FieldError } from "./register";
+import type { FieldError } from "./utils/types";
+import { showFieldErrors } from "./utils/helpers";
+import { clearFieldErrorsSeveralImages } from "./utils/helpers";
+import { validateImageFields } from "./utils/helpers";
 
 async function createNewListing(
   title: string,
@@ -39,99 +41,30 @@ async function createNewListing(
   return response;
 }
 
-export function showFieldErrors(errors: FieldError[]) {
-  for (const { inputId, errorId, message } of errors) {
-    document.getElementById(inputId)?.setAttribute("aria-invalid", "true");
-    const errorEl = document.getElementById(errorId);
-    if (errorEl && !errorEl.textContent) errorEl.textContent = message;
-  }
-  const firstError = document.getElementById(
-    errors[0].inputId,
-  ) as HTMLInputElement | null;
-  firstError?.focus();
-}
-
-export function clearFieldErrors(root: ParentNode = document): void {
-  root.querySelectorAll<HTMLElement>('[id$="-error"]').forEach((el) => {
-    el.textContent = "";
-  });
-  root.querySelectorAll<HTMLElement>('[aria-invalid="true"]').forEach((el) => {
-    el.setAttribute("aria-invalid", "false");
-  });
-}
-
-export async function validateImageFields(
-  container: HTMLElement,
-): Promise<FieldError[]> {
-  const fields = Array.from(
-    container.querySelectorAll<HTMLFieldSetElement>("[data-image-index]"),
-  );
-
-  const results = await Promise.all(
-    fields.map(async (field) => {
-      const urlInput = field.querySelector<HTMLInputElement>(
-        'input[name="imageUrl"]',
-      )!;
-      const altInput = field.querySelector<HTMLInputElement>(
-        'input[name="imageAlt"]',
-      )!;
-      const url = urlInput.value.trim();
-      const alt = altInput.value.trim();
-      const errors: FieldError[] = [];
-
-      if (url) {
-        if (!(await isValidImage(url))) {
-          errors.push({
-            inputId: urlInput.id,
-            errorId: `${urlInput.id}-error`,
-            message:
-              'Url is not a valid image, use "copy image address" to get correct format',
-          });
-        }
-        if (!alt) {
-          errors.push({
-            inputId: altInput.id,
-            errorId: `${altInput.id}-error`,
-            message: "Please describe your image",
-          });
-        }
-      } else if (alt) {
-        errors.push({
-          inputId: urlInput.id,
-          errorId: `${urlInput.id}-error`,
-          message: "You have provided an image description but no image URL",
-        });
-      }
-      return errors;
-    }),
-  );
-  return results.flat();
-}
-
 const createListingForm = document.getElementById(
   "create-listing-form",
 ) as HTMLFormElement;
+  const imagesContainer = document.getElementById(
+    "images-container",
+  ) as HTMLDivElement;
+  const successDiv = document.getElementById(
+    "successful-listing",
+  ) as HTMLDivElement;
+  const successLink = successDiv.querySelector("a") as HTMLAnchorElement;
 
+  const submitFormBTN = document.getElementById(
+    "create-listing-btn",
+  ) as HTMLButtonElement;
+  const addImageBTN = document.getElementById(
+    "add-image-btn",
+  ) as HTMLButtonElement;
 
-createListingForm?.addEventListener("submit", async (event) => {
-const imagesContainer = document.getElementById(
-  "images-container",
-) as HTMLDivElement;
-const successDiv = document.getElementById(
-  "successful-listing",
-) as HTMLDivElement;
-const successLink = successDiv.querySelector("a") as HTMLAnchorElement;
-
-const submitFormBTN = document.getElementById(
-  "create-listing-btn",
-) as HTMLButtonElement;
-const addImageBTN = document.getElementById(
-  "add-image-btn",
-) as HTMLButtonElement;
 setupImageFields(addImageBTN, imagesContainer);
 
+createListingForm?.addEventListener("submit", async (event) => {
+
   event.preventDefault();
-  clearFieldErrors(createListingForm);
+  clearFieldErrorsSeveralImages(createListingForm);
 
   const elements = createListingForm.elements as CreateNewListingFormElements;
 
@@ -157,25 +90,11 @@ setupImageFields(addImageBTN, imagesContainer);
       message: "Listing must contain a title",
     });
   }
-  if (formData.description!.length > 260) {
-    errors.push({
-      inputId: "listing-description",
-      errorId: "description-error",
-      message: "Description limit is 260 characters",
-    });
-  }
   if (!formData.endsAt) {
     errors.push({
       inputId: "listing-endtime",
       errorId: "endtime-error",
       message: "Listing must have a set expiration date",
-    });
-  }
-  if (formData.tags!.length > 24) {
-    errors.push({
-      inputId: "listing-tags",
-      errorId: "tags-error",
-      message: "Tags limit is 24 characters",
     });
   }
   errors.push(...(await validateImageFields(imagesContainer)));

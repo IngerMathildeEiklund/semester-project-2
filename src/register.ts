@@ -2,8 +2,9 @@ import { registerUser } from "./api/auth";
 import { ApiError, getErrorMessage } from "./error/apiError";
 import { toastNotification } from "./messages/toastnotifications";
 import { storage } from "./storage/storage";
-
-import type { RegisterData } from "./utils/types";
+import { isValidImage } from "./utils/helpers";
+import {showFieldErrors, clearFieldErrors} from "./utils/helpers";
+import type { RegisterData, FieldError } from "./utils/types";
 
 type RegisterFormElements = HTMLFormControlsCollection & {
   name: HTMLInputElement;
@@ -17,33 +18,15 @@ type RegisterFormElements = HTMLFormControlsCollection & {
   bannerAlt: HTMLInputElement;
 };
 
-export type FieldError = {
-  inputId: string;
-  errorId: string;
-  message: string;
-};
-
 const registrationForm = document.getElementById(
   "registration-form",
 ) as HTMLFormElement;
 
 const submitBTN = document.getElementById("submit-button") as HTMLButtonElement;
-const statusText = document.getElementById('registration-status') as HTMLParagraphElement;
+const statusText = document.getElementById(
+  "registration-status",
+) as HTMLParagraphElement;
 
-export const isValidImage = (value: string) => 
-  new Promise<boolean>((resolve) => {
-    try {
-      const { protocol } = new URL(value);
-      if (protocol !== "https:" && protocol !== "http:") return resolve(false);
-    }catch{
-      return resolve(false);
-    }
-    const img = new Image();
-    const timer = setTimeout(() => resolve(false), 8000);
-    img.onload = () => {clearTimeout(timer); resolve(true)};
-    img.onerror = () => {clearTimeout(timer); resolve(false)};
-    img.src = value;
-  })
 const FIELDS: { inputId: string; errorId: string }[] = [
   { inputId: "registration-username", errorId: "registration-username-error" },
   { inputId: "registration-email", errorId: "registration-email-error" },
@@ -59,48 +42,32 @@ const FIELDS: { inputId: string; errorId: string }[] = [
   { inputId: "banner-alt", errorId: "registration-banner-alt-error" },
 ];
 
-export function clearFieldErrors() {
-  for (const { inputId, errorId } of FIELDS) {
-    document.getElementById(inputId)?.setAttribute("aria-invalid", "false");
-    const errorEl = document.getElementById(errorId);
-    if (errorEl) errorEl.textContent = "";
-  }
-}
-
-export function showFieldErrors(errors: FieldError[]) {
-  for (const { inputId, errorId, message } of errors) {
-    document.getElementById(inputId)?.setAttribute("aria-invalid", "true");
-    const errorEl = document.getElementById(errorId);
-    if (errorEl && !errorEl.textContent) errorEl.textContent = message;
-  }
-  const firstError = document.getElementById(
-    errors[0].inputId,
-  ) as HTMLInputElement | null;
-  firstError?.focus();
-}
-
 registrationForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
-
-  if (submitBTN?.getAttribute("aria-disabled") === "true") return;
-  submitBTN.setAttribute('aria-disabled', 'true');
-
-  clearFieldErrors();
+  clearFieldErrors(FIELDS);
 
   const elements = registrationForm.elements as RegisterFormElements;
-
   const avatarUrl = elements.avatarUrl.value.trim();
   const avatarAlt = elements.avatarAlt.value.trim();
-
   const bannerUrl = elements.bannerUrl.value.trim();
   const bannerAlt = elements.bannerAlt.value.trim();
-    
+  const confirmPassword = elements.confirmPassword.value;
+
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@stud\.noroff\.no$/;
+  const usernamePattern = /^[a-zA-Z0-9_]+$/;
+
   const resetSubmit = () => {
-        submitBTN.disabled = false;
-        submitBTN.removeAttribute('aria-disabled');
-        submitBTN.textContent = 'Save changes';
-        statusText.textContent = '';
-    }
+    submitBTN.disabled = false;
+    submitBTN.removeAttribute("aria-disabled");
+    submitBTN.textContent = "Save changes";
+    statusText.textContent = "";
+  };
+
+  submitBTN.disabled = true;
+  submitBTN.setAttribute("aria-disabled", "true");
+
+  const errors: FieldError[] = [];
+
   const formData: RegisterData = {
     name: elements.name.value.trim(),
     email: elements.email.value.trim().toLowerCase(),
@@ -109,23 +76,16 @@ registrationForm?.addEventListener("submit", async (event) => {
     avatar: avatarUrl ? { url: avatarUrl, alt: avatarAlt } : undefined,
     banner: bannerUrl ? { url: bannerUrl, alt: bannerAlt } : undefined,
   };
-  const confirmPassword = elements.confirmPassword.value;
-
-  const emailRegex = /^[a-zA-Z0-9._%+-]+@stud\.noroff\.no$/;
-  const usernamePattern = /^[a-zA-Z0-9_]+$/;
-
 
   if (avatarUrl || bannerUrl) {
-    submitBTN.textContent = 'Validating images...'
-    statusText.textContent = 'Validating images...'
-  } 
-  
+    submitBTN.textContent = "Validating images...";
+    statusText.textContent = "Validating images...";
+  }
+
   const [avatarOK, bannerOK] = await Promise.all([
     avatarUrl ? isValidImage(avatarUrl) : Promise.resolve(true),
     bannerUrl ? isValidImage(bannerUrl) : Promise.resolve(true),
-  ])
-
-  const errors: FieldError[] = [];
+  ]);
 
   if (!formData.email) {
     errors.push({
@@ -218,10 +178,8 @@ registrationForm?.addEventListener("submit", async (event) => {
     return;
   }
 
-  if (submitBTN) {
-    submitBTN.textContent = "Please wait...";
-    statusText.textContent = 'Creating your account...';
-  }
+  submitBTN.textContent = "Please wait...";
+  statusText.textContent = "Creating your account...";
 
   try {
     await registerUser(formData);
@@ -258,10 +216,6 @@ registrationForm?.addEventListener("submit", async (event) => {
       toastNotification(getErrorMessage(error), "error");
     }
   } finally {
-    if (submitBTN) {
-      submitBTN.setAttribute("aria-disabled", "false");
-      submitBTN.textContent = "Sign up";
-      statusText.textContent = '';
-    }
+    resetSubmit();
   }
 });

@@ -207,3 +207,10 @@ export interface UpdateProfileFormElements extends HTMLFormControlsCollection {
   bannerUrl: HTMLInputElement,
   bannerAlt: HTMLInputElement,
 }
+export type FieldError = {
+  inputId: string;
+  errorId: string;
+  message: string;
+};
+
+export type FieldReference = Pick<FieldError, 'inputId' | 'errorId'>;
