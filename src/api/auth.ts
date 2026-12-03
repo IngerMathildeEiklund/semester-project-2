@@ -16,7 +16,7 @@ const REGISTER_ENDPOINT = "/auth/register";
 export function logOut(): void {
   storage.remove("accessToken");
   storage.remove("profile");
-  window.location.href = "./login.html";
+  window.location.href = "/pages/login.html";
 }
 
 export async function loginUser(

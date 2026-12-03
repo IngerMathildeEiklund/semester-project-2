@@ -12,6 +12,7 @@
     <a class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-2 focus:underline" href="#main"> Skip to content</a>
     <main id="main" tabindex="-1" class="container mx-auto flex flex-col p-2">
       <div id="toast-container" role="status" aria-live="polite"></div>
+      <button type="button" id="back-btn" aria-label="Go back to last page"><span aria-hidden="true">&larr;</span>Back</button>
       <h1 class="text-3xl mb-8"> Listing </h1>
       <section id="one-listing">
         
@@ -32,6 +33,7 @@
           <tbody id="bids-body" class="border-2-blue-600"></tbody>
         </table>
       </div>
+      <p id="bids-disabled-guest" class="hidden text-blue-950 bg-blue-100 border-blue-960 border rounded-2xl p-4 mb-2 mt-2"><b>Note!</b> Only registered users can place bids on listings. Click <a href="/pages/login.html" class="font-bold">here</a> to go to the login page. Or <a href="/pages/register.html" class="font-bold">here</a> to register.</p>
       <form id="add-bid-form" class="mt-4">
         <label for="add-bid-input"> Bid amount </label>
          <p id="add-bid-hint" class="text-sm"> Enter an amount in dollars, e.g 10</p>
@@ -47,5 +49,6 @@
     <script type="module" src="/src/listing.ts"></script>
     <script type="module" src="/src/components/addBid.ts"></script>
     <script type="module" src="/src/components/updateListingModal.ts"></script>
+    <script type="module" src="/src/utils/backbtn.ts"></script>
   </body>
 </html>

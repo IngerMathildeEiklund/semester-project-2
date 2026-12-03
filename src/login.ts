@@ -2,10 +2,30 @@ import { loginUser } from "./api/auth";
 import { getErrorMessage } from "./error/apiError";
 import { toastNotification } from "./messages/toastnotifications";
 import { storage } from "./storage/storage";
+import type {LoginFormElements} from "./utils/types";
+import { continueAsAGuest } from "./storage/session";
+
 
 const loginError = document.getElementById('login-error') as HTMLParagraphElement;
 const emailInput = document.getElementById('login-email-input') as HTMLInputElement;
 const passwordInput = document.getElementById('login-password-input') as HTMLInputElement;
+const guestBTN = document.getElementById('continue-as-guest-btn') as HTMLButtonElement;
+
+if (guestBTN) {
+  guestBTN.addEventListener('click', () => {
+    continueAsAGuest();
+    window.location.href = '/index.html';
+  })
+}
+
+function redirectedFromProfilePage(): void {
+  if(storage.load('authenticatedEndpoint')) {
+    toastNotification('You must be logged in to view profile pages.', 'warning');
+    storage.remove('authenticatedEndpoint');
+}
+}
+
+redirectedFromProfilePage();
 
 function showLoginError(message: string): void {
 loginError.textContent = message;
@@ -35,10 +55,6 @@ export function checkRegister(): void {
 
 checkRegister();
 
-type LoginFormElements = HTMLFormControlsCollection & {
-  email: HTMLInputElement;
-  password: HTMLInputElement;
-};
 const loginForm = document.getElementById(
   "login-form",
 ) as HTMLFormElement | null;

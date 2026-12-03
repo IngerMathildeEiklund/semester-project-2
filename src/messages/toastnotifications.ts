@@ -35,3 +35,4 @@ export function toastNotification(message: string, type: MessageType): void {
     clearTimeout(timeoutID);
   })
 }
+

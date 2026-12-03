@@ -159,4 +159,8 @@ Prompt: When I update my profile, on refresh the changes have been applied, but 
 
 Changes made: My way of getting the logged in profile uses stale data from when the user logs in, when updating the data it will be different from what was there on login. Fetched the user again to get updated data. 
 
+03.12.2026 14:31
+
+Prompt: What accessibility to I need to add to a sidebar/ hamburger menu? 
+Changes made: Added the buildHeader that has the toggle and the open/not open state of the sidebar. It also handles accessibility.
 

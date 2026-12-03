@@ -5,7 +5,10 @@ export type UserProfile = {
   avatar?: Media;
   banner?: Media;
 }
-
+export type LoginFormElements = HTMLFormControlsCollection & {
+  email: HTMLInputElement;
+  password: HTMLInputElement;
+};
 export const GUEST_PROFILE: UserProfile = {
   name: 'Guest',
   email: "",
@@ -16,6 +19,7 @@ export const GUEST_PROFILE: UserProfile = {
     url: "https://images.unsplash.com/photo-1579547945413-497e1b99dac0?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=80&h=500&w=1500"
   ,alt: "Guest user banner image"}
 }
+
 export type Media = {
   url: string;
   alt: string;

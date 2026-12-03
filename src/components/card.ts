@@ -4,9 +4,10 @@ import {  editListingFormPopUp } from "./updateListingModal";
 import { buildDeleteListingModal } from "./deleteListing";
 
 export const NO_IMAGE = "../src/assets/io-images-photo-1103595_640.png";
-const CURRENCY = '$';
+
 
 export function formatCurrency(amount: number | string): string {
+  const CURRENCY = '$';
   return `${CURRENCY}${amount}`;
 }
 type CardOptions = {

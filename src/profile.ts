@@ -8,9 +8,7 @@ import {
   type OneProfileResponse,
   type ListSection,
   type ListingMeta,
-
   type BidOnResponse,
-
   type OneListingResponse,
 } from "./utils/types";
 import { createCard } from "./components/card";
@@ -21,6 +19,17 @@ import { logOut } from "./api/auth";
 import { ALL_LISTINGS_URL } from ".";
 import { updateProfileFormModal } from "./components/editProfile";
 export const ALL_PROFILES_URL = "/auction/profiles";
+import { isGuest } from "./storage/session";
+import {storage} from "./storage/storage";
+
+function redirectToLogin(): void {
+  if (isGuest()) {
+    storage.save('authenticatedEndpoint', 'true');
+    window.location.href = "/pages/login.html";
+  }
+}
+
+redirectToLogin();
 
 export async function fetchProfileByName(
   name: string,
@@ -108,15 +117,19 @@ export async function fetchAllListingsUserHasWon({
 
 function createPaginatedList({
   container,
+  status,
   prev,
   next,
+  label,
   fetchPage,
-}: ListSection) {
+}: ListSection &  {status: HTMLElement; label: string}) {
   let meta: ListingMeta | null = null;
 
   async function load(page: number): Promise<void> {
     prev.disabled = true;
     next.disabled = true;
+    container.setAttribute("aria-busy", "true");
+    status.textContent = `${label}: loading...`;
     try {
       const response = await fetchPage(page);
       meta = response.meta;
@@ -133,9 +146,12 @@ function createPaginatedList({
         item.append(createCard(listing));
         container.append(item);
       }
+      status.textContent = `${label}: page ${meta.currentPage} of ${meta.pageCount}`;
     } catch (error) {
+      status.textContent = '';      
       toastNotification(getErrorMessage(error), "error");
     } finally {
+      container.setAttribute("aria-busy", "false");
       prev.disabled = meta?.isFirstPage ?? true;
       next.disabled = meta?.isLastPage ?? true;
     }
@@ -162,6 +178,8 @@ const loadOwnListings = profileName
       next: document.getElementById(
         "own-listings-next-btn",
       ) as HTMLButtonElement,
+      status: document.getElementById('own-listings-status') as HTMLParagraphElement,
+      label: 'Listings owned',
       fetchPage: (page) => fetchAllListingsByName({ name: profileName, page }),
     })
   : null;
@@ -177,6 +195,8 @@ const loadBidOnListings = profileName
       next: document.getElementById(
         "bid-on-listings-next-btn",
       ) as HTMLButtonElement,
+      status: document.getElementById('bid-on-listings-status') as HTMLParagraphElement,
+      label: 'Listings bid on',
       fetchPage: (page) =>
         fetchAllListingsUserHasBidOn({ name: profileName, page }),
     })
@@ -193,6 +213,8 @@ const loadWonListings = profileName
       next: document.getElementById(
         "won-listings-next-btn",
       ) as HTMLButtonElement,
+      status: document.getElementById('listings-won-status') as HTMLParagraphElement,
+      label: 'Listings won',
       fetchPage: (page) =>
         fetchAllListingsUserHasWon({ name: profileName, page }),
     })
@@ -214,10 +236,10 @@ export async function getOneProfile(
   try {
     const response = await fetchProfileByName(name);
     container.append(renderOneProfile(response.data));
+    changeHeaderText(response.data);
     loadOwnListings?.(1);
     loadBidOnListings?.(1);
     loadWonListings?.(1);
-    changeHeaderText(response.data);
   } catch (error) {
     toastNotification(getErrorMessage(error), "error");
   }

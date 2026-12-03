@@ -3,6 +3,8 @@ import type { OneListingResponse, Listing } from "./utils/types";
 import { ALL_LISTINGS_URL } from "./index";
 import { createCard } from "./components/card";
 import { getIdByParams } from "./utils/helpers";
+import { isGuest } from "./storage/session";
+
 
 
 export async function fetchOneListing(
@@ -32,6 +34,10 @@ function renderOneListing(
     container.appendChild(errorMSG);
     return;
   }
+  if (isGuest()) {
+  const guestBidDisabledMessage = document.getElementById("bids-disabled-guest") as HTMLParagraphElement;
+  guestBidDisabledMessage.classList.remove("hidden");
+}
   const oneListingElement = createCard(listing, {
     detailed: true,
     bids: listing.bids,

@@ -2,16 +2,31 @@ import { get } from "./api/apiClient";
 import { createCard } from "./components/card";
 import type { ListingQuery, ListingMeta } from "./utils/types";
 import { storage } from "./storage/storage";
-
 import type { Listing, ListingResponse } from "./utils/types";
 import { toastNotification } from "./messages/toastnotifications";
-
+import { checkWhoIsLoggedIn } from "./storage/session";
+import { isGuest } from "./storage/session";
 export const ALL_LISTINGS_URL = "/auction/listings";
+import { buildSidebar, buildHeader } from "./components/sidebar";
 
+const createListingBTN = document.getElementById(
+  "add-listing-btn",
+) as HTMLButtonElement;
+if (createListingBTN) {
+  if (isGuest()) {
+    createListingBTN.classList.add("hidden");
+  }
+}
 if (storage.load("listingDeleted")) {
   toastNotification("Listing successfully deleted", "success");
   storage.remove("listingDeleted");
 }
+
+const sidebar = await buildSidebar();
+document.body.prepend(sidebar, buildHeader(sidebar));
+
+checkWhoIsLoggedIn();
+
 
 const prevBTN = document.getElementById("prev-btn") as HTMLButtonElement;
 const nextBTN = document.getElementById("next-btn") as HTMLButtonElement;

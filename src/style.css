@@ -28,6 +28,16 @@
   .skip-to-main-content-link {
     @apply left-1/2 absolute 
   }
+  .back-btn {
+    @apply cursor-pointer 
+  }
+  .sidebar {
+    @apply fixed inset-y-0 left-0 h-full w-64 -translate-x-full transition-transform ease-in-out z-40 bg-blue-300
+  }
+  .sidebar.open {
+    @apply translate-x-0
+  }
+  
 }
 
 #toast-container {
