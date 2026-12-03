@@ -1,104 +1,116 @@
-import {getDisplayUser, isLoggedIn } from "../storage/session";
+import { getDisplayUser, isLoggedIn } from "../storage/session";
 import { GUEST_PROFILE } from "../utils/types";
-import type { OneProfileResponse} from "../utils/types";
+import type { OneProfileResponse } from "../utils/types";
 import { formatCurrency } from "./card";
 import { get } from "../api/apiClient";
 import { logOut } from "../api/auth";
 import { endGuestSession } from "../storage/session";
 
-const ALL_PROFILES_URL = '/auction/profiles';
+const ALL_PROFILES_URL = "/auction/profiles";
 
-export async function buildSidebar(): Promise <HTMLElement> {
-const sidebar = document.createElement('aside');
-sidebar.classList.add('sidebar','flex', 'flex-col')
-sidebar.id = 'sidebar';
-sidebar.classList.add('flex', 'flex-col');
-const loggedIn = isLoggedIn();
-const user = getDisplayUser();
+export async function buildSidebar(): Promise<HTMLElement> {
+  const sidebar = document.createElement("aside");
+  sidebar.classList.add("sidebar", "flex", "flex-col");
+  sidebar.id = "sidebar";
+  sidebar.classList.add("flex", "flex-col");
+  const loggedIn = isLoggedIn();
+  const user = getDisplayUser();
 
-const userInfo = document.createElement('section');
+  const userInfo = document.createElement("section");
+    userInfo.classList.add(
+      "flex",
+      "flex-col",
+      "items-center",
+      "justify-center",
+      "mt-6",
+      "gap-4",
+    );
+  const avatarImage = document.createElement("img");
+  avatarImage.src = user.avatar?.url ?? GUEST_PROFILE.avatar?.url ?? "";
+  avatarImage.alt = user.avatar?.alt ?? GUEST_PROFILE.avatar?.alt ?? "";
+  avatarImage.classList.add("w-30", "h-30", "rounded-full", "object-cover");
 
+  const username = document.createElement("h2");
+  username.textContent = loggedIn
+    ? `Hello, ${user.name}!`
+    : `Hello, ${GUEST_PROFILE.name}!`;
 
-const avatarImage = document.createElement('img');
-avatarImage.src = user.avatar?.url ?? GUEST_PROFILE.avatar?.url ?? '';
-avatarImage.alt = user.avatar?.alt ?? GUEST_PROFILE.avatar?.alt ?? '';
-avatarImage.classList.add('w-30', 'h-30', 'rounded-full', 'object-cover');
+  userInfo.append(avatarImage, username);
+  sidebar.append(userInfo);
+  const nav = document.createElement("nav");
+  nav.classList.add("flex", "flex-col", "gap-4");
+  if (!loggedIn) {
+    const endSessionBTN = document.createElement("button");
+    endSessionBTN.textContent = "End session";
+    endSessionBTN.addEventListener("click", () => {
+      endGuestSession();
+      window.location.href = "/pages/login.html";
+    });
+    endSessionBTN.classList.add("btn");
+    nav.append(endSessionBTN);
+  }
 
-const username = document.createElement('h2');
-username.textContent = loggedIn ? `Hello, ${user.name}!` : `Hello, ${GUEST_PROFILE.name}!`;
-
-userInfo.append(avatarImage, username);
-sidebar.append(userInfo);
-const nav = document.createElement('nav');
-nav.classList.add('flex','flex-col', 'gap-4');
-if (!loggedIn) {
-    const endSessionBTN = document.createElement('button');
-endSessionBTN.textContent = 'End session';
-endSessionBTN.addEventListener('click', () => {
-    endGuestSession();
-    window.location.href = '/pages/login.html';
-})
-endSessionBTN.classList.add('btn');
-nav.append(endSessionBTN);
-}
-
-sidebar.append(nav);
-if (loggedIn) {
-    const credits = document.createElement('p');
+  sidebar.append(nav);
+  if (loggedIn) {
+    const credits = document.createElement("p");
     credits.textContent = `Loading...`;
     userInfo.append(credits);
     try {
-        const response = await get<OneProfileResponse>(`${ALL_PROFILES_URL}/${encodeURIComponent(user.name)}`);
-        credits.textContent = response?.data ? `Balance: ${formatCurrency(String(response.data.credits))}` : 'No credits';
-    }catch{
-        credits.textContent = 'No credits';
+      const response = await get<OneProfileResponse>(
+        `${ALL_PROFILES_URL}/${encodeURIComponent(user.name)}`,
+      );
+      credits.textContent = response?.data
+        ? `Balance: ${formatCurrency(String(response.data.credits))}`
+        : "No credits";
+    } catch {
+      credits.textContent = "No credits";
     }
-userInfo.classList.add('flex', 'flex-col', 'items-center', 'justify-center', 'mt-6', 'gap-4');
-const viewProfileBTN = document.createElement('button');
-viewProfileBTN.addEventListener('click', () => {
-window.location.href = `/pages/profile.html?name=${encodeURIComponent(user.name)}`
-})
-const logoutBTN = document.createElement('button');
-logoutBTN.addEventListener('click', () => {
-logOut();
-})
-viewProfileBTN.textContent = 'View Profile';
-logoutBTN.textContent = 'Logout';
-viewProfileBTN.classList.add('btn');
-logoutBTN.classList.add('btn');
-nav.append(viewProfileBTN, logoutBTN);
-sidebar.append(nav);
-}
 
-return sidebar;
+    const viewProfileBTN = document.createElement("button");
+    viewProfileBTN.addEventListener("click", () => {
+      window.location.href = `/pages/profile.html?name=${encodeURIComponent(user.name)}`;
+    });
+    const logoutBTN = document.createElement("button");
+    logoutBTN.addEventListener("click", () => {
+      logOut();
+    });
+    viewProfileBTN.textContent = "View Profile";
+    logoutBTN.textContent = "Logout";
+    viewProfileBTN.classList.add("btn");
+    logoutBTN.classList.add("btn");
+    nav.append(viewProfileBTN, logoutBTN);
+    sidebar.append(nav);
+  }
+
+  return sidebar;
 }
 
 export function buildHeader(sidebar: HTMLElement): HTMLElement {
-    const header = document.createElement('header');
-    header.classList.add('flex', 'items-center', 'p-2', 'relative', 'z-50');
+  const header = document.createElement("header");
+  header.classList.add("flex", "items-center", "p-2", "relative", "z-50");
 
-    const toggle = document.createElement('button');
-    toggle.id = 'menu-toggle';
-    toggle.textContent =  '☰';
-    toggle.setAttribute('aria-controls', sidebar.id);
+  const toggle = document.createElement("button");
+  toggle.id = "menu-toggle";
+  toggle.textContent = "☰";
+  toggle.setAttribute("aria-controls", sidebar.id);
 
-    const setOpen = (isOpen: boolean) => {
-        sidebar.classList.toggle('open', isOpen);
-        toggle.setAttribute('aria-expanded', String(isOpen));
-        toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
-        toggle.textContent = isOpen ? '✕' : '☰';
+  const setOpen = (isOpen: boolean) => {
+    sidebar.classList.toggle("open", isOpen);
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    toggle.textContent = isOpen ? "✕" : "☰";
+  };
+  setOpen(false);
+
+  toggle.addEventListener("click", () => {
+    setOpen(!sidebar.classList.contains("open"));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && sidebar.classList.contains("open")) {
+      setOpen(false);
+      toggle.focus();
     }
-    setOpen(false);
-
-    toggle.addEventListener('click', () => {
-        setOpen(!sidebar.classList.contains('open'));
-    })
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && sidebar.classList.contains('open')) {
-            setOpen(false);
-            toggle.focus();
-        }
-    })
-    header.append(toggle);
-    return header;
+  });
+  header.append(toggle);
+  return header;
 }

@@ -138,7 +138,10 @@ function createPaginatedList({
 
       if (response.data.length === 0) {
         const errorMSG = document.createElement("li");
-        errorMSG.textContent = "No listings found";
+        prev.classList.add('hidden');
+        next.classList.add('hidden');
+        errorMSG.textContent = 'No listings found, check back at a later time'
+        errorMSG.classList.add('text-blue-950', 'bg-blue-100', 'border-blue-960', 'border', 'rounded-2xl', 'p-4', 'mb-2', 'mt-2','col-span-3')
         container.append(errorMSG);
       }
       for (const listing of response.data) {
@@ -304,7 +307,7 @@ export function renderOneProfile(profile: OneProfile): HTMLElement {
     "justify-center",
   );
   bannerAvatarWrapper.classList.add("relative", "w-full", "h-64");
-  banner.classList.add("w-full", "object-fit", "h-64", "rounded-2xl");
+  banner.classList.add("w-full", "object-cover", "h-64", "rounded-2xl");
   avatar.classList.add(
     "absolute",
     "left-1/2",
