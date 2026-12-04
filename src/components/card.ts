@@ -18,7 +18,7 @@ type CardOptions = {
 
 type MediaItem = { url?: string | null; alt?: string | null};
 
-function createImageGallery(media: MediaItem[], title: string): HTMLElement {
+function createImageGallery(media: MediaItem[], title: string, heightClass = 'h-100'): HTMLElement {
     const images: MediaItem[] = media.length > 0 ? media : [{ url: NO_IMAGE, alt: ''}];
     let index = 0;
 
@@ -26,7 +26,7 @@ function createImageGallery(media: MediaItem[], title: string): HTMLElement {
     galleryContainer.classList.add('relative');
 
     const img = document.createElement('img');
-    img.classList.add('w-full', 'h-64', 'object-cover', 'rounded-2xl');
+    img.classList.add('w-full', heightClass, 'object-cover', 'rounded-2xl');
     img.onerror = () => {
         img.onerror = null;
         img.src = NO_IMAGE;
@@ -113,7 +113,7 @@ export function createBidList(bids: Bid[], list: HTMLTableSectionElement): void 
 export function createSellerInfo(seller: SellerProfile): HTMLElement {
 
   const sellerWrapper = document.createElement('div');
-  sellerWrapper.classList.add('flex', 'flex-row', 'items-center');
+  sellerWrapper.classList.add('flex', 'flex-row', 'items-center', 'gap-4', 'cursor-pointer');
 
   const sellerAvatar = document.createElement('img');
   sellerAvatar.classList.add('w-10', 'h-10', 'rounded-full', 'object-cover');
@@ -189,12 +189,14 @@ const now = new Date();
   card.setAttribute('aria-labelledby', `listing-title-${listing.id}`);
   card.className = "listing-card";
   card.dataset.id = listing.id;
-  card.classList.add('cursor-pointer','relative',"flex", "flex-col", "gap-4", "p-2",);
-
+  card.classList.add('cursor-pointer','relative',"flex", "flex-col", "gap-4", "p-2", 'shadow-card', 'rounded-md', 'h-full', 'card');
+  if (hasEnded) {
+    document.querySelector('#ended-listing-no-bids')?.classList.remove('hidden');
+  }
   const image = listing.media[0];
   const cardImage = document.createElement("img");
 
-  cardImage.classList.add("w-full", "h-50", "object-cover", "rounded-t-xl");
+  cardImage.classList.add("w-full", "h-50", "object-cover", "rounded-md");
   cardImage.src = image?.url ?? NO_IMAGE;
   cardImage.alt = image?.alt ?? "";
   cardImage.onerror = () => {
@@ -207,23 +209,25 @@ const now = new Date();
 
   const title = document.createElement("h2");
   title.id = `listing-title-${listing.id}`;
-  title.classList.add("line-clamp-2", "break-words");
+  title.classList.add("line-clamp-2", "break-words", 'text-lg');
 
 
 
   const desc = document.createElement("p");
-  desc.classList.add('line-clamp-1', 'break-words')
+  desc.classList.add('line-clamp-1', 'break-words', 'text-secondary')
 
   const knownBids = bidList ?? listing.bids;
   const price = document.createElement("p");
+  price.classList.add('text-secondary');
   price.textContent = getPriceText(knownBids, hasEnded);
   desc.textContent = listing.description ?? "";
   const bids = document.createElement("p");
   const bidCount = listing._count?.bids ?? knownBids?.length;
   bids.textContent = bidCount === undefined ? '' : `${bidCount} ${bidCount === 1 ? 'bid' : 'bids'}`;
+  bids.classList.add('text-secondary');
   
   const endsAt = document.createElement("div");
-  endsAt.classList.add('flex', 'flex-row', 'gap-2', 'items-center');
+  endsAt.classList.add('flex', 'flex-row', 'gap-2', 'items-center',);
   endsAt.classList.add(hasEnded ? 'text-red-800': 'text-green-800');
 
     endsAt.innerHTML = hasEnded ? `<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-clock-x">
@@ -244,6 +248,10 @@ bidEndsAtWrapper.append(bids, endsAt);
 card.append(title, desc, price, bidEndsAtWrapper);
 
     if (detailed) {
+      cardImage.classList.remove('h-50');
+      cardImage.classList.add('h-96');
+      card.classList.add('p-4')
+      card.classList.remove('cursor-pointer');
       title.textContent = listing.title;
     desc.classList.remove("break-words", 'line-clamp-1');
     const tagContainer = document.createElement("div");
@@ -273,9 +281,11 @@ card.append(title, desc, price, bidEndsAtWrapper);
     updated.textContent = transformDate(listing.updated);
 
     const createdText = document.createElement('p');
+    createdText.classList.add('text-secondary');
     createdText.append("Created: ", created);
 
     const updatedText = document.createElement('p');
+    updatedText.classList.add('text-secondary');
     updatedText.append('Updated: ', updated);
     
     const dateTexts = [createdText];

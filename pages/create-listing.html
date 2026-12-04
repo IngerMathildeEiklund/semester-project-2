@@ -8,7 +8,7 @@
 </head>
 <body>
 <a class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-2 focus:underline" href="#main"> Skip to content</a>
-<main id="main" tabindex="-1" class="container mx-auto flex flex-col p-2">
+<main id="main" tabindex="-1" class="container mx-auto flex flex-col p-2 mt-8">
     <button type="button" id="back-btn" aria-label="Go back to last page"><span aria-hidden="true">&larr;</span>Back</button>
     <h1 class="text-2xl mb-4"> Create a new listing </h1>
     <div id="successful-listing" class="hidden p-4 bg-green-300 border rounded-2xl border-b-green-600 items-center justify-center" aria-live="polite" role="status">
@@ -32,7 +32,7 @@
         <input class="input" id="listing-tags" aria-describedby="tags-hint tags-error" name="tags" type="text" maxlength="24">
         <p id="tags-error" class="text-red-800 text-sm" aria-live="polite"></p>
 
-        <p id="avatar-banner-url-hint" class="text-blue-950 bg-blue-100 border-blue-960 border rounded-2xl p-4 mb-2 mt-2"><b>Hint!</b>Get an accessible image url and banner url by right clicking an image and selecting "copy image address" </p>
+        <p id="avatar-banner-url-hint" class="text-blue-950 bg-blue-100 border-blue-960 border rounded-2xl p-4 mb-2 mt-2"><b>Hint! </b>Get an accessible image url and banner url by right clicking an image and selecting "copy image address" </p>
         <div id="images-container" class="flex flex-col"></div>
         <p id="image-status" class="sr-only" role="status"></p>
         <button class="btn" id="add-image-btn" type="button">Add image</button>

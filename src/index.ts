@@ -8,6 +8,7 @@ import { checkWhoIsLoggedIn } from "./storage/session";
 import { isGuest } from "./storage/session";
 export const ALL_LISTINGS_URL = "/auction/listings";
 import { buildSidebar, buildHeader } from "./components/sidebar";
+import { initTheme } from "./storage/theme";
 
 const createListingBTN = document.getElementById(
   "add-listing-btn",
@@ -21,12 +22,11 @@ if (storage.load("listingDeleted")) {
   toastNotification("Listing successfully deleted", "success");
   storage.remove("listingDeleted");
 }
-
+initTheme();
 const sidebar = await buildSidebar();
 document.body.prepend(sidebar, buildHeader(sidebar));
 
 checkWhoIsLoggedIn();
-
 
 const prevBTN = document.getElementById("prev-btn") as HTMLButtonElement;
 const nextBTN = document.getElementById("next-btn") as HTMLButtonElement;

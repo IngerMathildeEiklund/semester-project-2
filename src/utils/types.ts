@@ -1,3 +1,6 @@
+export type Theme = 'light' | 'dark';
+
+
 export type UserProfile = {
   name: string;
   email: string;

@@ -10,16 +10,17 @@
     <dialog id="update-listing-modal"></dialog>
     <dialog id="delete-listing-modal"></dialog>
     <a class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-2 focus:underline" href="#main"> Skip to content</a>
-    <main id="main" tabindex="-1" class="container mx-auto flex flex-col p-2">
+    <main id="main" tabindex="-1" class="container mx-auto flex flex-col p-2 mt-8">
       <div id="toast-container" role="status" aria-live="polite"></div>
-      <button type="button" id="back-btn" aria-label="Go back to last page"><span aria-hidden="true">&larr;</span>Back</button>
+      <button type="button" id="back-btn" class="back-btn" aria-label="Go back to last page"><span aria-hidden="true">&larr;</span>Back</button>
       <h1 class="text-3xl mb-8"> Listing </h1>
-      <section class="grid grid-cols-1 xl:grid-cols-2"> 
-      <section id="one-listing"></section>
-      <section id="bids-container" class="p-2" aria-labelledby="bids-heading">
+      <section class="grid grid-cols-1 gap-4 xl:grid-cols-3"> 
+      <section id="one-listing" class="xl:col-span-2"></section>
+      <section id="bids-container" class="p-2 card shadow-card flex flex-col rounded-md" aria-labelledby="bids-heading">
         
         <h2 id="bids-heading" class="text-2xl mb-4"> Bids </h2> 
         <div tabindex="0" class="overflow-x-auto" role="region" aria-label="Bids table"> 
+          <p id="ended-listing-no-bids" class="hidden text-red-800 bg-red-200 border rounded-md mb-2 mt-2 p-4"> <b>Listing is over!</b> This listing is expired and placing bids is not available</p>
         <table class="w-full border-collapse p-4">
           <caption class="sr-only"> Bids on this listing </caption>
           <thead class="border-2-blue-600">
@@ -33,13 +34,13 @@
         </table>
       </div>
       <p id="bids-disabled-guest" class="hidden text-blue-950 bg-blue-100 border-blue-960 border rounded-2xl p-4 mb-2 mt-2"><b>Note!</b> Only registered users can place bids on listings. Click <a href="/pages/login.html" class="font-bold">here</a> to go to the login page, or <a href="/pages/register.html" class="font-bold">here</a> to register.</p>
-      <form id="add-bid-form" class="mt-4">
+      <form id="add-bid-form mt-auto" class="mt-auto pt-4">
         <label for="add-bid-input"> Bid amount </label>
          <p id="add-bid-hint" class="text-sm"> Enter an amount in dollars, e.g 10</p>
          <p id="add-bid-error" class="text-sm text-red-800"></p>
-        <div class="flex flex-row"> 
-        <input id="add-bid-input" min="1" step="1" aria-describedby="add-bid-hint" type="number" name="bidAmount" class="border-2 border-blue-500 w-fit"> 
-        <button id="add-bid-btn" class="btn bg-blue-600"> Place a bid 
+        <div class="flex flex-col gap-4 "> 
+        <input id="add-bid-input" min="1" step="1" aria-describedby="add-bid-hint" type="number" name="bidAmount" class="input w-full"> 
+        <button id="add-bid-btn" class="btn w-full"> Place a bid 
         </button>
       </div>
       </form>

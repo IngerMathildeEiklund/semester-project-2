@@ -8,38 +8,37 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-
     <a class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-2 focus:underline" href="#main"> Skip to content</a>
-    <main id="main" tabindex="-1" class="container mx-auto flex flex-col p-2">
+    <main id="main" tabindex="-1" class="container mx-auto flex flex-col p-2 mt-8">
         <div id="toast-container" role="status" aria-live="polite"></div>
-      <button type="button" id="back-btn" aria-label="Go back to last page"><span aria-hidden="true">&larr;</span>Back</button>
-      <h1 id="listings-header">Listings</h1>
-      <button id="add-listing-btn" class="btn"> <a href="/pages/create-listing.html"> Create a new listing </a> </button>
-      <form class="flex flex-row justify-between" role="search"> 
-      <div> 
+      <button type="button" id="back-btn" class="back-btn" aria-label="Go back to last page"><span aria-hidden="true">&larr;</span>Back</button>
+      <div class="flex flex-col justify-center mb-8 md:flex-row items center md:justify-between"> 
+      <h1 id="listings-header" class="text-2xl mb-4 text-center md:text-left md:mb-0">Latest listings</h1>
+       <button id="add-listing-btn" class="btn"> <a href="/pages/create-listing.html"> Create a new listing </a> </button>
+    </div>
+     
+      <form class="flex flex-col md:flex-row mb-4 flex-wrap gap-2" role="search"> 
+        <div class="flex flex-row flex-1 justify-between gap-2 items-center"> 
       <label for="searchbar"> Search listings</label>
-      <input id="searchbar" type="search" class="border-red-600 border-4">
-
+      <input id="searchbar" type="search" class="input max-w-full">
       </div>
-
-      <div>
-        <label for="tag-filter">Filter by tag</label>
-        <input id="tag-filter" list="tag-options" placeholder="All tags"/>
-        <datalist id="tag-options"></datalist>
-      </div>
-      
-      <div> 
+      <div class="flex flex-1 flex-row justify-between items-center gap-2"> 
       <label for="status-filter"> Status </label>
       <select id="status-filter" name="filter">
-        <option value="">All</option>
-        <option value="true">Active</option>
-        <option value="false">Ended</option>
+        <option value="" class="dark:bg-mist-900">All</option>
+        <option value="true" class="dark:bg-mist-900">Active</option>
+        <option value="false" class="dark:bg-mist-900">Ended</option>
       </select>
-    </div>
+    </div>      
+    <div class="flex flex-row flex-1 justify-between items-center gap-2">
+        <label for="tag-filter">Filter by tag</label>
+        <input id="tag-filter" list="tag-options" class="w-20 lg:w-auto" placeholder="All tags"/>
+        <datalist id="tag-options"></datalist>
+      </div>
   </form>
       <ul
         id="listings" aria-labelledby="listings-header"
-        class="grid grid-cols-1 gap-4 md:grid-cols-3 lg:grid-cols-3"
+        class="grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
       >
     </ul>      
       <p id="error-msg" role="status"></p>
@@ -47,7 +46,7 @@
       <div class=" flex items-center justify-center mt-4"> 
       <p id="page-info" aria-live="polite"></p>
     </div>
-      <nav class="flex flex-row items-center justify-center gap-4" id="pagination" aria-label="Pagination">
+      <nav class="flex flex-row items-center justify-center gap-4 mb-8 mt-6" id="pagination" aria-label="Pagination">
         
         <button id="prev-btn" class="btn"> Previous </button>
         <button id="page-btn-1" class="page-btn btn">1</button>
@@ -55,7 +54,6 @@
         <button id="page-btn-3" class="page-btn btn">3</button>
         <button id="next-btn" class="btn"> Next</button>
       </nav>
-
     </main>
     <script type="module" src="/src/index.ts"></script>
     <script type="module" src="/src/utils/backbtn.ts"></script>

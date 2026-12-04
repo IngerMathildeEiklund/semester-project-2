@@ -5,8 +5,11 @@ import { formatCurrency } from "./card";
 import { get } from "../api/apiClient";
 import { logOut } from "../api/auth";
 import { endGuestSession } from "../storage/session";
+import { initTheme, renderThemeIcon, toggleTheme } from "../storage/theme";
+
 
 const ALL_PROFILES_URL = "/auction/profiles";
+
 
 export async function buildSidebar(): Promise<HTMLElement> {
   const sidebar = document.createElement("aside");
@@ -87,18 +90,37 @@ export async function buildSidebar(): Promise<HTMLElement> {
 
 export function buildHeader(sidebar: HTMLElement): HTMLElement {
   const header = document.createElement("header");
-  header.classList.add("flex", "items-center", "p-2", "relative", "z-50");
+  header.classList.add("flex", "items-center", "p-2", "relative", "z-50", 'justify-between', 'relative');
 
+  const themeModeToggle = document.createElement('button');
+  themeModeToggle.classList.add('flex', 'flex-row', 'items-center');
+  themeModeToggle.id = 'theme-mode-toggle';
+  renderThemeIcon(themeModeToggle);
+  themeModeToggle.addEventListener('click', () => {
+    toggleTheme();
+    renderThemeIcon(themeModeToggle);
+  })
   const toggle = document.createElement("button");
   toggle.id = "menu-toggle";
   toggle.textContent = "☰";
   toggle.setAttribute("aria-controls", sidebar.id);
+
+  const overlay = document.createElement('div');
+  overlay.id = 'sidebar-overlay';
+  overlay.classList.add('fixed', 'inset-0', 'backdrop-brightness-50', 'transition-opacity', 'duration-300', 'opacity-0', 'pointer-events-none');
+  document.body.append(overlay);
 
   const setOpen = (isOpen: boolean) => {
     sidebar.classList.toggle("open", isOpen);
     toggle.setAttribute("aria-expanded", String(isOpen));
     toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
     toggle.textContent = isOpen ? "✕" : "☰";
+    toggle.classList.add('text-xl');
+
+    overlay.classList.toggle('opacity-100', isOpen);
+    overlay.classList.toggle('opacity-0', !isOpen);
+    overlay.classList.toggle('pointer-events-none', !isOpen);
+
   };
   setOpen(false);
 
@@ -111,6 +133,6 @@ export function buildHeader(sidebar: HTMLElement): HTMLElement {
       toggle.focus();
     }
   });
-  header.append(toggle);
+  header.append(toggle, themeModeToggle);
   return header;
 }

@@ -1,17 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
-:root {
+
+/* :root {
   --background-error: #f8c6c6;
   --text-error: #880000;
   --background-warning: #ffe1bf;
   --text-warning: #995200;
   --background-success: #cdf2ca;
   --text-success: #096800;
+} */
+
+@layer base {
+  body {
+    @apply text-mist-900 bg-mist-100 dark:text-mist-100 dark:bg-mist-900 font-DM-sans
+  }
+}
+
+@theme {
+  --font-DM-sans: 'DM-sans', 'arial',
+  --background-error: #f8c6c6;
+  --text-error: #880000;
+  --background-warning: #ffe1bf;
+  --text-warning: #995200;
+  --background-success: #cdf2ca;
+  --text-success: #096800;
+  --shadow-card: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
+
 }
 
 @layer components {
   .btn {
-    @apply inline-flex w-fit cursor-pointer items-center justify-center self-center rounded-full border-2 bg-cyan-200 p-1 px-9;
+    @apply inline-flex w-fit cursor-pointer items-center justify-center self-center rounded-md bg-emerald-900 text-mist-100 p-1 px-9;
   }
   .btn:disabled {
     @apply cursor-not-allowed;
@@ -23,7 +44,7 @@
     @apply underline underline-offset-1 
   }
   .input {
-    @apply rounded-2xl border-2 border-red-200 p-2;
+    @apply rounded-2xl border p-1 border-mist-600 bg-mist-200 dark:border-mist-400 dark:bg-mist-700;
   }
   .skip-to-main-content-link {
     @apply left-1/2 absolute 
@@ -32,12 +53,23 @@
     @apply cursor-pointer 
   }
   .sidebar {
-    @apply fixed inset-y-0 left-0 h-full w-64 -translate-x-full transition-transform ease-in-out z-40 bg-blue-300
+    @apply bg-mist-100 fixed inset-y-0 left-0 h-full w-64 -translate-x-full transition-transform ease-in-out z-40 dark:bg-mist-950
   }
   .sidebar.open {
-    @apply translate-x-0
+    @apply translate-x-0 
   }
-  
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .text-secondary {
+    @apply text-mist-700 dark:text-mist-300
+  }
+  .card {
+    @apply bg-white border border-mist-200 dark:bg-mist-900 dark:border-mist-800
+  }
+  .back-btn {
+    @apply absolute top-10
+  }
 }
 
 #toast-container {
