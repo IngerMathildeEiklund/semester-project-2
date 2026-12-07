@@ -1,11 +1,12 @@
 import { post } from "../api/apiClient";
 import { getErrorMessage } from "../error/apiError.ts";
-import { ALL_LISTINGS_URL } from "../index.ts";
 import { toastNotification } from "../messages/toastnotifications.ts";
 import type { BidAmount, BidResponse } from "../utils/types.ts";
 import { reRenderOneListing } from "../listing.ts";
 import { getIdByParams } from "../utils/helpers.ts";
 import { isGuest } from "../storage/session.ts";
+import { ALL_LISTINGS_URL } from "../api/constants.ts";
+
 
 export async function addBid(amount: number, id: string): Promise<BidResponse> {
   const bidBody: BidAmount = { amount };
@@ -58,11 +59,15 @@ addBidForm?.addEventListener("submit", async (event) => {
     }
     await addBid(amount, id);
     reRenderOneListing();
+    console.log('whats happenin');
     addBidForm.reset();
     toastNotification("Bid successfully placed.", "success");
+    console.log('whats happenin');
   } catch (error) {
     toastNotification(getErrorMessage(error), "error");
+    console.log('whats happenin');
   } finally {
+    console.log('whats happenin');
     addBidBTN.removeAttribute("aria-disabled");
     addBidInputError.textContent = "";
   }

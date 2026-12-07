@@ -1,5 +1,5 @@
 import { put, get } from "../api/apiClient";
-import { ALL_PROFILES_URL, reRenderProfilePage } from "../profile";
+import { reRenderProfilePage } from "../profile";
 import type {
   OneProfile,
   UpdateProfile,
@@ -17,6 +17,7 @@ import {
   showFieldErrors,
   clearFieldErrors,
 } from "../utils/helpers";
+import { ALL_PROFILES_URL } from "../api/constants";
 
 export async function updateProfile(
   name: string,

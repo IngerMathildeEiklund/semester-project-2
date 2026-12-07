@@ -1,10 +1,12 @@
 import { get } from "./api/apiClient";
 import type { OneListingResponse, Listing } from "./utils/types";
-import { ALL_LISTINGS_URL } from "./index";
+import { ALL_LISTINGS_URL } from "./api/constants";
 import { createCard } from "./components/card";
 import { getIdByParams } from "./utils/helpers";
 import { isGuest } from "./storage/session";
+import { init } from "./components/sidebar";
 
+init();
 
 
 export async function fetchOneListing(

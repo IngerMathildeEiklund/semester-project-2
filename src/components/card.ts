@@ -61,7 +61,6 @@ function createImageGallery(media: MediaItem[], title: string, heightClass = 'h-
 
     if (images.length > 1) {
         galleryContainer.append(createGalleryButton(`<`, -1), createGalleryButton(`>`, 1));
-
     }
     show(0);
     return galleryContainer;
@@ -70,7 +69,7 @@ function createImageGallery(media: MediaItem[], title: string, heightClass = 'h-
 function getPriceText(bidList: Bid[] | undefined, hasEnded: boolean): string {
   
     if (!bidList) return '';
-    if (bidList.length === 0) return hasEnded ? "No bids were made" : "No bids yet.";
+    if (bidList.length === 0) return hasEnded ? "No bids were made" : "No bids yet";
     
     const highestBid = Math.max(...bidList.map((bid) => Number(bid.amount))); 
     return hasEnded ? `Sold for ${formatCurrency(highestBid)}` : `Current price: ${formatCurrency(highestBid)}`;
@@ -228,7 +227,8 @@ const now = new Date();
   
   const endsAt = document.createElement("div");
   endsAt.classList.add('flex', 'flex-row', 'gap-2', 'items-center',);
-  endsAt.classList.add(hasEnded ? 'text-red-800': 'text-green-800');
+  endsAt.classList.add(hasEnded ? 'ended': 'active');
+
 
     endsAt.innerHTML = hasEnded ? `<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-clock-x">
 	<path stroke="none" d="M0 0h24v24H0z" fill="none" />
@@ -236,11 +236,11 @@ const now = new Date();
 	<path d="M12 7v5l2 2" />
 	<path d="M22 22l-5 -5" />
 	<path d="M17 22l5 -5" />
-</svg> <span> Listing has ended </span>` : ` <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-clock">
+</svg> <span> Ended </span>` : ` <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-clock">
 	<path stroke="none" d="M0 0h24v24H0z" fill="none" />
 	<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
 	<path d="M12 7v5l3 3" />
-</svg> <span> Ends <time datetime="${listing.endsAt}">${transformDate(listing.endsAt)} </time> </span>`;
+</svg> <span><time datetime="${listing.endsAt}">${transformDate(listing.endsAt)} </time> </span>`;
 
 const bidEndsAtWrapper = document.createElement("div");
 bidEndsAtWrapper.classList.add("justify-between", "mt-auto","flex", "flex-row", "gap-2");
@@ -265,8 +265,8 @@ card.append(title, desc, price, bidEndsAtWrapper);
       "px-3",
       "py-1",
       "w-fit",
-      "border-2",
-      "border-fuchsia-600",
+      "bg-gradient-to-r", "from-teal-600", 'to-violet-600',
+      "text-mist-50", 
     );
     tagContainer.appendChild(tagElement);
   });  

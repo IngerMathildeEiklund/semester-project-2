@@ -26,7 +26,11 @@ export function isLoggedIn(): boolean {
 export function isGuest(): boolean {
     return !isLoggedIn() && getStoredProfile() !== null;
 }
-
+export function redirect(): void {
+    if (!storage.load('profile')) {
+        window.location.href = '/pages/login.html';
+    }
+}
 export function checkWhoIsLoggedIn(): void {
     if (isLoggedIn()) {
         console.log("A user is logged in.");

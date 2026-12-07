@@ -164,3 +164,15 @@ Changes made: My way of getting the logged in profile uses stale data from when 
 Prompt: What accessibility to I need to add to a sidebar/ hamburger menu? 
 Changes made: Added the buildHeader that has the toggle and the open/not open state of the sidebar. It also handles accessibility.
 
+07.12.2026
+
+Prompt: How can I implement a dark mode / light mode? 
+Changes made: Added the functionality so the user can toggle between dark and light mode and added the styling changes in the style.css with tailwind. 
+
+07.12.2026
+
+Prompt: My sidebar/header is being rendered twice all over the app, what is causing this?
+
+Changes made: Added a guard against double rendering.
+
+

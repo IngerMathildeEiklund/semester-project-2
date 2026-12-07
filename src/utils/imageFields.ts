@@ -11,7 +11,7 @@ export function createImageField(
   fieldset.dataset.imageIndex = '0';
   fieldset.innerHTML = `
 
-        <legend>Image</legend>
+        <legend class="text-center">Image</legend>
         <label for="${id}-url">Image url</label>
         <p id="${id}-url-hint" class="text-sm">Get correct image format by right clicking an image and selecting "Copy image address"</p>
         <input class="input" id="${id}-url" type="url" aria-describedby="${id}-url-hint" name="imageUrl">

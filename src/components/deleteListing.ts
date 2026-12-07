@@ -1,5 +1,5 @@
 import { del } from "../api/apiClient";
-import { ALL_LISTINGS_URL } from "..";
+import { ALL_LISTINGS_URL } from "../api/constants";
 import { getErrorMessage } from "../error/apiError";
 import { toastNotification } from "../messages/toastnotifications";
 import { storage } from "../storage/storage";

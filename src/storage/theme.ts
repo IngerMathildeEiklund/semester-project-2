@@ -3,7 +3,7 @@ import { storage } from "./storage";
 const STORAGE_KEY = 'theme';
 
 export function initTheme(): void {
-    const saved = storage.load(STORAGE_KEY);
+    const saved = storage.load<string>('theme');
     const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
     document.documentElement.classList.toggle('dark', dark);
 }
@@ -41,7 +41,7 @@ const moon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" vie
 
 export function renderThemeIcon(button: HTMLButtonElement): void {
     const dark = isDark();
-    button.innerHTML = dark ? sun : moon;
+    button.innerHTML = dark ? moon : sun;
     button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
 }
 

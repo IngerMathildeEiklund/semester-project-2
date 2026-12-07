@@ -5,7 +5,7 @@ import type {
   Listing,
   UpdateListingFormElements, FieldError
 } from "../utils/types";
-import { ALL_LISTINGS_URL } from "..";
+import { ALL_LISTINGS_URL } from "../api/constants";
 import { getIdByParams, validateImageFields,showFieldErrors, clearFieldErrorsSeveralImages  } from "../utils/helpers";
 import { fetchOneListing, reRenderOneListing  } from "../listing";
 import { toastNotification } from "../messages/toastnotifications";
@@ -137,9 +137,10 @@ const statusText = modal.querySelector('#status') as HTMLParagraphElement;
 
 function buildEditListingForm(listing: Listing) {
   return `
-    <p class="text-2xl"> Update listing </p>
-        <form id="update-listing-form" class="flex flex-col" novalidate>
-        <label for="listing-title"> Title</label>
+    
+        <form id="update-listing-form" class="flex flex-col m-auto gap-2 p-4 dark:bg-mist-900 dark:text-mist-300" novalidate>
+        <p class="text-2xl mb-4">Update listing</p>
+        <label for="listing-title">Title</label>
         <p id="title-hint" class="text-sm">Add a descriptive title up to 160 characters </p>
         <input class="input" id="listing-title" aria-describedby="title-error title-hint" name="title" type="text" value="${escapeHTML(listing.title)}" maxlength="160" required>
         <p id="title-error" class="text-red-800 text-sm" aria-live="polite"></p>
@@ -154,10 +155,10 @@ function buildEditListingForm(listing: Listing) {
         <input class="input" id="listing-tags" aria-describedby="tags-hint tags-error" name="tags" type="text" value="${escapeHTML(listing.tags?.join(", ") ?? "")}" maxlength="24">
         <p id="tags-error" class="text-red-800 text-sm" aria-live="polite"></p>
         
-        <p id="avatar-banner-url-hint" class="text-blue-950 bg-blue-100 border-blue-960 border rounded-2xl p-4 mb-2 mt-2"><b>Hint! </b>Get an accessible image url and banner url by right clicking an image and selecting "copy image address" </p>
+        <p id="avatar-banner-url-hint" class="text-blue-950 bg-blue-100 border-blue-950 border rounded-2xl p-4 mb-2 mt-2"><b>Hint! </b>Get an accessible image url and banner url by right clicking an image and selecting "copy image address" </p>
         <div id="images-container" class="flex flex-col"></div>
         <p id="image-status" class="sr-only" role="status"></p>
-        <button class="btn" id="add-image-btn" type="button">Add image</button>
+        <button class="btn-secondary" id="add-image-btn" type="button">Add image</button>
         <p id="status" role="status" aria-live="polite" class="text-sm"></p>
         <div class="flex flex-row gap-4 items-center justify-center mt-8">
             <button id="cancel-btn" class="btn" type="button"> Cancel </button>

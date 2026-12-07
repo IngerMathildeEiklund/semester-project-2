@@ -2,6 +2,7 @@ type MessageType = "success" | "warning" | "error";
 
 export function toastNotification(message: string, type: MessageType): void {
   const toastContainer = document.getElementById("toast-container");
+  toastContainer?.classList.add('toast-container', 'cursor-pointer');
   if (!toastContainer) return;
 
   const toastElement = document.createElement("div");

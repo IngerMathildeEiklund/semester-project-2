@@ -6,10 +6,13 @@ import type {
   CreateListingResponse,
   Media, FieldError
 } from "./utils/types";
-import { ALL_LISTINGS_URL } from "./index";
+import { ALL_LISTINGS_URL } from "./api/constants";
 import { getErrorMessage } from "./error/apiError";
 import { collectListingMedia, setupImageFields } from "./utils/imageFields";
 import { showFieldErrors, clearFieldErrorsSeveralImages, validateImageFields } from "./utils/helpers";
+import { init } from "./components/sidebar";
+
+init();
 
 async function createNewListing(
   title: string,

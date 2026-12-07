@@ -6,9 +6,15 @@ import type { Listing, ListingResponse } from "./utils/types";
 import { toastNotification } from "./messages/toastnotifications";
 import { checkWhoIsLoggedIn } from "./storage/session";
 import { isGuest } from "./storage/session";
-export const ALL_LISTINGS_URL = "/auction/listings";
-import { buildSidebar, buildHeader } from "./components/sidebar";
+import { ALL_LISTINGS_URL } from "./api/constants";
+import { init } from "./components/sidebar";
+/* import { buildSidebar, buildHeader } from "./components/sidebar";
 import { initTheme } from "./storage/theme";
+import { redirect } from "./storage/session";
+ */
+/* redirect();
+ */
+init();
 
 const createListingBTN = document.getElementById(
   "add-listing-btn",
@@ -22,10 +28,10 @@ if (storage.load("listingDeleted")) {
   toastNotification("Listing successfully deleted", "success");
   storage.remove("listingDeleted");
 }
-initTheme();
+/* initTheme();
 const sidebar = await buildSidebar();
 document.body.prepend(sidebar, buildHeader(sidebar));
-
+ */
 checkWhoIsLoggedIn();
 
 const prevBTN = document.getElementById("prev-btn") as HTMLButtonElement;
@@ -194,6 +200,12 @@ function updatePagination(meta: ListingMeta): void {
   const count = meta.totalCount != null ? `, ${meta.totalCount} results` : "";
   pageInfo.textContent = `Page ${meta.currentPage} of ${meta.pageCount || 1}${count}`;
 
+  prevBTN.classList.add('pagination-btn');
+  nextBTN.classList.add('pagination-btn');
+
+  prevBTN.classList.toggle('pagination-btn-disabled', meta.isFirstPage);
+  nextBTN.classList.toggle('pagination-btn-disabled', meta.isLastPage);
+
   const paginationSize = Math.min(size, meta.pageCount);
   let start = meta.currentPage - Math.floor(paginationSize / 2);
   start = Math.max(1, Math.min(start, meta.pageCount - paginationSize + 1));
@@ -201,6 +213,7 @@ function updatePagination(meta: ListingMeta): void {
   pageBTNs.forEach((button, index) => {
     const pageNumber = start + index;
     const isVisible = index < paginationSize;
+    button.classList.add('pagination-btn');
 
     button.hidden = !isVisible;
     if (!isVisible) return;
@@ -209,7 +222,7 @@ function updatePagination(meta: ListingMeta): void {
     button.dataset.page = String(pageNumber);
 
     const isCurrent = pageNumber === meta.currentPage;
-    button.classList.toggle("font-bold", isCurrent);
+    button.classList.toggle("pagination-btn-active", isCurrent);
     if (isCurrent) {
       button.setAttribute("aria-current", "page");
     } else {

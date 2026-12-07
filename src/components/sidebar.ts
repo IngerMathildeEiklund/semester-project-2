@@ -5,17 +5,16 @@ import { formatCurrency } from "./card";
 import { get } from "../api/apiClient";
 import { logOut } from "../api/auth";
 import { endGuestSession } from "../storage/session";
-import { initTheme, renderThemeIcon, toggleTheme } from "../storage/theme";
-
-
-const ALL_PROFILES_URL = "/auction/profiles";
-
+import { renderThemeIcon, toggleTheme } from "../storage/theme";
+import { ALL_PROFILES_URL } from "../api/constants";
+import { initTheme } from "../storage/theme";
+import { redirect } from "../storage/session";
 
 export async function buildSidebar(): Promise<HTMLElement> {
   const sidebar = document.createElement("aside");
-  sidebar.classList.add("sidebar", "flex", "flex-col");
+  sidebar.classList.add("sidebar", "flex", "flex-col", 'gap-4');
   sidebar.id = "sidebar";
-  sidebar.classList.add("flex", "flex-col");
+  sidebar.classList.add("flex", "flex-col", 'bg-mist-100', 'dark:bg-mist-900');
   const loggedIn = isLoggedIn();
   const user = getDisplayUser();
 
@@ -26,18 +25,20 @@ export async function buildSidebar(): Promise<HTMLElement> {
       "items-center",
       "justify-center",
       "mt-6",
-      "gap-4",
+      "gap-4"
     );
   const avatarImage = document.createElement("img");
   avatarImage.src = user.avatar?.url ?? GUEST_PROFILE.avatar?.url ?? "";
   avatarImage.alt = user.avatar?.alt ?? GUEST_PROFILE.avatar?.alt ?? "";
   avatarImage.classList.add("w-30", "h-30", "rounded-full", "object-cover");
 
+  
+
   const username = document.createElement("h2");
   username.textContent = loggedIn
     ? `Hello, ${user.name}!`
     : `Hello, ${GUEST_PROFILE.name}!`;
-
+username.classList.add('font-bold');
   userInfo.append(avatarImage, username);
   sidebar.append(userInfo);
   const nav = document.createElement("nav");
@@ -63,7 +64,7 @@ export async function buildSidebar(): Promise<HTMLElement> {
         `${ALL_PROFILES_URL}/${encodeURIComponent(user.name)}`,
       );
       credits.textContent = response?.data
-        ? `Balance: ${formatCurrency(String(response.data.credits))}`
+        ? `Balance ${formatCurrency(String(response.data.credits))}`
         : "No credits";
     } catch {
       credits.textContent = "No credits";
@@ -90,10 +91,10 @@ export async function buildSidebar(): Promise<HTMLElement> {
 
 export function buildHeader(sidebar: HTMLElement): HTMLElement {
   const header = document.createElement("header");
-  header.classList.add("flex", "items-center", "p-2", "relative", "z-50", 'justify-between', 'relative');
+  header.classList.add("flex", "items-center", "p-4", "relative", "z-50", 'justify-between', 'relative');
 
   const themeModeToggle = document.createElement('button');
-  themeModeToggle.classList.add('flex', 'flex-row', 'items-center');
+  themeModeToggle.classList.add('flex', 'flex-row', 'items-center', 'cursor-pointer');
   themeModeToggle.id = 'theme-mode-toggle';
   renderThemeIcon(themeModeToggle);
   themeModeToggle.addEventListener('click', () => {
@@ -103,6 +104,7 @@ export function buildHeader(sidebar: HTMLElement): HTMLElement {
   const toggle = document.createElement("button");
   toggle.id = "menu-toggle";
   toggle.textContent = "☰";
+  toggle.classList.add('cursor-pointer');
   toggle.setAttribute("aria-controls", sidebar.id);
 
   const overlay = document.createElement('div');
@@ -135,4 +137,15 @@ export function buildHeader(sidebar: HTMLElement): HTMLElement {
   });
   header.append(toggle, themeModeToggle);
   return header;
+}
+
+export async function init(): Promise<void> {
+  if (document.body.dataset.layoutInit) return;
+  document.body.dataset.layoutInit = 'true';
+
+redirect()
+initTheme();
+const sidebar = await buildSidebar();
+document.body.prepend(sidebar, buildHeader(sidebar));
+
 }
