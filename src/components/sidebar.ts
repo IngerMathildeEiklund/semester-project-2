@@ -12,33 +12,31 @@ import { redirect } from "../storage/session";
 
 export async function buildSidebar(): Promise<HTMLElement> {
   const sidebar = document.createElement("aside");
-  sidebar.classList.add("sidebar", "flex", "flex-col", 'gap-4');
+  sidebar.classList.add("sidebar", "flex", "flex-col", "gap-4");
   sidebar.id = "sidebar";
-  sidebar.classList.add("flex", "flex-col", 'bg-mist-100', 'dark:bg-mist-900');
+  sidebar.classList.add("flex", "flex-col", "bg-mist-100", "dark:bg-mist-900");
   const loggedIn = isLoggedIn();
   const user = getDisplayUser();
 
   const userInfo = document.createElement("section");
-    userInfo.classList.add(
-      "flex",
-      "flex-col",
-      "items-center",
-      "justify-center",
-      "mt-6",
-      "gap-4"
-    );
+  userInfo.classList.add(
+    "flex",
+    "flex-col",
+    "items-center",
+    "justify-center",
+    "mt-6",
+    "gap-4",
+  );
   const avatarImage = document.createElement("img");
   avatarImage.src = user.avatar?.url ?? GUEST_PROFILE.avatar?.url ?? "";
   avatarImage.alt = user.avatar?.alt ?? GUEST_PROFILE.avatar?.alt ?? "";
   avatarImage.classList.add("w-30", "h-30", "rounded-full", "object-cover");
 
-  
-
   const username = document.createElement("h2");
   username.textContent = loggedIn
     ? `Hello, ${user.name}!`
     : `Hello, ${GUEST_PROFILE.name}!`;
-username.classList.add('font-bold');
+  username.classList.add("font-bold");
   userInfo.append(avatarImage, username);
   sidebar.append(userInfo);
   const nav = document.createElement("nav");
@@ -48,7 +46,7 @@ username.classList.add('font-bold');
     endSessionBTN.textContent = "End session";
     endSessionBTN.addEventListener("click", () => {
       endGuestSession();
-      window.location.href = "/pages/login.html";
+      window.location.href = `${import.meta.env.BASE_URL}pages/login.html`;
     });
     endSessionBTN.classList.add("btn");
     nav.append(endSessionBTN);
@@ -72,7 +70,7 @@ username.classList.add('font-bold');
 
     const viewProfileBTN = document.createElement("button");
     viewProfileBTN.addEventListener("click", () => {
-      window.location.href = `/pages/profile.html?name=${encodeURIComponent(user.name)}`;
+      window.location.href = `${import.meta.env.BASE_URL}pages/profile.html?name=${encodeURIComponent(user.name)}`;
     });
     const logoutBTN = document.createElement("button");
     logoutBTN.addEventListener("click", () => {
@@ -91,25 +89,46 @@ username.classList.add('font-bold');
 
 export function buildHeader(sidebar: HTMLElement): HTMLElement {
   const header = document.createElement("header");
-  header.classList.add("flex", "items-center", "p-4", "relative", "z-50", 'justify-between', 'relative');
+  header.classList.add(
+    "flex",
+    "items-center",
+    "p-4",
+    "relative",
+    "z-50",
+    "justify-between",
+    "relative",
+  );
 
-  const themeModeToggle = document.createElement('button');
-  themeModeToggle.classList.add('flex', 'flex-row', 'items-center', 'cursor-pointer');
-  themeModeToggle.id = 'theme-mode-toggle';
+  const themeModeToggle = document.createElement("button");
+  themeModeToggle.classList.add(
+    "flex",
+    "flex-row",
+    "items-center",
+    "cursor-pointer",
+  );
+  themeModeToggle.id = "theme-mode-toggle";
   renderThemeIcon(themeModeToggle);
-  themeModeToggle.addEventListener('click', () => {
+  themeModeToggle.addEventListener("click", () => {
     toggleTheme();
     renderThemeIcon(themeModeToggle);
-  })
+  });
   const toggle = document.createElement("button");
   toggle.id = "menu-toggle";
   toggle.textContent = "☰";
-  toggle.classList.add('cursor-pointer');
+  toggle.classList.add("cursor-pointer");
   toggle.setAttribute("aria-controls", sidebar.id);
 
-  const overlay = document.createElement('div');
-  overlay.id = 'sidebar-overlay';
-  overlay.classList.add('fixed', 'inset-0', 'backdrop-brightness-50', 'transition-opacity', 'duration-300', 'opacity-0', 'pointer-events-none');
+  const overlay = document.createElement("div");
+  overlay.id = "sidebar-overlay";
+  overlay.classList.add(
+    "fixed",
+    "inset-0",
+    "backdrop-brightness-50",
+    "transition-opacity",
+    "duration-300",
+    "opacity-0",
+    "pointer-events-none",
+  );
   document.body.append(overlay);
 
   const setOpen = (isOpen: boolean) => {
@@ -117,12 +136,11 @@ export function buildHeader(sidebar: HTMLElement): HTMLElement {
     toggle.setAttribute("aria-expanded", String(isOpen));
     toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
     toggle.textContent = isOpen ? "✕" : "☰";
-    toggle.classList.add('text-xl');
+    toggle.classList.add("text-xl");
 
-    overlay.classList.toggle('opacity-100', isOpen);
-    overlay.classList.toggle('opacity-0', !isOpen);
-    overlay.classList.toggle('pointer-events-none', !isOpen);
-
+    overlay.classList.toggle("opacity-100", isOpen);
+    overlay.classList.toggle("opacity-0", !isOpen);
+    overlay.classList.toggle("pointer-events-none", !isOpen);
   };
   setOpen(false);
 
@@ -141,11 +159,10 @@ export function buildHeader(sidebar: HTMLElement): HTMLElement {
 
 export async function init(): Promise<void> {
   if (document.body.dataset.layoutInit) return;
-  document.body.dataset.layoutInit = 'true';
+  document.body.dataset.layoutInit = "true";
 
-redirect()
-initTheme();
-const sidebar = await buildSidebar();
-document.body.prepend(sidebar, buildHeader(sidebar));
-
+  redirect();
+  initTheme();
+  const sidebar = await buildSidebar();
+  document.body.prepend(sidebar, buildHeader(sidebar));
 }

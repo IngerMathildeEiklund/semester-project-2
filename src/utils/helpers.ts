@@ -11,7 +11,7 @@ export function getIdByParams(): string | undefined {
 
 export function getNameByParams(): string | undefined {
   const urlParams = new URLSearchParams(window.location.search);
-  const name = urlParams.get('name');
+  const name = urlParams.get("name");
   if (!name) return;
   return name;
 }
@@ -25,7 +25,7 @@ export function transformDate(date: string): string {
     minute: "2-digit",
     hour12: false,
     timeZone: "Europe/Oslo",
-    year: "numeric"
+    year: "numeric",
   });
 }
 
@@ -33,8 +33,7 @@ export function getLoggedInUser(): UserProfile | null {
   return storage.load<UserProfile>("profile") ?? GUEST_PROFILE;
 }
 
-// ERROR HELPERS ///  
-
+// ERROR HELPERS ///
 
 export function clearFieldErrors(fields: FieldReference[]): void {
   for (const { inputId, errorId } of fields) {
@@ -77,9 +76,9 @@ export const isValidImage = (value: string) =>
     img.src = value;
   });
 
-  /// several fields that need validation // 
+/// several fields that need validation //
 
-  export async function validateImageFields(
+export async function validateImageFields(
   container: HTMLElement,
 ): Promise<FieldError[]> {
   const fields = Array.from(
@@ -127,7 +126,9 @@ export const isValidImage = (value: string) =>
   return results.flat();
 }
 
-export function clearFieldErrorsSeveralImages(root: ParentNode = document): void {
+export function clearFieldErrorsSeveralImages(
+  root: ParentNode = document,
+): void {
   root.querySelectorAll<HTMLElement>('[id$="-error"]').forEach((el) => {
     el.textContent = "";
   });

@@ -2,20 +2,20 @@ type MessageType = "success" | "warning" | "error";
 
 export function toastNotification(message: string, type: MessageType): void {
   const toastContainer = document.getElementById("toast-container");
-  toastContainer?.classList.add('toast-container', 'cursor-pointer');
+  toastContainer?.classList.add("toast-container", "cursor-pointer");
   if (!toastContainer) return;
 
   const toastElement = document.createElement("div");
-  toastElement.setAttribute("role", type === 'error' ? 'alert' : 'status');
+  toastElement.setAttribute("role", type === "error" ? "alert" : "status");
   toastElement.classList.add("toast", type);
   toastElement.textContent = message;
-  toastElement.classList.add('word-break');
+  toastElement.classList.add("word-break");
 
-  const closeBtn = document.createElement('button');
-  closeBtn.type = 'button';
-  closeBtn.textContent = 'X';
-  closeBtn.setAttribute('aria-label', 'Dismiss notification');
-  closeBtn.addEventListener('click', () => toastElement.remove());
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.textContent = "X";
+  closeBtn.setAttribute("aria-label", "Dismiss notification");
+  closeBtn.addEventListener("click", () => toastElement.remove());
   toastElement.append(closeBtn);
   toastContainer.appendChild(toastElement);
 
@@ -28,12 +28,11 @@ export function toastNotification(message: string, type: MessageType): void {
     toastElement.remove();
   });
 
-  toastElement.addEventListener('mouseenter', () =>{
+  toastElement.addEventListener("mouseenter", () => {
     clearTimeout(timeoutID);
-  })
+  });
 
-  toastElement.addEventListener('focusin', () => {
+  toastElement.addEventListener("focusin", () => {
     clearTimeout(timeoutID);
-  })
+  });
 }
-

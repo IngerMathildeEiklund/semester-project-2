@@ -7,14 +7,24 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-        <a class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-2 focus:underline" href="#main"> Skip to content</a>
-<main id="main" tabindex="-1" class="container mx-auto flex flex-col p-2 mt-8">
+    <a
+      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-2 focus:underline"
+      href="#main"
+    >
+      Skip to content</a
+    >
+    <main
+      id="main"
+      tabindex="-1"
+      class="container mx-auto mt-8 flex flex-col p-2"
+    >
       <div id="toast-container" role="status" aria-live="polite"></div>
-    
+
       <h1 class="mb-4 text-center text-3xl font-bold md:mb-9">Register</h1>
       <section>
         <form
-          id="registration-form" novalidate
+          id="registration-form"
+          novalidate
           class="flex flex-col justify-center gap-6 p-4 md:gap-8 md:p-9"
         >
           <div class="flex w-full flex-col gap-2 self-center">
@@ -23,7 +33,9 @@
               class="flex flex-row items-center gap-2"
               >Username
             </label>
-            <p id="registration-username-hint" class="text-sm" >Only letters, numbers and underscores are allowed</p>
+            <p id="registration-username-hint" class="text-sm">
+              Only letters, numbers and underscores are allowed
+            </p>
             <input
               id="registration-username"
               aria-describedby="registration-username-hint registration-username-error"
@@ -34,7 +46,6 @@
               class="input mb-4"
             />
             <p id="registration-username-error" class="text-red-800"></p>
-            
           </div>
           <div class="flex w-full flex-col gap-2 self-center">
             <label
@@ -42,8 +53,10 @@
               class="flex flex-row items-center gap-2"
             >
               Email
-              </label>
-                <p id="registration-email-hint" class="text-sm">Valid email format '@stud.noroff.no'</p>
+            </label>
+            <p id="registration-email-hint" class="text-sm">
+              Valid email format '@stud.noroff.no'
+            </p>
             <input
               class="input mb-4"
               aria-describedby="registration-email-hint registration-email-error"
@@ -51,8 +64,8 @@
               type="email"
               name="email"
               required
-            /> 
-            
+            />
+
             <p id="registration-email-error" class="text-red-800"></p>
           </div>
           <div class="flex w-full flex-col gap-2 self-center">
@@ -61,8 +74,10 @@
               class="flex flex-row items-center gap-2"
             >
               Password
-              </label>
-                <p id="registration-password-hint" class="text-sm"> Minimum 8 characters </p>
+            </label>
+            <p id="registration-password-hint" class="text-sm">
+              Minimum 8 characters
+            </p>
             <input
               class="input mb-4"
               aria-describedby="registration-password-hint registration-password-error"
@@ -71,7 +86,7 @@
               name="password"
               required
             />
-            
+
             <p id="registration-password-error" class="text-red-800"></p>
           </div>
           <div class="flex w-full flex-col gap-2 self-center">
@@ -80,9 +95,11 @@
               class="flex flex-row items-center gap-2"
             >
               Repeat password
-              </label>
-                <p id="registration-password-repeat-hint" class="text-sm"> Passwords must match </p>
-                
+            </label>
+            <p id="registration-password-repeat-hint" class="text-sm">
+              Passwords must match
+            </p>
+
             <input
               class="input mb-4"
               id="registration-password-repeat"
@@ -91,26 +108,37 @@
               name="confirmPassword"
               required
             />
-            
+
             <p id="registration-password-repeat-error" class="text-red-800"></p>
           </div>
-          <p id="optional-fields-hint" class="text-green-950 bg-green-100 border-blue-960 border rounded-2xl p-4 mb-2 mt-2"><b>Optional fields</b> The following fields are optional and can be added at a later date from your profile page</p>
+          <p
+            id="optional-fields-hint"
+            class="border-blue-960 mt-2 mb-2 rounded-2xl border bg-green-100 p-4 text-green-950"
+          >
+            <b>Optional fields</b> The following fields are optional and can be
+            added at a later date from your profile page
+          </p>
 
-          <p id="avatar-banner-url-hint" class="text-blue-950 bg-blue-100 border-blue-960 border rounded-2xl p-4 mb-2 mt-2"><b>Hint! </b>Get an accessible image url and banner url by right clicking an image and selecting "copy image address" </p>
+          <p
+            id="avatar-banner-url-hint"
+            class="border-blue-960 mt-2 mb-2 rounded-2xl border bg-blue-100 p-4 text-blue-950"
+          >
+            <b>Hint! </b>Get an accessible image url and banner url by right
+            clicking an image and selecting "copy image address"
+          </p>
           <div class="flex w-full flex-col gap-2 self-center">
-            <label for="register-image-url">Avatar image</label>            
+            <label for="register-image-url">Avatar image</label>
             <p id="registration-image-url-hint" class="text-sm">
               Must be an accessible and valid url
             </p>
             <input
               type="url"
-              aria-describedby="registration-image-url-hint registration-image-url-error" 
+              aria-describedby="registration-image-url-hint registration-image-url-error"
               class="input mb-4"
               id="register-image-url"
               name="avatarUrl"
             />
             <p id="registration-image-url-error" class="text-red-800"></p>
-
           </div>
           <div class="flex w-full flex-col gap-2 self-center">
             <label for="register-image-alt"> Describe your avatar image</label>
@@ -126,7 +154,9 @@
           </div>
           <div class="flex w-full flex-col gap-2 self-center">
             <label for="banner">Banner image</label>
-            <p id="registration-banner-hint" class="text-sm"> Must be an accessible and valid url</p>
+            <p id="registration-banner-hint" class="text-sm">
+              Must be an accessible and valid url
+            </p>
             <input
               class="input mb-4"
               aria-describedby="registration-banner-hint registration-banner-error"
@@ -138,7 +168,9 @@
           </div>
           <div class="flex w-full flex-col gap-2 self-center">
             <label for="banner-alt">Describe your banner image</label>
-            <p id="registration-banner-alt-hint" class="text-sm"> Max characters: 120</p>
+            <p id="registration-banner-alt-hint" class="text-sm">
+              Max characters: 120
+            </p>
             <input
               type="text"
               aria-describedby="registration-banner-alt-hint registration-banner-alt-error"
@@ -147,9 +179,12 @@
               name="bannerAlt"
             />
             <p id="registration-banner-alt-error" class="text-red-800"></p>
-          </div>          <div class="flex w-full flex-col gap-2 self-center">
+          </div>
+          <div class="flex w-full flex-col gap-2 self-center">
             <label for="bio">Bio</label>
-            <p id="registration-bio-hint" class="text-sm"> Write something about yourself (max 160 characters)</p>
+            <p id="registration-bio-hint" class="text-sm">
+              Write something about yourself (max 160 characters)
+            </p>
             <textarea
               class="input mb-4"
               maxlength="160"
@@ -162,9 +197,16 @@
           </div>
           <p class="mb-4 text-center">
             Already have an account? Login
-            <a href="/pages/login.html" class="font-bold">here</a>
+            <a href="/semester-project-2/pages/login.html" class="font-bold"
+              >here</a
+            >
           </p>
-          <p id="registration-status" role="status" aria-live="polite" class="text-sm"></p>
+          <p
+            id="registration-status"
+            role="status"
+            aria-live="polite"
+            class="text-sm"
+          ></p>
           <button type="submit" class="btn" id="submit-button">Sign up</button>
         </form>
       </section>

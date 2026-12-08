@@ -1,21 +1,23 @@
 import { storage } from "./storage";
 
-const STORAGE_KEY = 'theme';
+const STORAGE_KEY = "theme";
 
 export function initTheme(): void {
-    const saved = storage.load<string>('theme');
-    const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.classList.toggle('dark', dark);
+  const saved = storage.load<string>("theme");
+  const dark = saved
+    ? saved === "dark"
+    : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.classList.toggle("dark", dark);
 }
 
 export function isDark(): boolean {
-    return document.documentElement.classList.contains('dark');
+  return document.documentElement.classList.contains("dark");
 }
 
 export function toggleTheme(): void {
-    const dark = !isDark();
-    document.documentElement.classList.toggle('dark', dark);
-    storage.save(STORAGE_KEY, dark ? 'dark' : 'light');
+  const dark = !isDark();
+  document.documentElement.classList.toggle("dark", dark);
+  storage.save(STORAGE_KEY, dark ? "dark" : "light");
 }
 
 const sun = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-sun-high">
@@ -38,10 +40,11 @@ const moon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" vie
 	<path d="M19 11h2m-1 -1v2" />
 </svg>`;
 
-
 export function renderThemeIcon(button: HTMLButtonElement): void {
-    const dark = isDark();
-    button.innerHTML = dark ? moon : sun;
-    button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  const dark = isDark();
+  button.innerHTML = dark ? moon : sun;
+  button.setAttribute(
+    "aria-label",
+    dark ? "Switch to light mode" : "Switch to dark mode",
+  );
 }
-

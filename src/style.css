@@ -3,22 +3,15 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-
-/* :root {
-  --background-error: #f8c6c6;
-  --text-error: #880000;
-  --background-warning: #ffe1bf;
-  --text-warning: #995200;
-  --background-success: #cdf2ca;
-  --text-success: #096800;
-} */
-
 @layer base {
   body {
     @apply text-mist-900 bg-mist-100 dark:text-mist-100 dark:bg-mist-900 font-noto-sans;
   }
   button {
-    @apply font-nunito;
+    @apply font-nunito cursor-pointer;
+  }
+  :focus-visible {
+    @apply outline-4 outline-offset-2 outline-indigo-600 dark:outline-indigo-400;
   }
 }
 
@@ -30,10 +23,10 @@
 
 @layer components {
   .btn {
-    @apply inline-flex w-fit cursor-pointer items-center justify-center self-center rounded-md bg-linear-to-r from-teal-600 to-indigo-600 text-white p-1 px-9 hover:drop-shadow-md hover:scale-101; text-shadow: 2px 2px 5px rgb(0 0 0 / 1);
+    @apply inline-flex w-fit cursor-pointer items-center justify-center self-center rounded-md bg-linear-to-r from-violet-600 to-indigo-600 text-white p-1 px-9 hover:drop-shadow-md hover:scale-101; text-shadow: 2px 2px 5px rgb(0 0 0 / 1);
   }
   .btn:disabled {
-    @apply cursor-not-allowed;
+    @apply cursor-not-allowed opacity-50;
   }
   .btn-secondary {
     @apply cursor-pointer text-current bg-transparent;
@@ -41,8 +34,14 @@
   .btn-secondary:hover {
     @apply underline underline-offset-2;
   }
+  .tags {
+    @apply font-nunito rounded-full px-3 py-1 w-fit bg-linear-to-r from-teal-600 to-violet-600 text-mist-50; text-shadow: 2px 2px 5px rgb(0 0 0 / 1);
+  }
   .input {
-    @apply rounded-md border p-2 mb-2 md:mb-4 border-mist-600 bg-mist-200 dark:border-mist-400 dark:bg-mist-700;
+    @apply rounded-md border p-1.5 border-mist-600 bg-mist-200 dark:border-mist-400 dark:bg-mist-700;
+  }
+    .search-input {
+    @apply rounded-md border border-mist-600 bg-mist-200 dark:border-mist-400 dark:bg-mist-700;
   }
   .skip-to-main-content-link {
     @apply left-1/2 absolute 
@@ -75,10 +74,10 @@
     @apply text-sky-800 dark:text-sky-300;
   }
   .pagination-btn {
-    @apply text-mist-600 p-1.5 rounded-md w-fit border bg-transparent dark:text-mist-300 cursor-pointer;
+    @apply text-mist-800 p-1.5 rounded-md w-fit bg-transparent dark:text-mist-300 cursor-pointer;
   }
   .pagination-btn-disabled {
-    @apply cursor-not-allowed text-mist-500 border-mist-500 dark:text-mist-600 dark:border-mist-600;
+    @apply cursor-not-allowed opacity-70;
   }
   .pagination-btn-active {
     @apply font-bold bg-mist-200 dark:bg-mist-800;
@@ -98,11 +97,7 @@
   .toast.warning {
     @apply text-orange-800 bg-orange-200;
   }
-}
-
-
-.btn[aria-disabled="true"] {
-  opacity: 0.6;
-  cursor: progress;
-  pointer-events: none;
+  .btn[aria-disabled="true"] {
+    @apply opacity-90 cursor-not-allowed pointer-events-none
+  }
 }

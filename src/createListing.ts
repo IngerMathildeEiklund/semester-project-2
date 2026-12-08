@@ -4,12 +4,17 @@ import type {
   CreateNewListingFormElements,
   CreateListing,
   CreateListingResponse,
-  Media, FieldError
+  Media,
+  FieldError,
 } from "./utils/types";
 import { ALL_LISTINGS_URL } from "./api/constants";
 import { getErrorMessage } from "./error/apiError";
 import { collectListingMedia, setupImageFields } from "./utils/imageFields";
-import { showFieldErrors, clearFieldErrorsSeveralImages, validateImageFields } from "./utils/helpers";
+import {
+  showFieldErrors,
+  clearFieldErrorsSeveralImages,
+  validateImageFields,
+} from "./utils/helpers";
 import { init } from "./components/sidebar";
 
 init();
@@ -44,34 +49,31 @@ async function createNewListing(
 const createListingForm = document.getElementById(
   "create-listing-form",
 ) as HTMLFormElement;
-  const imagesContainer = document.getElementById(
-    "images-container",
-  ) as HTMLDivElement;
-  const successDiv = document.getElementById(
-    "successful-listing",
-  ) as HTMLDivElement;
-  const successLink = successDiv.querySelector("a") as HTMLAnchorElement;
+const imagesContainer = document.getElementById(
+  "images-container",
+) as HTMLDivElement;
+const successDiv = document.getElementById(
+  "successful-listing",
+) as HTMLDivElement;
+const successLink = successDiv.querySelector("a") as HTMLAnchorElement;
 
-  const submitFormBTN = document.getElementById(
-    "create-listing-btn",
-  ) as HTMLButtonElement;
-  const addImageBTN = document.getElementById(
-    "add-image-btn",
-  ) as HTMLButtonElement;
-const statusText = document.getElementById(
-    "status",
-  ) as HTMLParagraphElement;
+const submitFormBTN = document.getElementById(
+  "create-listing-btn",
+) as HTMLButtonElement;
+const addImageBTN = document.getElementById(
+  "add-image-btn",
+) as HTMLButtonElement;
+const statusText = document.getElementById("status") as HTMLParagraphElement;
 
 setupImageFields(addImageBTN, imagesContainer);
 
 createListingForm?.addEventListener("submit", async (event) => {
-
   event.preventDefault();
   clearFieldErrorsSeveralImages(createListingForm);
 
   const elements = createListingForm.elements as CreateNewListingFormElements;
 
-      const resetSubmit = () => {
+  const resetSubmit = () => {
     submitFormBTN.disabled = false;
     submitFormBTN.removeAttribute("aria-disabled");
     submitFormBTN.textContent = "Save changes";
@@ -107,10 +109,10 @@ createListingForm?.addEventListener("submit", async (event) => {
       message: "Listing must have a set expiration date",
     });
   }
-      if (formData.media && formData.media.length > 0) {
-      statusText.textContent = "Validating images...";
-      submitFormBTN.textContent = "Validating images...";
-    }
+  if (formData.media && formData.media.length > 0) {
+    statusText.textContent = "Validating images...";
+    submitFormBTN.textContent = "Validating images...";
+  }
   errors.push(...(await validateImageFields(imagesContainer)));
 
   if (errors.length > 0) {
@@ -133,7 +135,7 @@ createListingForm?.addEventListener("submit", async (event) => {
     successDiv.classList.remove("hidden");
     createListingForm.reset();
     imagesContainer.replaceChildren();
-    successLink.href = `/pages/listing.html?id=${response.data.id}`;
+    successLink.href = `${import.meta.env.BASE_URL}pages/listing.html?id=${response.data.id}`;
     successDiv.focus();
   } catch (error) {
     toastNotification(getErrorMessage(error), "error");

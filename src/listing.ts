@@ -8,7 +8,6 @@ import { init } from "./components/sidebar";
 
 init();
 
-
 export async function fetchOneListing(
   listingId: string,
 ): Promise<Listing | null> {
@@ -37,9 +36,11 @@ function renderOneListing(
     return;
   }
   if (isGuest()) {
-  const guestBidDisabledMessage = document.getElementById("bids-disabled-guest") as HTMLParagraphElement;
-  guestBidDisabledMessage.classList.remove("hidden");
-}
+    const guestBidDisabledMessage = document.getElementById(
+      "bids-disabled-guest",
+    ) as HTMLParagraphElement;
+    guestBidDisabledMessage.classList.remove("hidden");
+  }
   const oneListingElement = createCard(listing, {
     detailed: true,
     bids: listing.bids,
@@ -58,12 +59,11 @@ async function getOneListing(): Promise<void> {
 
 export async function reRenderOneListing(): Promise<void> {
   if (!oneListingContainer) return;
-  oneListingContainer.innerHTML = '';
+  oneListingContainer.innerHTML = "";
   const id = getIdByParams();
   if (!id) return;
   const response = await fetchOneListing(id);
   renderOneListing(response, oneListingContainer);
-
 }
 
 getOneListing();

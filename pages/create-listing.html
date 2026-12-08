@@ -18,13 +18,18 @@
       tabindex="-1"
       class="container mx-auto mt-8 flex flex-col p-2"
     >
-      <button type="button" id="back-btn" class="back-btn" aria-label="Go back to last page">
+      <button
+        type="button"
+        id="back-btn"
+        class="back-btn"
+        aria-label="Go back to last page"
+      >
         <span aria-hidden="true">&larr;</span>Back
       </button>
       <h1 class="mb-4 text-2xl">Create a new listing</h1>
       <div
         id="successful-listing"
-        class="hidden items-center justify-center rounded-2xl border border-green-800 bg-green-200 text-green-800 p-4"
+        class="hidden items-center justify-center rounded-2xl border border-green-800 bg-green-200 p-4 text-green-800"
         aria-live="polite"
         role="status"
       >
@@ -33,7 +38,11 @@
           Click here to view the newly created listing
         </a>
       </div>
-      <form id="create-listing-form" class="flex flex-col gap-2 md:gap-4" novalidate>
+      <form
+        id="create-listing-form"
+        class="flex flex-col gap-2 md:gap-4"
+        novalidate
+      >
         <p id="status" role="status" class="sr-only"></p>
         <label for="listing-title"> Title (required) </label>
         <p id="title-hint" class="text-sm">
@@ -84,7 +93,7 @@
 
         <p
           id="avatar-banner-url-hint"
-          class="border-sky-900 text-sky-900 bg-sky-100 mt-2 mb-2 rounded-2xl border p-4"
+          class="mt-2 mb-2 rounded-2xl border border-sky-900 bg-sky-100 p-4 text-sky-900"
         >
           <b>Hint! </b>Get an accessible image url and banner url by right
           clicking an image and selecting "copy image address"

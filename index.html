@@ -8,51 +8,113 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <a class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-2 focus:underline" href="#main"> Skip to content</a>
-    <main id="main" tabindex="-1" class="container mx-auto flex flex-col p-2 mt-8">
-        <div id="toast-container" role="status" aria-live="polite"></div>
-      <button type="button" id="back-btn" class="back-btn" aria-label="Go back to last page"><span aria-hidden="true">&larr;</span>Back</button>
-      <div class="flex flex-col justify-center mb-8 md:flex-row items center md:justify-between"> 
-      <h1 id="listings-header" class="text-2xl mb-4 text-center md:text-left md:mb-0">Latest listings</h1>
-       <button id="add-listing-btn" class="btn"> <a href="/pages/create-listing.html"> Create a new listing </a> </button>
-    </div>
-     
-      <form class="flex flex-col md:flex-row mb-4 flex-wrap gap-2" role="search"> 
-        <div class="flex flex-row flex-1 justify-between gap-2 items-center"> 
-      <label for="searchbar"> Search listings</label>
-      <input id="searchbar" type="search" class="input max-w-full">
-      </div>
-      <div class="flex flex-1 flex-row justify-between items-center gap-2"> 
-      <label for="status-filter"> Status </label>
-      <select id="status-filter" name="filter">
-        <option value="" class="dark:bg-mist-900">All</option>
-        <option value="true" class="dark:bg-mist-900">Active</option>
-        <option value="false" class="dark:bg-mist-900">Ended</option>
-      </select>
-    </div>      
-    <div class="flex flex-row flex-1 justify-between items-center gap-2">
-        <label for="tag-filter">Filter by tag</label>
-        <input id="tag-filter" list="tag-options" class="w-20 lg:w-auto" placeholder="All tags"/>
-        <datalist id="tag-options"></datalist>
-      </div>
-  </form>
-      <ul
-        id="listings" aria-labelledby="listings-header"
-        class="grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+    <a
+      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-2 focus:underline"
+      href="#main"
+    >
+      Skip to content</a
+    >
+    <main
+      id="main"
+      tabindex="-1"
+      class="container mx-auto mt-8 flex flex-col p-2"
+    >
+      <div id="toast-container" role="status" aria-live="polite"></div>
+      <button
+        type="button"
+        id="back-btn"
+        class="back-btn"
+        aria-label="Go back to last page"
       >
-    </ul>      
+        <span aria-hidden="true">&larr;</span>Back
+      </button>
+      <div
+        class="items center mb-8 flex flex-col justify-center md:flex-row md:justify-between"
+      >
+        <h1
+          id="listings-header"
+          class="mb-4 text-center text-2xl md:mb-0 md:text-left"
+        >
+          Latest listings
+        </h1>
+        <button id="add-listing-btn" class="btn">
+          <a href="/semester-project-2/pages/create-listing.html">
+            Create a new listing
+          </a>
+        </button>
+      </div>
+
+      <form
+        id="search-filter-form"
+        class="mb-4 flex flex-col flex-wrap justify-between gap-2 md:gap-4 lg:flex-row"
+        role="search"
+      >
+        <div class="flex flex-1 flex-row items-center justify-between gap-2">
+          <label for="searchbar"> Search listings</label>
+          <input
+            id="searchbar"
+            type="search"
+            class="search-input"
+            aria-describedby="search-filter-message"
+          />
+        </div>
+        <div class="flex flex-1 flex-row items-center justify-between gap-2">
+          <label for="status-filter"> Status </label>
+          <select id="status-filter" name="filter">
+            <option value="" class="dark:bg-mist-900">All</option>
+            <option value="true" class="dark:bg-mist-900">Active</option>
+            <option value="false" class="dark:bg-mist-900">Ended</option>
+          </select>
+        </div>
+        <div class="flex flex-1 flex-row items-center justify-between gap-2">
+          <label for="tag-filter">Filter by tag</label>
+          <input
+            id="tag-filter"
+            list="tag-options"
+            class="w-20 lg:w-auto"
+            placeholder="All tags"
+          />
+          <datalist id="tag-options"></datalist>
+        </div>
+      </form>
+      <div
+        role="status"
+        id="search-status-message"
+        class="mb-4 flex hidden flex-col rounded-md border border-sky-800 bg-sky-200 p-4 text-sky-800"
+      >
+        <p id="search-filter-message">
+          Searching for listings cannot be combined with filtering. You may use
+          the search alone, or the status and filter alone or together.
+        </p>
+        <button
+          type="button"
+          class="btn-secondary"
+          id="dismiss-message"
+          aria-label="Dismiss message"
+        >
+          Dismiss
+        </button>
+      </div>
+      <ul
+        id="listings"
+        aria-labelledby="listings-header"
+        class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      ></ul>
       <p id="error-msg" role="status"></p>
 
-      <div class=" flex items-center justify-center mt-4"> 
-      <p id="page-info" aria-live="polite"></p>
-    </div>
-      <nav class="flex flex-row items-center justify-center gap-2 mb-8 mt-6 md:gap-4" id="pagination" aria-label="Pagination">
-        
-        <button id="prev-btn"> Previous </button>
+      <div class="mt-4 flex items-center justify-center">
+        <p id="page-info" aria-live="polite"></p>
+      </div>
+      <nav
+        class="mt-6 mb-8 flex flex-row items-center justify-center gap-2 md:gap-4"
+        id="pagination"
+        aria-label="Pagination"
+      >
+        <button id="prev-btn">Previous</button>
         <button id="page-btn-1" class="page-btn">1</button>
         <button id="page-btn-2" class="page-btn">2</button>
         <button id="page-btn-3" class="page-btn">3</button>
-        <button id="next-btn"> Next</button>
+        <button id="next-btn">Next</button>
       </nav>
     </main>
     <script type="module" src="/src/index.ts"></script>

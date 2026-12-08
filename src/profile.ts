@@ -26,7 +26,7 @@ redirectToLogin();
 function redirectToLogin(): void {
   if (isGuest()) {
     storage.save("authenticatedEndpoint", "true");
-    window.location.href = "/pages/login.html";
+    window.location.href = `${import.meta.env.BASE_URL}pages/login.html`;
   }
 }
 
@@ -310,7 +310,7 @@ export function renderOneProfile(profile: OneProfile): HTMLElement {
   } else {
     bio.textContent = profile.bio ?? "";
   }
-  credits.textContent = `Current balance: ${formatCurrency(String(profile.credits))}`;
+  credits.textContent = `Current balance ${formatCurrency(String(profile.credits))}`;
   credits.classList.add("font-bold");
   bio.classList.add("items-center", "justify-center", "text-center");
 
@@ -331,10 +331,15 @@ export function renderOneProfile(profile: OneProfile): HTMLElement {
     "translate-y-1/4",
     "w-40",
     "h-40",
+    "border-4",
+    "border-mist-100",
+    "dark:border-mist-900",
+    "drop-shadow-black",
     "rounded-full",
     "object-cover",
-    "border-4",
-    "border-white",
+    "lg:h-50",
+    "lg:w-50",
+    "lg:left-1/6",
   );
 
   detailsWrapper.classList.add(
@@ -345,7 +350,10 @@ export function renderOneProfile(profile: OneProfile): HTMLElement {
     "justify-center",
     "items-center",
     "mb-15",
+    "lg:justify-left",
+    "lg:text-left",
   );
+  username.classList.add("lg:text-2xl");
 
   profileWrapper.append(bannerAvatarWrapper, detailsWrapper);
   return profileWrapper;

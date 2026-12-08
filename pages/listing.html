@@ -7,45 +7,122 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <dialog id="update-listing-modal"></dialog>
-    <dialog id="delete-listing-modal"></dialog>
-    <a class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-2 focus:underline" href="#main"> Skip to content</a>
-    <main id="main" tabindex="-1" class="container mx-auto flex flex-col p-2 mt-8">
+    <dialog
+      id="update-listing-modal"
+      class="m-auto w-full max-w-xl rounded-md p-0 backdrop:bg-black/50"
+    ></dialog>
+    <dialog
+      id="delete-listing-modal"
+      class="m-auto w-full max-w-xl rounded-md p-0 backdrop:bg-black/50"
+    ></dialog>
+    <a
+      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-2 focus:underline"
+      href="#main"
+    >
+      Skip to content</a
+    >
+    <main
+      id="main"
+      tabindex="-1"
+      class="container mx-auto mt-8 flex flex-col p-2"
+    >
       <div id="toast-container" role="status" aria-live="polite"></div>
-      <button type="button" id="back-btn" class="back-btn" aria-label="Go back to last page"><span aria-hidden="true">&larr;</span>Back</button>
-      <h1 class="text-3xl mb-8"> Listing </h1>
-      <section class="grid grid-cols-1 gap-4 xl:grid-cols-3"> 
-      <section id="one-listing" class="xl:col-span-2"> </section>
-      <section id="bids-container" class="card shadow-card flex flex-col rounded-md p-4" aria-labelledby="bids-heading">
-        
-        <h2 id="bids-heading" class="text-2xl mb-4"> Bids </h2> 
-        <div tabindex="0" class="overflow-x-auto" role="region" aria-label="Bids table"> 
-          <p id="ended-listing-no-bids" class="hidden text-red-800 bg-red-200 border rounded-md mb-2 mt-2 p-4"> <b>Listing is over!</b> This listing is expired and placing bids is not available</p>
-        <table class="w-full border-collapse p-4">
-          <caption class="sr-only"> Bids on this listing </caption>
-          <thead class="border-2-blue-600">
-            <tr>
-              <th scope="col" class="text-start border-b-2 border-gray-300 pb-2 mb-4"> Bidder </th>
-              <th scope="col" class="text-start border-b-2 border-gray-300 pb-2"> Amount ($) </th>
-              <th scope="col" class="text-start border-b-2 border-gray-300 pb-2"> Added </th>
-            </tr>
-          </thead>
-          <tbody id="bids-body" class="border-2-blue-600"></tbody>
-        </table>
-      </div>
-      <p id="bids-disabled-guest" class="hidden text-blue-950 bg-blue-100 border-blue-960 border rounded-2xl p-4 mb-2 mt-2"><b>Note!</b> Only registered users can place bids on listings. Click <a href="/pages/login.html" class="font-bold">here</a> to go to the login page, or <a href="/pages/register.html" class="font-bold">here</a> to register.</p>
-      <form id="add-bid-form" class="mt-auto pt-4">
-        <label for="add-bid-input"> Bid amount </label>
-         <p id="add-bid-hint" class="text-sm"> Enter an amount in dollars, e.g 10</p>
-         <p id="add-bid-error" class="text-sm text-red-800"></p>
-        <div class="flex flex-col gap-4 "> 
-        <input id="add-bid-input" min="1" step="1" aria-describedby="add-bid-hint" type="number" name="bidAmount" class="input w-full"> 
-        <button id="add-bid-btn" class="btn w-full" type="submit"> Place a bid 
-        </button>
-      </div>
-      </form>
+      <button
+        type="button"
+        id="back-btn"
+        class="back-btn"
+        aria-label="Go back to last page"
+      >
+        <span aria-hidden="true">&larr;</span>Back
+      </button>
+      <h1 class="sr-only mb-8 text-3xl">Listing</h1>
+      <section class="grid grid-cols-1 gap-4 xl:grid-cols-3">
+        <section id="one-listing" class="xl:col-span-2"></section>
+        <section
+          id="bids-container"
+          class="card shadow-card flex flex-col rounded-md p-2 md:p-4"
+          aria-labelledby="bids-heading"
+        >
+          <h2 id="bids-heading" class="mb-4 text-2xl">Bids</h2>
+          <div
+            tabindex="0"
+            class="overflow-x-auto"
+            role="region"
+            aria-label="Bids table"
+          >
+            <p
+              id="ended-listing-no-bids"
+              class="mt-4 mb-4 hidden rounded-md border bg-red-200 p-4 text-red-800"
+            >
+              <b>Listing is over!</b> This listing is expired and placing bids
+              is not available
+            </p>
+            <table class="w-full border-collapse p-4">
+              <caption class="sr-only">
+                Bids on this listing
+              </caption>
+              <thead class="border-2-blue-600">
+                <tr>
+                  <th
+                    scope="col"
+                    class="mb-4 border-b-2 border-gray-300 pb-2 text-start"
+                  >
+                    Bidder
+                  </th>
+                  <th
+                    scope="col"
+                    class="border-b-2 border-gray-300 pb-2 text-center"
+                  >
+                    Amount ($)
+                  </th>
+                  <th
+                    scope="col"
+                    class="border-b-2 border-gray-300 pb-2 text-center"
+                  >
+                    Time
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="bids-body" class="border-2-blue-600"></tbody>
+            </table>
+          </div>
+          <p
+            id="bids-disabled-guest"
+            class="border-blue-960 mt-2 mb-2 hidden rounded-2xl border bg-blue-100 p-4 text-blue-950"
+          >
+            <b>Note!</b> Only registered users can place bids on listings. Click
+            <a href="/semester-project-2/pages/login.html" class="font-bold"
+              >here</a
+            >
+            to go to the login page, or
+            <a href="/semester-project-2/pages/register.html" class="font-bold"
+              >here</a
+            >
+            to register.
+          </p>
+          <form id="add-bid-form" class="mt-auto flex flex-col gap-2 pt-4">
+            <label for="add-bid-input"> Bid amount </label>
+            <p id="add-bid-hint" class="text-sm">
+              Enter an amount in dollars, e.g 10
+            </p>
+            <p id="add-bid-error" class="text-sm text-red-800"></p>
+            <div class="flex flex-col gap-4">
+              <input
+                id="add-bid-input"
+                min="1"
+                step="1"
+                aria-describedby="add-bid-hint"
+                type="number"
+                name="bidAmount"
+                class="input w-full"
+              />
+              <button id="add-bid-btn" class="btn w-fit" type="submit">
+                Place bid
+              </button>
+            </div>
+          </form>
+        </section>
       </section>
-    </section>
     </main>
     <script type="module" src="/src/listing.ts"></script>
     <script type="module" src="/src/components/addBid.ts"></script>
