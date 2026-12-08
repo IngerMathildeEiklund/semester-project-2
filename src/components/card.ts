@@ -156,7 +156,7 @@ export function createSellerInfo(seller: SellerProfile): HTMLElement {
   sellerAvatar.src = seller.avatar?.url ?? NO_IMAGE;
   sellerAvatar.alt = "";
   sellerWrapper.addEventListener("click", async () => {
-    window.location.href = `profile.html?name=${encodeURIComponent(seller.name)}`;
+    window.location.href = `${import.meta.env.BASE_URL}pages/profile.html?name=${encodeURIComponent(seller.name)}`;
   });
   const sellerName = document.createElement("p");
   sellerName.textContent = seller.name;

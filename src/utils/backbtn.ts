@@ -5,7 +5,7 @@ if (backBTN) {
     if (window.history.length > 1) {
       window.history.back();
     } else {
-      window.location.href = "/";
+      window.location.href = `${import.meta.env.BASE_URL}`;
     }
   });
 }

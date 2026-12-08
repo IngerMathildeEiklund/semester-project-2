@@ -21,7 +21,7 @@ const guestBTN = document.getElementById(
 if (guestBTN) {
   guestBTN.addEventListener("click", () => {
     continueAsAGuest();
-    window.location.href = "/index.html";
+    window.location.href = `${import.meta.env.BASE_URL}index.html`;
   });
 }
 
@@ -82,7 +82,7 @@ loginForm?.addEventListener("submit", async (event) => {
 
   try {
     await loginUser(credentials);
-    window.location.href = "/index.html";
+    window.location.href = `${import.meta.env.BASE_URL}index.html`;
   } catch (error) {
     const message = getErrorMessage(error);
     toastNotification(message, "error");

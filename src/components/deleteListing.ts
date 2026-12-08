@@ -41,7 +41,7 @@ export function buildDeleteListingModal(listingId: string): HTMLElement {
     try {
       await deleteListing(listingId);
       storage.save("listingDeleted", "true");
-      window.location.href = "/index.html";
+      window.location.href = `${import.meta.env.BASE_URL}pages/login.html`;
     } catch (error) {
       toastNotification(getErrorMessage(error), "error");
     }
