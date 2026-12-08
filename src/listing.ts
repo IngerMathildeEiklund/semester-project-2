@@ -1,11 +1,12 @@
 import { get } from "./api/apiClient";
 import type { OneListingResponse, Listing } from "./utils/types";
-import { ALL_LISTINGS_URL } from "./index";
+import { ALL_LISTINGS_URL } from "./api/constants";
 import { createCard } from "./components/card";
 import { getIdByParams } from "./utils/helpers";
 import { isGuest } from "./storage/session";
+import { init } from "./components/sidebar";
 
-
+init();
 
 export async function fetchOneListing(
   listingId: string,
@@ -35,9 +36,11 @@ function renderOneListing(
     return;
   }
   if (isGuest()) {
-  const guestBidDisabledMessage = document.getElementById("bids-disabled-guest") as HTMLParagraphElement;
-  guestBidDisabledMessage.classList.remove("hidden");
-}
+    const guestBidDisabledMessage = document.getElementById(
+      "bids-disabled-guest",
+    ) as HTMLParagraphElement;
+    guestBidDisabledMessage.classList.remove("hidden");
+  }
   const oneListingElement = createCard(listing, {
     detailed: true,
     bids: listing.bids,
@@ -56,12 +59,11 @@ async function getOneListing(): Promise<void> {
 
 export async function reRenderOneListing(): Promise<void> {
   if (!oneListingContainer) return;
-  oneListingContainer.innerHTML = '';
+  oneListingContainer.innerHTML = "";
   const id = getIdByParams();
   if (!id) return;
   const response = await fetchOneListing(id);
   renderOneListing(response, oneListingContainer);
-
 }
 
 getOneListing();

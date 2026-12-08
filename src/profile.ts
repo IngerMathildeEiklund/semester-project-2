@@ -1,6 +1,6 @@
 import { getErrorMessage } from "./error/apiError";
 import { toastNotification } from "./messages/toastnotifications";
-import { getNameByParams } from "./utils/helpers";
+import { getNameByParams, getLoggedInUser } from "./utils/helpers";
 import { get } from "./api/apiClient";
 import {
   type ListingResponse,
@@ -10,26 +10,25 @@ import {
   type ListingMeta,
   type BidOnResponse,
   type OneListingResponse,
+  type ListingQueryOneUser,
 } from "./utils/types";
-import { createCard } from "./components/card";
-import { formatCurrency } from "./components/card";
-import { getLoggedInUser } from "./utils/helpers";
-import type { ListingQueryOneUser } from "./utils/types";
+import { createCard, formatCurrency } from "./components/card";
 import { logOut } from "./api/auth";
-import { ALL_LISTINGS_URL } from ".";
+import { ALL_LISTINGS_URL, ALL_PROFILES_URL } from "./api/constants";
 import { updateProfileFormModal } from "./components/editProfile";
-export const ALL_PROFILES_URL = "/auction/profiles";
 import { isGuest } from "./storage/session";
-import {storage} from "./storage/storage";
+import { storage } from "./storage/storage";
+import { init } from "./components/sidebar";
+
+init();
+redirectToLogin();
 
 function redirectToLogin(): void {
   if (isGuest()) {
-    storage.save('authenticatedEndpoint', 'true');
-    window.location.href = "/pages/login.html";
+    storage.save("authenticatedEndpoint", "true");
+    window.location.href = `${import.meta.env.BASE_URL}pages/login.html`;
   }
 }
-
-redirectToLogin();
 
 export async function fetchProfileByName(
   name: string,
@@ -122,7 +121,7 @@ function createPaginatedList({
   next,
   label,
   fetchPage,
-}: ListSection &  {status: HTMLElement; label: string}) {
+}: ListSection & { status: HTMLElement; label: string }) {
   let meta: ListingMeta | null = null;
 
   async function load(page: number): Promise<void> {
@@ -138,10 +137,20 @@ function createPaginatedList({
 
       if (response.data.length === 0) {
         const errorMSG = document.createElement("li");
-        prev.classList.add('hidden');
-        next.classList.add('hidden');
-        errorMSG.textContent = 'No listings found, check back at a later time'
-        errorMSG.classList.add('text-blue-950', 'bg-blue-100', 'border-blue-960', 'border', 'rounded-2xl', 'p-4', 'mb-2', 'mt-2','col-span-3')
+        prev.classList.add("hidden");
+        next.classList.add("hidden");
+        errorMSG.textContent = "No listings found, check back at a later time";
+        errorMSG.classList.add(
+          "text-blue-950",
+          "bg-blue-100",
+          "border-blue-960",
+          "border",
+          "rounded-2xl",
+          "p-4",
+          "mb-2",
+          "mt-2",
+          "col-span-3",
+        );
         container.append(errorMSG);
       }
       for (const listing of response.data) {
@@ -151,7 +160,7 @@ function createPaginatedList({
       }
       status.textContent = `${label}: page ${meta.currentPage} of ${meta.pageCount}`;
     } catch (error) {
-      status.textContent = '';      
+      status.textContent = "";
       toastNotification(getErrorMessage(error), "error");
     } finally {
       container.setAttribute("aria-busy", "false");
@@ -181,8 +190,10 @@ const loadOwnListings = profileName
       next: document.getElementById(
         "own-listings-next-btn",
       ) as HTMLButtonElement,
-      status: document.getElementById('own-listings-status') as HTMLParagraphElement,
-      label: 'Listings owned',
+      status: document.getElementById(
+        "own-listings-status",
+      ) as HTMLParagraphElement,
+      label: "Listings owned",
       fetchPage: (page) => fetchAllListingsByName({ name: profileName, page }),
     })
   : null;
@@ -198,8 +209,10 @@ const loadBidOnListings = profileName
       next: document.getElementById(
         "bid-on-listings-next-btn",
       ) as HTMLButtonElement,
-      status: document.getElementById('bid-on-listings-status') as HTMLParagraphElement,
-      label: 'Listings bid on',
+      status: document.getElementById(
+        "bid-on-listings-status",
+      ) as HTMLParagraphElement,
+      label: "Listings bid on",
       fetchPage: (page) =>
         fetchAllListingsUserHasBidOn({ name: profileName, page }),
     })
@@ -216,8 +229,10 @@ const loadWonListings = profileName
       next: document.getElementById(
         "won-listings-next-btn",
       ) as HTMLButtonElement,
-      status: document.getElementById('listings-won-status') as HTMLParagraphElement,
-      label: 'Listings won',
+      status: document.getElementById(
+        "listings-won-status",
+      ) as HTMLParagraphElement,
+      label: "Listings won",
       fetchPage: (page) =>
         fetchAllListingsUserHasWon({ name: profileName, page }),
     })
@@ -260,13 +275,13 @@ export function renderOneProfile(profile: OneProfile): HTMLElement {
   const currentUser = getLoggedInUser();
   if (currentUser && currentUser.name === profile.name) {
     const editProfileBTN = document.createElement("button");
-    editProfileBTN.addEventListener('click', () => {
-        updateProfileFormModal();
-    })
+    editProfileBTN.addEventListener("click", () => {
+      updateProfileFormModal();
+    });
     const logOutBTN = document.createElement("button");
-    logOutBTN.addEventListener('click', () => {
+    logOutBTN.addEventListener("click", () => {
       logOut();
-    })
+    });
     editProfileBTN.id = "edit-profile-btn";
     logOutBTN.id = "logout-btn";
     editProfileBTN.textContent = "Edit profile";
@@ -295,7 +310,7 @@ export function renderOneProfile(profile: OneProfile): HTMLElement {
   } else {
     bio.textContent = profile.bio ?? "";
   }
-  credits.textContent = `Current balance: ${formatCurrency(String(profile.credits))}`;
+  credits.textContent = `Current balance ${formatCurrency(String(profile.credits))}`;
   credits.classList.add("font-bold");
   bio.classList.add("items-center", "justify-center", "text-center");
 
@@ -316,10 +331,15 @@ export function renderOneProfile(profile: OneProfile): HTMLElement {
     "translate-y-1/4",
     "w-40",
     "h-40",
+    "border-4",
+    "border-mist-100",
+    "dark:border-mist-900",
+    "drop-shadow-black",
     "rounded-full",
     "object-cover",
-    "border-4",
-    "border-white",
+    "lg:h-50",
+    "lg:w-50",
+    "lg:left-1/6",
   );
 
   detailsWrapper.classList.add(
@@ -330,7 +350,10 @@ export function renderOneProfile(profile: OneProfile): HTMLElement {
     "justify-center",
     "items-center",
     "mb-15",
+    "lg:justify-left",
+    "lg:text-left",
   );
+  username.classList.add("lg:text-2xl");
 
   profileWrapper.append(bannerAvatarWrapper, detailsWrapper);
   return profileWrapper;
@@ -356,7 +379,7 @@ function changeHeaderText(profile: OneProfile): void {
   listingsWonHeader.textContent = `Listings ${profile.name} has won`;
 }
 
-export async function reRenderProfilePage(): Promise<void>{
+export async function reRenderProfilePage(): Promise<void> {
   return getOneProfile();
 }
 

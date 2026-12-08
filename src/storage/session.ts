@@ -3,20 +3,20 @@ import type { UserProfile } from "../utils/types";
 import { GUEST_PROFILE } from "../utils/types";
 
 export function getStoredProfile(): UserProfile | null {
-    return storage.load<UserProfile>("profile");
+  return storage.load<UserProfile>("profile");
 }
 
 export function getDisplayUser(): UserProfile {
-    return getStoredProfile() ?? GUEST_PROFILE;
+  return getStoredProfile() ?? GUEST_PROFILE;
 }
 
 export function continueAsAGuest(): void {
-    storage.remove('accessToken');
-    storage.save('profile', GUEST_PROFILE);
+  storage.remove("accessToken");
+  storage.save("profile", GUEST_PROFILE);
 }
 
 export function endGuestSession(): void {
-    storage.remove('profile');
+  storage.remove("profile");
 }
 
 export function isLoggedIn(): boolean {
@@ -24,17 +24,10 @@ export function isLoggedIn(): boolean {
 }
 
 export function isGuest(): boolean {
-    return !isLoggedIn() && getStoredProfile() !== null;
+  return !isLoggedIn() && getStoredProfile() !== null;
 }
-
-export function checkWhoIsLoggedIn(): void {
-    if (isLoggedIn()) {
-        console.log("A user is logged in.");
-        const user = getDisplayUser();
-        console.log(user);
-    } else if (isGuest()) {
-        console.log("A guest is logged in.");
-    } else {
-        console.log("No user is logged in.");
-    }
+export function redirect(): void {
+  if (!storage.load("profile")) {
+    window.location.href = `${import.meta.env.BASE_URL}pages/login.html`;
+  }
 }

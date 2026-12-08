@@ -2,49 +2,59 @@ import { loginUser } from "./api/auth";
 import { getErrorMessage } from "./error/apiError";
 import { toastNotification } from "./messages/toastnotifications";
 import { storage } from "./storage/storage";
-import type {LoginFormElements} from "./utils/types";
+import type { LoginFormElements } from "./utils/types";
 import { continueAsAGuest } from "./storage/session";
 
-
-const loginError = document.getElementById('login-error') as HTMLParagraphElement;
-const emailInput = document.getElementById('login-email-input') as HTMLInputElement;
-const passwordInput = document.getElementById('login-password-input') as HTMLInputElement;
-const guestBTN = document.getElementById('continue-as-guest-btn') as HTMLButtonElement;
+const loginError = document.getElementById(
+  "login-error",
+) as HTMLParagraphElement;
+const emailInput = document.getElementById(
+  "login-email-input",
+) as HTMLInputElement;
+const passwordInput = document.getElementById(
+  "login-password-input",
+) as HTMLInputElement;
+const guestBTN = document.getElementById(
+  "continue-as-guest-btn",
+) as HTMLButtonElement;
 
 if (guestBTN) {
-  guestBTN.addEventListener('click', () => {
+  guestBTN.addEventListener("click", () => {
     continueAsAGuest();
-    window.location.href = '/index.html';
-  })
+    window.location.href = "/index.html";
+  });
 }
 
 function redirectedFromProfilePage(): void {
-  if(storage.load('authenticatedEndpoint')) {
-    toastNotification('You must be logged in to view profile pages.', 'warning');
-    storage.remove('authenticatedEndpoint');
-}
+  if (storage.load("authenticatedEndpoint")) {
+    toastNotification(
+      "You must be logged in to view profile pages.",
+      "warning",
+    );
+    storage.remove("authenticatedEndpoint");
+  }
 }
 
 redirectedFromProfilePage();
 
 function showLoginError(message: string): void {
-loginError.textContent = message;
-loginError.hidden = false;
+  loginError.textContent = message;
+  loginError.hidden = false;
 
-for (const input of [emailInput, passwordInput]) {
-  input.setAttribute('aria-invalid', 'true');
-  input.setAttribute('aria-describedby', 'login-error');
-}
+  for (const input of [emailInput, passwordInput]) {
+    input.setAttribute("aria-invalid", "true");
+    input.setAttribute("aria-describedby", "login-error");
+  }
 }
 
 function clearLoginError(): void {
-loginError.textContent = '';
-loginError.hidden = true;
+  loginError.textContent = "";
+  loginError.hidden = true;
 
-for (const input of [emailInput, passwordInput]) {
-  input.removeAttribute('aria-invalid');
-  input.removeAttribute('aria-describedby');
-}
+  for (const input of [emailInput, passwordInput]) {
+    input.removeAttribute("aria-invalid");
+    input.removeAttribute("aria-describedby");
+  }
 }
 export function checkRegister(): void {
   if (storage.load("successfulRegister")) {

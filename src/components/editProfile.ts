@@ -1,12 +1,13 @@
 import { put, get } from "../api/apiClient";
-import { ALL_PROFILES_URL, reRenderProfilePage } from "../profile";
+import { reRenderProfilePage } from "../profile";
 import type {
   OneProfile,
   UpdateProfile,
   UpdateProfileResponse,
   UserProfile,
   UpdateProfileFormElements,
-  OneProfileResponse, FieldError
+  OneProfileResponse,
+  FieldError,
 } from "../utils/types";
 import { escapeHTML } from "./updateListingModal";
 import { toastNotification } from "../messages/toastnotifications";
@@ -17,6 +18,7 @@ import {
   showFieldErrors,
   clearFieldErrors,
 } from "../utils/helpers";
+import { ALL_PROFILES_URL } from "../api/constants";
 
 export async function updateProfile(
   name: string,
@@ -44,7 +46,7 @@ export async function updateProfileFormModal() {
   const user = getLoggedInUser();
   if (!user) return;
 
-  let response: OneProfileResponse | null = null;
+  let response: OneProfileResponse | null;
   try {
     response = await get<OneProfileResponse>(
       `${ALL_PROFILES_URL}/${encodeURIComponent(user.name)}`,
@@ -191,7 +193,7 @@ export async function updateProfileFormModal() {
 
 function buildUpdateProfileModal(profile: UserProfile) {
   return `
-     <form id="update-profile-form" class="flex flex-col gap-2 p-4">
+     <form id="update-profile-form" class="flex flex-col m-auto gap-2 p-4 dark:bg-mist-900 dark:text-mist-300">
         <p class="text-2xl mb-4"> Update profile </p>
         <p id="status" role="status" aria-live="polite" class="text-sm"></p>
         <label for="update-bio">Bio</label>

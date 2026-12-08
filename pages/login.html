@@ -7,11 +7,20 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <a class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-2 focus:underline" href="#main"> Skip to content</a>
-<main id="main" tabindex="-1" class="container mx-auto flex flex-col p-2">
+    <a
+      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-2 focus:underline"
+      href="#main"
+    >
+      Skip to content</a
+    >
+    <main
+      id="main"
+      tabindex="-1"
+      class="container mx-auto mt-8 flex flex-col p-2"
+    >
       <div id="toast-container" role="status" aria-live="polite"></div>
-      <button type="button" id="back-btn" aria-label="Go back to last page"><span aria-hidden="true">&larr;</span>Back</button>
-      <h1 class="mb-4 text-3xl font-bold md:mb-9">Login</h1>
+
+      <h1 class="mb-4 text-center text-3xl font-bold md:mb-9">Login</h1>
       <section id="login-section">
         <form
           id="login-form"
@@ -19,7 +28,7 @@
         >
           <div class="flex w-full flex-col gap-2 self-center md:w-96">
             <label for="login-email-input"> Email address </label>
-            
+
             <input
               id="login-email-input"
               class="input"
@@ -31,7 +40,6 @@
             <p id="login-error" class="text-red-800"></p>
           </div>
           <div class="flex w-full flex-col gap-2 self-center md:w-96">
-            
             <label for="login-password-input"> Password </label>
             <input
               id="login-password-input"
@@ -44,12 +52,17 @@
           </div>
           <button id="login-button" class="btn" type="submit">Login</button>
         </form>
-          <p class="text-center mb-4">
-            Don't have an account?</p>
-            <div class="flex flex-row justify-center items-center gap-4"> 
-            <button type="button" class="btn"><a href="/pages/register.html"> Register an account </a></button>
-          <button type="button" id="continue-as-guest-btn" class="btn">Continue as a guest</button>
-          </div>
+        <p class="mb-4 text-center">Don't have an account?</p>
+        <div class="flex flex-row items-center justify-center gap-4">
+          <button type="button" class="btn">
+            <a href="/semester-project-2/pages/register.html">
+              Register an account
+            </a>
+          </button>
+          <button type="button" id="continue-as-guest-btn" class="btn">
+            Continue as a guest
+          </button>
+        </div>
       </section>
     </main>
     <script type="module" src="/src/login.ts"></script>

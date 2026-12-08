@@ -1,55 +1,138 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Create a new listing</title>
-        <link rel="stylesheet" href="/src/style.css" />
-</head>
-<body>
-<a class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-2 focus:underline" href="#main"> Skip to content</a>
-<main id="main" tabindex="-1" class="container mx-auto flex flex-col p-2">
-    <button type="button" id="back-btn" aria-label="Go back to last page"><span aria-hidden="true">&larr;</span>Back</button>
-    <h1 class="text-2xl mb-4"> Create a new listing </h1>
-    <div id="successful-listing" class="hidden p-4 bg-green-300 border rounded-2xl border-b-green-600 items-center justify-center" aria-live="polite" role="status">
-        <p class="text-green-900"> Listing successfully created </p>
-        <a href="" class="text-green-900"> Click here to view the newly created listing </a>
-    </div>
-    <form id="create-listing-form" class="flex flex-col" novalidate>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a
+      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-2 focus:underline"
+      href="#main"
+    >
+      Skip to content</a
+    >
+    <main
+      id="main"
+      tabindex="-1"
+      class="container mx-auto mt-8 flex flex-col p-2"
+    >
+      <button
+        type="button"
+        id="back-btn"
+        class="back-btn"
+        aria-label="Go back to last page"
+      >
+        <span aria-hidden="true">&larr;</span>Back
+      </button>
+      <h1 class="mb-4 text-2xl">Create a new listing</h1>
+      <div
+        id="successful-listing"
+        class="hidden items-center justify-center rounded-2xl border border-green-800 bg-green-200 p-4 text-green-800"
+        aria-live="polite"
+        role="status"
+      >
+        <p class="text-green-900">Listing successfully created</p>
+        <a href="" class="text-green-900">
+          Click here to view the newly created listing
+        </a>
+      </div>
+      <form
+        id="create-listing-form"
+        class="flex flex-col gap-2 md:gap-4"
+        novalidate
+      >
         <p id="status" role="status" class="sr-only"></p>
         <label for="listing-title"> Title (required) </label>
-        <p id="title-hint" class="text-sm">Add a descriptive title up to 160 characters </p>
-        <input class="input" id="listing-title" aria-describedby="title-error title-hint" name="title" type="text" maxlength="160" required>
-        <p id="title-error" class="text-red-800 text-sm" aria-live="polite"></p>
+        <p id="title-hint" class="text-sm">
+          Add a descriptive title up to 160 characters
+        </p>
+        <input
+          class="input"
+          id="listing-title"
+          aria-describedby="title-error title-hint"
+          name="title"
+          type="text"
+          maxlength="160"
+          required
+        />
+        <p id="title-error" class="text-sm text-red-800" aria-live="polite"></p>
 
         <label for="listing-description"> Description </label>
-        <p id="description-hint" class="text-sm"> Add a description about what you're selling </p>
-        <textarea class="input" id="listing-description" aria-describedby="description-hint description-error" maxlength="260" name="description" type="text"></textarea>
-        <p id="description-error" class="text-red-800 text-sm" aria-live="polite"></p>
+        <p id="description-hint" class="text-sm">
+          Add a description about what you're selling
+        </p>
+        <textarea
+          class="input"
+          id="listing-description"
+          aria-describedby="description-hint description-error"
+          maxlength="260"
+          name="description"
+          type="text"
+        ></textarea>
+        <p
+          id="description-error"
+          class="text-sm text-red-800"
+          aria-live="polite"
+        ></p>
 
         <label for="listing-tags">Tags</label>
-        <p id="tags-hint" class="text-sm">Add tags separated with commas, eg "train, collectible" </p>
-        <input class="input" id="listing-tags" aria-describedby="tags-hint tags-error" name="tags" type="text" maxlength="24">
-        <p id="tags-error" class="text-red-800 text-sm" aria-live="polite"></p>
+        <p id="tags-hint" class="text-sm">
+          Add tags separated with commas, eg "train, collectible"
+        </p>
+        <input
+          class="input"
+          id="listing-tags"
+          aria-describedby="tags-hint tags-error"
+          name="tags"
+          type="text"
+          maxlength="24"
+        />
+        <p id="tags-error" class="text-sm text-red-800" aria-live="polite"></p>
 
-        <p id="avatar-banner-url-hint" class="text-blue-950 bg-blue-100 border-blue-960 border rounded-2xl p-4 mb-2 mt-2"><b>Hint!</b>Get an accessible image url and banner url by right clicking an image and selecting "copy image address" </p>
+        <p
+          id="avatar-banner-url-hint"
+          class="mt-2 mb-2 rounded-2xl border border-sky-900 bg-sky-100 p-4 text-sky-900"
+        >
+          <b>Hint! </b>Get an accessible image url and banner url by right
+          clicking an image and selecting "copy image address"
+        </p>
         <div id="images-container" class="flex flex-col"></div>
         <p id="image-status" class="sr-only" role="status"></p>
-        <button class="btn" id="add-image-btn" type="button">Add image</button>
+        <button class="btn-secondary" id="add-image-btn" type="button">
+          Add image
+        </button>
 
         <label for="listing-endtime"> Expiration (required) </label>
-        <p id="endtime-hint" class="text-sm"> Select date and time the listing ends</p>
-        <input class="input" type="datetime-local" name="endsAt" id="listing-endtime"  aria-describedby="endtime-error endtime-hint" value="" required>
-        <p id="endtime-error" class="text-red-800 text-sm" aria-live="polite"></p>
+        <p id="endtime-hint" class="text-sm">
+          Select date and time the listing ends
+        </p>
+        <input
+          class="input"
+          type="datetime-local"
+          name="endsAt"
+          id="listing-endtime"
+          aria-describedby="endtime-error endtime-hint"
+          value=""
+          required
+        />
+        <p
+          id="endtime-error"
+          class="text-sm text-red-800"
+          aria-live="polite"
+        ></p>
         <p id="status" role="status" aria-live="polite" class="text-sm"></p>
 
-        <div class="flex flex-row gap-4 items-center justify-center mt-8"> 
+        <div class="mt-8 flex flex-row items-center justify-center gap-4">
+          <button class="btn-secondary">
             <a href="./index.html">Return to homepage </a>
-        <button id="create-listing-btn" class="btn"> Create listing </button>
-    </div>
-    </form>
-</main>
-<script type="module" src="/src/createListing.ts"></script>
-<script type="module" src="/src/utils/backbtn.ts"></script>
-</body>
+          </button>
+          <button id="create-listing-btn" class="btn">Create listing</button>
+        </div>
+      </form>
+    </main>
+    <script type="module" src="/src/createListing.ts"></script>
+    <script type="module" src="/src/utils/backbtn.ts"></script>
+  </body>
 </html>

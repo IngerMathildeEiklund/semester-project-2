@@ -4,10 +4,12 @@ import type { ListingQuery, ListingMeta } from "./utils/types";
 import { storage } from "./storage/storage";
 import type { Listing, ListingResponse } from "./utils/types";
 import { toastNotification } from "./messages/toastnotifications";
-import { checkWhoIsLoggedIn } from "./storage/session";
+
 import { isGuest } from "./storage/session";
-export const ALL_LISTINGS_URL = "/auction/listings";
-import { buildSidebar, buildHeader } from "./components/sidebar";
+import { ALL_LISTINGS_URL } from "./api/constants";
+import { init } from "./components/sidebar";
+
+init();
 
 const createListingBTN = document.getElementById(
   "add-listing-btn",
@@ -21,12 +23,6 @@ if (storage.load("listingDeleted")) {
   toastNotification("Listing successfully deleted", "success");
   storage.remove("listingDeleted");
 }
-
-const sidebar = await buildSidebar();
-document.body.prepend(sidebar, buildHeader(sidebar));
-
-checkWhoIsLoggedIn();
-
 
 const prevBTN = document.getElementById("prev-btn") as HTMLButtonElement;
 const nextBTN = document.getElementById("next-btn") as HTMLButtonElement;
@@ -95,8 +91,38 @@ export async function fetchAllListings({
   return response;
 }
 
-const listingsContainer = document.getElementById("listings");
+const listingsContainer = document.getElementById("listings") as HTMLElement;
 
+const infoMessage = document.querySelector(
+  "#search-status-message",
+) as HTMLDivElement;
+function showMessage(): void {
+  infoMessage?.classList.remove("hidden");
+}
+function hideMessage(): void {
+  infoMessage.classList.add("hidden");
+}
+const dismissBTN = document.querySelector(
+  "#dismiss-message",
+) as HTMLButtonElement;
+if (dismissBTN) {
+  dismissBTN.addEventListener("click", () => {
+    storage.save("dismissed", "true");
+    hideMessage();
+  });
+}
+const searchFilterForm = document.querySelector(
+  "#search-filter-form",
+) as HTMLFormElement;
+if (searchFilterForm) {
+  searchFilterForm.addEventListener("click", () => {
+    if (storage.load("dismissed")) {
+      hideMessage();
+    } else {
+      showMessage();
+    }
+  });
+}
 async function getAllListings(): Promise<boolean> {
   try {
     const response = await fetchAllListings({
@@ -194,6 +220,12 @@ function updatePagination(meta: ListingMeta): void {
   const count = meta.totalCount != null ? `, ${meta.totalCount} results` : "";
   pageInfo.textContent = `Page ${meta.currentPage} of ${meta.pageCount || 1}${count}`;
 
+  prevBTN.classList.add("pagination-btn");
+  nextBTN.classList.add("pagination-btn");
+
+  prevBTN.classList.toggle("pagination-btn-disabled", meta.isFirstPage);
+  nextBTN.classList.toggle("pagination-btn-disabled", meta.isLastPage);
+
   const paginationSize = Math.min(size, meta.pageCount);
   let start = meta.currentPage - Math.floor(paginationSize / 2);
   start = Math.max(1, Math.min(start, meta.pageCount - paginationSize + 1));
@@ -201,6 +233,7 @@ function updatePagination(meta: ListingMeta): void {
   pageBTNs.forEach((button, index) => {
     const pageNumber = start + index;
     const isVisible = index < paginationSize;
+    button.classList.add("pagination-btn");
 
     button.hidden = !isVisible;
     if (!isVisible) return;
@@ -209,7 +242,7 @@ function updatePagination(meta: ListingMeta): void {
     button.dataset.page = String(pageNumber);
 
     const isCurrent = pageNumber === meta.currentPage;
-    button.classList.toggle("font-bold", isCurrent);
+    button.classList.toggle("pagination-btn-active", isCurrent);
     if (isCurrent) {
       button.setAttribute("aria-current", "page");
     } else {
