@@ -12,6 +12,7 @@ export default defineConfig({
         register: "pages/register.html",
         profile: "pages/profile.html",
         listing: "pages/listing.html",
+        createListing: "pages/create-listing.html",
       },
     },
   },
