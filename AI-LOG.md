@@ -162,3 +162,10 @@ Changes made: Added the functionality so the user can toggle between dark and li
 Prompt: My sidebar/header is being rendered twice all over the app, what is causing this?
 
 Changes made: Added a guard against double rendering.
+
+
+09:12.2026
+
+Prompt: How can I change the logo image depending on if the user has dark mode on or not? 
+
+Changes made: Added an arrowfunction that checks the value put in whether darkmode is true or not and returns the appropriate path string.

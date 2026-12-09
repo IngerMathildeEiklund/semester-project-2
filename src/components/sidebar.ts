@@ -5,7 +5,7 @@ import { formatCurrency } from "./card";
 import { get } from "../api/apiClient";
 import { logOut } from "../api/auth";
 import { endGuestSession } from "../storage/session";
-import { renderThemeIcon, toggleTheme } from "../storage/theme";
+import { isDark, renderThemeIcon, toggleTheme } from "../storage/theme";
 import { ALL_PROFILES_URL } from "../api/constants";
 import { initTheme } from "../storage/theme";
 import { redirect } from "../storage/session";
@@ -95,27 +95,39 @@ export function buildHeader(sidebar: HTMLElement): HTMLElement {
     "p-4",
     "relative",
     "z-50",
-    "justify-between",
+    'justify-between',
     "relative",
   );
+  const homepageLink = document.createElement('a');
+  homepageLink.href = import.meta.env.BASE_URL;
+  homepageLink.setAttribute('aria-label', 'bidbot homepage');
+  const logoPath = (dark: boolean) => `${import.meta.env.BASE_URL}logo/${dark ? "logolight.svg" : "logodark.svg"}`;
+  const logo = document.createElement('img');
+  logo.alt = 'bidbot logo';
+  logo.classList.add('h-8', 'lg:h-10');
+  logo.src = logoPath(isDark());
+  logo.addEventListener('click', () => {
+    window.location.href = `${import.meta.env.BASE_URL}`;
+  })
+  homepageLink.append(logo);
 
   const themeModeToggle = document.createElement("button");
   themeModeToggle.classList.add(
     "flex",
     "flex-row",
     "items-center",
-    "cursor-pointer",
   );
   themeModeToggle.id = "theme-mode-toggle";
   renderThemeIcon(themeModeToggle);
   themeModeToggle.addEventListener("click", () => {
     toggleTheme();
     renderThemeIcon(themeModeToggle);
+    logo.src = logoPath(isDark());
   });
   const toggle = document.createElement("button");
   toggle.id = "menu-toggle";
   toggle.textContent = "☰";
-  toggle.classList.add("cursor-pointer");
+  toggle.classList.add('justify-end-safe');
   toggle.setAttribute("aria-controls", sidebar.id);
 
   const overlay = document.createElement("div");
@@ -153,7 +165,7 @@ export function buildHeader(sidebar: HTMLElement): HTMLElement {
       toggle.focus();
     }
   });
-  header.append(toggle, themeModeToggle);
+  header.append(toggle,homepageLink, themeModeToggle);
   return header;
 }
 
