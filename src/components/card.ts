@@ -8,7 +8,7 @@ import { editListingFormPopUp } from "./updateListingModal";
 import { buildDeleteListingModal } from "./deleteListing";
 
 export const NO_IMAGE =
-  "/semester-project-2/src/assets/io-images-photo-1103595_640.png";
+  `${import.meta.env.BASE_URL}src/assets/io-images-photo-1103595_640.png`;
 
 export function formatCurrency(amount: number | string): string {
   const CURRENCY = "$";
