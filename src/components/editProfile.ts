@@ -199,31 +199,31 @@ function buildUpdateProfileModal(profile: UserProfile) {
         <label for="update-bio">Bio</label>
         <p id="update-bio-hint" class="text-sm"> Maximum characters 160</p>
         <textarea class="input" type="text" name="bio" id="update-bio">${escapeHTML(profile.bio ?? "")}</textarea>  
-        <p id="update-bio-error" class="text-sm text-red-800" aria-live="polite"></p>
+        <p id="update-bio-error" class="text-sm text-red-800 dark:text-red-400" aria-live="polite"></p>
         <p id="avatar-banner-url-hint" class="text-blue-950 bg-blue-100 border-blue-960 border rounded-2xl p-4 mb-2 mt-2"><b>Hint! </b>Get an accessible image url and banner url by right clicking an image and selecting "copy image address" </p>
         
         <label for="update-avatar">Avatar image</label>
         <p id="update-avatar-hint" class="text-sm">Use an accessible url</p>
         
         <input class="input" type="url" name="avatarUrl" id="update-avatar" value="${escapeHTML(profile.avatar?.url ?? "")}">
-        <p id="update-avatar-error" class="text-sm text-red-800" aria-live="polite"></p>
+        <p id="update-avatar-error" class="text-sm text-red-800 dark:text-red-400" aria-live="polite"></p>
         
         <label for="update-avatar-alt">Describe your avatar image</label>
         <p id="update-avatar-alt-hint" class="text-sm">Maximum characters 120</p>
         <input class="input" type="text" name="avatarAlt" id="update-avatar-alt" value="${escapeHTML(profile.avatar?.alt ?? "")}">
         
-        <p id="update-avatar-alt-error" class="text-sm text-red-800" aria-live="polite"></p>
+        <p id="update-avatar-alt-error" class="text-sm text-red-800 dark:text-red-400" aria-live="polite"></p>
         
         <label for="update-banner">Banner image </label>
         <p id="update-banner-hint" class="text-sm">Use an accessible url</p>
         <input class="input" type="url" name="bannerUrl" id="update-banner" value="${escapeHTML(profile.banner?.url ?? "")}">
-        <p id="update-banner-error" class="text-sm text-red-800" aria-live="polite"></p>
+        <p id="update-banner-error" class="text-sm text-red-800 dark:text-red-400" aria-live="polite"></p>
         
         <label for="update-banner-alt">Describe your banner image</label>
         <p  id="update-banner-alt-hint" class="text-sm">Maximum characters 120</p>
         <input class="input" type="text" name="bannerAlt" id="update-banner-alt" value="${escapeHTML(profile.banner?.alt ?? "")}">
         
-        <p id="update-banner-alt-error" class="text-sm text-red-800"aria-live="polite"></p>
+        <p id="update-banner-alt-error" class="text-sm text-red-800 dark:text-red-400"aria-live="polite"></p>
         <div class="flex flex-row items-center justify-center gap-4"> 
         <button id="cancel-changes-btn" type="button" class="btn"> Cancel</button>
         <button id="update-profile-btn" type="submit" class="btn"> Save changes </button>

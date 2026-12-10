@@ -322,7 +322,7 @@ export function createCard(
     title.textContent = listing.title;
     desc.classList.remove("break-words", "line-clamp-1");
     const tagContainer = document.createElement("div");
-    tagContainer.classList.add("flex", "flex-row", "gap-2");
+    tagContainer.classList.add("flex", "flex-row", "gap-2", 'flex-wrap');
 
     listing.tags.forEach((tag) => {
       const tagElement = document.createElement("span");

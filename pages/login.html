@@ -3,8 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <link rel="stylesheet" href="../src/style.css" />  </head>
+    <title>Bidbot | Login</title>
+    <link rel="stylesheet" href="../src/style.css" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+<link rel="manifest" href="/favicon/site.webmanifest">
+    <meta property="og:title" content="Bidbot.com | Login to your account" />
+    <meta
+      property="og:description"
+      content="Sell smarter with bidbot, get the best price for your items. Login to your account to start bidding"
+    />
+    <meta
+      property="og:image"
+      content="https://ingermathildeeiklund.github.io/semester-project-2/logo/logodark.svg"
+    />
+    <meta
+      property="og:url"
+      content="https://ingermathildeeiklund.github.io/semester-project-2/"
+    />
+    </head>
   <body>
     <a
       class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-2 focus:underline"
@@ -36,7 +54,7 @@
               type="email"
               required
             />
-            <p id="login-error" class="text-red-800"></p>
+            <p id="login-error" class="text-red-800 dark:text-red-400"></p>
           </div>
           <div class="flex w-full flex-col gap-2 self-center md:w-96">
             <label for="login-password-input"> Password </label>
@@ -52,7 +70,7 @@
           <button id="login-button" class="btn" type="submit">Login</button>
         </form>
         <p class="mb-4 text-center">Don't have an account?</p>
-        <div class="flex flex-row items-center justify-center gap-4">
+        <div class="flex flex-col lg:flex-row items-center justify-center gap-4">
           <button type="button" class="btn">
             <a href="/semester-project-2/pages/register.html">
               Register an account

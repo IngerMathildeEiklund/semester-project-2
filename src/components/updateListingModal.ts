@@ -156,17 +156,17 @@ function buildEditListingForm(listing: Listing) {
         <label for="listing-title">Title</label>
         <p id="title-hint" class="text-sm">Add a descriptive title up to 160 characters </p>
         <input class="input" id="listing-title" aria-describedby="title-error title-hint" name="title" type="text" value="${escapeHTML(listing.title)}" maxlength="160" required>
-        <p id="title-error" class="text-red-800 text-sm" aria-live="polite"></p>
+        <p id="title-error" class="text-red-800 text-sm dark:text-red-400" aria-live="polite"></p>
 
         <label for="listing-description"> Description </label>
         <p id="description-hint" class="text-sm"> Add a description about what you're selling up to 260 characters </p>
         <textarea class="input" id="listing-description" maxlength="260" aria-describedby="description-hint description-error" name="description">${escapeHTML(listing.description ?? "")}</textarea>
-        <p id="description-error" class="text-red-800 text-sm" aria-live="polite"></p>
+        <p id="description-error" class="text-red-800 text-sm dark:text-red-400" aria-live="polite"></p>
 
         <label for="listing-tags">Tags</label>
         <p id="tags-hint" class="text-sm">Add tags separated with commas, eg "train, collectible" </p>
         <input class="input" id="listing-tags" aria-describedby="tags-hint tags-error" name="tags" type="text" value="${escapeHTML(listing.tags?.join(", ") ?? "")}" maxlength="24">
-        <p id="tags-error" class="text-red-800 text-sm" aria-live="polite"></p>
+        <p id="tags-error" class="text-red-800 text-sm dark:text-red-400" aria-live="polite"></p>
         
         <p id="avatar-banner-url-hint" class="text-blue-950 bg-blue-100 border-blue-950 border rounded-2xl p-4 mb-2 mt-2"><b>Hint! </b>Get an accessible image url and banner url by right clicking an image and selecting "copy image address" </p>
         <div id="images-container" class="flex flex-col"></div>

@@ -1,11 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
 @import "tailwindcss";
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   body {
-    @apply text-mist-900 bg-mist-100 dark:text-mist-100 dark:bg-mist-900 font-noto-sans;
+    @apply text-mist-900 bg-mist-100 dark:text-mist-100 dark:bg-mist-900 font-sans;
   }
   button {
     @apply font-nunito cursor-pointer;
@@ -16,14 +17,14 @@
 }
 
 @theme {
-  --font-noto-sans: 'Noto-Sans', 'arial';
+  --font-sans: 'Noto Sans', 'arial';
   --font-nunito: 'Nunito', 'arial';
   --shadow-card: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
 }
 
 @layer components {
   .btn {
-    @apply inline-flex w-fit cursor-pointer items-center justify-center self-center rounded-md bg-linear-to-r from-violet-600 to-indigo-600 text-white p-1 px-9 hover:drop-shadow-md hover:scale-101; text-shadow: 2px 2px 5px rgb(0 0 0 / 1);
+    @apply inline-flex w-fit cursor-pointer items-center justify-center self-center rounded-md bg-linear-to-r from-violet-600 to-indigo-600 text-mist-50 p-1 px-9 hover:drop-shadow-md hover:scale-101; text-shadow: 2px 2px 5px rgb(0 0 0 / 1);
   }
   .btn:disabled {
     @apply cursor-not-allowed opacity-50;
@@ -35,7 +36,7 @@
     @apply underline underline-offset-2;
   }
   .tags {
-    @apply font-nunito rounded-full px-3 py-1 w-fit bg-linear-to-r from-teal-600 to-violet-600 text-mist-50; text-shadow: 2px 2px 5px rgb(0 0 0 / 1);
+    @apply font-nunito rounded-full px-3 py-1 w-fit bg-linear-to-r from-violet-600 to-indigo-600 text-mist-50; text-shadow: 2px 2px 5px rgb(0 0 0 / 1);
   }
   .input {
     @apply rounded-md border p-1.5 border-mist-600 bg-mist-200 dark:border-mist-400 dark:bg-mist-700;

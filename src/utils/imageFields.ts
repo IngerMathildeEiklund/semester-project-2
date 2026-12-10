@@ -13,13 +13,13 @@ export function createImageField(media?: Media): HTMLFieldSetElement {
         <label for="${id}-url">Image url</label>
         <p id="${id}-url-hint" class="text-sm">Use correct image format</p>
         <input class="input" id="${id}-url" type="url" aria-describedby="${id}-url-hint" name="imageUrl">
-        <p id="${id}-url-error" class="text-sm text-red-800"></p>
+        <p id="${id}-url-error" class="text-sm text-red-800 dark:text-red-400"></p>
         
 
         <label for="${id}-alt">Image description</label>
           <p id="${id}-alt-hint" class="text-sm">Describe your image</p>
         <input class="input" id="${id}-alt" aria-describedby="${id}-alt-hint" type="text" name="imageAlt">
-        <p id="${id}-alt-error" class="text-sm text-red-800"></p>
+        <p id="${id}-alt-error" class="text-sm text-red-800 dark:text-red-400"></p>
       
         <button type="button" class="btn-secondary delete-image-btn">Remove image</button>
         `;

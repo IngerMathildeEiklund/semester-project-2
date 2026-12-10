@@ -3,8 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <link rel="stylesheet" href="../src/style.css" />  </head>
+    <title>Bidbot | Listing </title>
+    <link rel="stylesheet" href="../src/style.css" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+<link rel="manifest" href="/favicon/site.webmanifest">
+    <meta property="og:title" content="Bidbot.com | Bid on a listing on Bidbot.com today" />
+    <meta
+      property="og:description"
+      content="Sell smarter with bidbot, get the best price for your items. Bid on a listing"
+    />
+    <meta
+      property="og:image"
+      content="https://ingermathildeeiklund.github.io/semester-project-2/logo/logodark.svg"
+    />
+    <meta
+      property="og:url"
+      content="https://ingermathildeeiklund.github.io/semester-project-2/"
+    />
+    </head>
   <body>
     <dialog
       id="update-listing-modal"
@@ -51,7 +69,7 @@
           >
             <p
               id="ended-listing-no-bids"
-              class="mt-4 mb-4 hidden rounded-md border bg-red-200 p-4 text-red-800"
+              class="mt-4 mb-4 hidden rounded-md border bg-red-200 p-4 text-red-800 "
             >
               <b>Listing is over!</b> This listing is expired and placing bids
               is not available
@@ -104,7 +122,7 @@
             <p id="add-bid-hint" class="text-sm">
               Enter an amount in dollars, e.g 10
             </p>
-            <p id="add-bid-error" class="text-sm text-red-800"></p>
+            <p id="add-bid-error" class="text-sm text-red-800 dark:text-red-400"></p>
             <div class="flex flex-col gap-4">
               <input
                 id="add-bid-input"

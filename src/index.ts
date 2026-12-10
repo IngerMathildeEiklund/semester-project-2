@@ -59,7 +59,7 @@ export async function fetchAllListings({
   tag,
   active,
   page = 1,
-  limit = 30,
+  limit = 16,
   includeSeller = true,
   includeBids = true,
   sort = "created",

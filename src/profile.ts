@@ -143,7 +143,7 @@ function createPaginatedList({
         errorMSG.classList.add(
           "text-blue-950",
           "bg-blue-100",
-          "border-blue-960",
+          "border-blue-950",
           "border",
           "rounded-2xl",
           "p-4",

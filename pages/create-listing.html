@@ -3,8 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Create a new listing</title>
+    <title>Bidbot | Create a new listing</title>
     <link rel="stylesheet" href="../src/style.css" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+<link rel="manifest" href="/favicon/site.webmanifest">
+    <meta property="og:title" content="Bidbot.com | Create a new listing" />
+    <meta
+      property="og:description"
+      content="Sell smarter with bidbot, get the best price for your items. Create a new listing today"
+    />
+    <meta
+      property="og:image"
+      content="https://ingermathildeeiklund.github.io/semester-project-2/logo/logodark.svg"
+    />
+    <meta
+      property="og:url"
+      content="https://ingermathildeeiklund.github.io/semester-project-2/"
+    />
   </head>
   <body>
     <a
@@ -29,7 +46,7 @@
       <h1 class="mb-4 text-2xl">Create a new listing</h1>
       <div
         id="successful-listing"
-        class="hidden items-center justify-center rounded-2xl border border-green-800 bg-green-200 p-4 text-green-800"
+        class="hidden items-center justify-center rounded-2xl border border-green-800 bg-green-100 p-4 text-green-800"
         aria-live="polite"
         role="status"
       >
@@ -57,7 +74,7 @@
           maxlength="160"
           required
         />
-        <p id="title-error" class="text-sm text-red-800" aria-live="polite"></p>
+        <p id="title-error" class="text-sm text-red-800 dark:text-red-400" aria-live="polite"></p>
 
         <label for="listing-description"> Description </label>
         <p id="description-hint" class="text-sm">
@@ -73,7 +90,7 @@
         ></textarea>
         <p
           id="description-error"
-          class="text-sm text-red-800"
+          class="text-sm text-red-800 dark:text-red-400"
           aria-live="polite"
         ></p>
 
@@ -89,7 +106,7 @@
           type="text"
           maxlength="24"
         />
-        <p id="tags-error" class="text-sm text-red-800" aria-live="polite"></p>
+        <p id="tags-error" class="text-sm text-red-800 dark:text-red-400" aria-live="polite"></p>
 
         <p
           id="avatar-banner-url-hint"
@@ -119,7 +136,7 @@
         />
         <p
           id="endtime-error"
-          class="text-sm text-red-800"
+          class="text-sm text-red-800 dark:text-red-400"
           aria-live="polite"
         ></p>
         <p id="status" role="status" aria-live="polite" class="text-sm"></p>

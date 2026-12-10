@@ -3,8 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Register</title>
-    <link rel="stylesheet" href="../src/style.css" />  </head>
+    <title>Bidbot | Register</title>
+    <link rel="stylesheet" href="../src/style.css" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+<link rel="manifest" href="/favicon/site.webmanifest">
+    <meta property="og:title" content="Bidbot.com | Register a new account" />
+    <meta
+      property="og:description"
+      content="Register a new account to begin bidding or to sell your own items"
+    />
+    <meta
+      property="og:image"
+      content="https://ingermathildeeiklund.github.io/semester-project-2/logo/logodark.svg"
+    />
+    <meta
+      property="og:url"
+      content="https://ingermathildeeiklund.github.io/semester-project-2/"
+    />
+    </head>
   <body>
     <a
       class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-2 focus:underline"
@@ -44,7 +62,7 @@
               maxlength="30"
               class="input mb-4"
             />
-            <p id="registration-username-error" class="text-red-800"></p>
+            <p id="registration-username-error" class="text-red-800 dark:text-red-400"></p>
           </div>
           <div class="flex w-full flex-col gap-2 self-center">
             <label
@@ -65,7 +83,7 @@
               required
             />
 
-            <p id="registration-email-error" class="text-red-800"></p>
+            <p id="registration-email-error" class="text-red-800 dark:text-red-400"></p>
           </div>
           <div class="flex w-full flex-col gap-2 self-center">
             <label
@@ -86,7 +104,7 @@
               required
             />
 
-            <p id="registration-password-error" class="text-red-800"></p>
+            <p id="registration-password-error" class="text-red-800 dark:text-red-400"></p>
           </div>
           <div class="flex w-full flex-col gap-2 self-center">
             <label
@@ -108,7 +126,7 @@
               required
             />
 
-            <p id="registration-password-repeat-error" class="text-red-800"></p>
+            <p id="registration-password-repeat-error" class="text-red-800 dark:text-red-400"></p>
           </div>
           <p
             id="optional-fields-hint"
@@ -137,7 +155,7 @@
               id="register-image-url"
               name="avatarUrl"
             />
-            <p id="registration-image-url-error" class="text-red-800"></p>
+            <p id="registration-image-url-error" class="text-red-800 dark:text-red-400"></p>
           </div>
           <div class="flex w-full flex-col gap-2 self-center">
             <label for="register-image-alt"> Describe your avatar image</label>
@@ -149,7 +167,7 @@
               id="register-image-alt"
               name="avatarAlt"
             />
-            <p id="registration-image-alt-error" class="text-red-800"></p>
+            <p id="registration-image-alt-error" class="text-red-800 dark:text-red-400"></p>
           </div>
           <div class="flex w-full flex-col gap-2 self-center">
             <label for="banner">Banner image</label>
@@ -163,7 +181,7 @@
               id="banner"
               name="bannerUrl"
             />
-            <p id="registration-banner-error" class="text-red-800"></p>
+            <p id="registration-banner-error" class="text-red-800 dark:text-red-400"></p>
           </div>
           <div class="flex w-full flex-col gap-2 self-center">
             <label for="banner-alt">Describe your banner image</label>
@@ -177,7 +195,7 @@
               id="banner-alt"
               name="bannerAlt"
             />
-            <p id="registration-banner-alt-error" class="text-red-800"></p>
+            <p id="registration-banner-alt-error" class="text-red-800 dark:text-red-400"></p>
           </div>
           <div class="flex w-full flex-col gap-2 self-center">
             <label for="bio">Bio</label>
@@ -192,7 +210,7 @@
               id="bio"
               aria-describedby="registration-bio-hint registration-bio-error"
             ></textarea>
-            <p id="registration-bio-error" class="text-red-800"></p>
+            <p id="registration-bio-error" class="text-red-800 dark:text-red-400"></p>
           </div>
           <p class="mb-4 text-center">
             Already have an account? Login
