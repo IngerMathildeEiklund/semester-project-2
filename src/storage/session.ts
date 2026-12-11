@@ -13,6 +13,7 @@ export function getDisplayUser(): UserProfile {
 export function continueAsAGuest(): void {
   storage.remove("accessToken");
   storage.save("profile", GUEST_PROFILE);
+  storage.save("guest", "true");
 }
 
 export function endGuestSession(): void {

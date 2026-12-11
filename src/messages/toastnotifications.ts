@@ -1,4 +1,4 @@
-type MessageType = "success" | "warning" | "error";
+type MessageType = "success" | "warning" | "error" | "info";
 
 export function toastNotification(message: string, type: MessageType): void {
   const toastContainer = document.getElementById("toast-container");
@@ -13,7 +13,7 @@ export function toastNotification(message: string, type: MessageType): void {
 
   const closeBtn = document.createElement("button");
   closeBtn.type = "button";
-  closeBtn.textContent = "X";
+  closeBtn.textContent = "✕";
   closeBtn.setAttribute("aria-label", "Dismiss notification");
   closeBtn.addEventListener("click", () => toastElement.remove());
   toastElement.append(closeBtn);

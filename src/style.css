@@ -1,12 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap");
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   body {
-    @apply text-mist-900 bg-mist-100 dark:text-mist-100 dark:bg-mist-900 font-sans;
+    @apply bg-mist-100 font-sans text-mist-900 dark:bg-mist-900 dark:text-mist-100;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-nunito;
   }
   button {
     @apply font-nunito cursor-pointer;
@@ -17,56 +23,59 @@
 }
 
 @theme {
-  --font-sans: 'Noto Sans', 'arial';
-  --font-nunito: 'Nunito', 'arial';
-  --shadow-card: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
+  --font-sans: "Noto Sans", "arial";
+  --font-nunito: "Nunito", "arial";
+  --shadow-card:
+    rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
 }
 
 @layer components {
   .btn {
-    @apply inline-flex w-fit cursor-pointer items-center justify-center self-center rounded-md bg-linear-to-r from-violet-600 to-indigo-600 text-mist-50 p-1 px-9 hover:drop-shadow-md hover:scale-101; text-shadow: 2px 2px 5px rgb(0 0 0 / 1);
+    @apply inline-flex w-fit cursor-pointer items-center justify-center self-center rounded-md bg-linear-to-r from-violet-600 to-indigo-600 p-1 px-9 text-mist-50 hover:scale-101 hover:drop-shadow-md;
+    text-shadow: 2px 2px 5px rgb(0 0 0 / 1);
   }
   .btn:disabled {
     @apply cursor-not-allowed opacity-50;
   }
   .btn-secondary {
-    @apply cursor-pointer text-current bg-transparent;
+    @apply cursor-pointer bg-transparent text-current;
   }
   .btn-secondary:hover {
     @apply underline underline-offset-2;
   }
   .tags {
-    @apply font-nunito rounded-full px-3 py-1 w-fit bg-linear-to-r from-violet-600 to-indigo-600 text-mist-50; text-shadow: 2px 2px 5px rgb(0 0 0 / 1);
+    @apply font-nunito w-fit rounded-full bg-linear-to-r from-violet-600 to-indigo-600 px-3 py-1 text-mist-50;
+    text-shadow: 2px 2px 5px rgb(0 0 0 / 1);
   }
   .input {
-    @apply rounded-md border p-1.5 border-mist-600 bg-mist-200 dark:border-mist-400 dark:bg-mist-700;
+    @apply rounded-md border border-mist-300 bg-mist-200 p-1.5 dark:border-mist-500 dark:bg-mist-700;
   }
-    .search-input {
-    @apply rounded-md border border-mist-600 bg-mist-200 dark:border-mist-400 dark:bg-mist-700;
+  .search-input {
+    @apply rounded-md border border-mist-300 bg-mist-200 dark:border-mist-500 dark:bg-mist-700;
   }
   .skip-to-main-content-link {
-    @apply left-1/2 absolute 
+    @apply absolute left-1/2;
   }
   .back-btn {
-    @apply cursor-pointer 
+    @apply cursor-pointer;
   }
   .sidebar {
-    @apply bg-mist-100 fixed inset-y-0 left-0 h-full w-64 -translate-x-full transition-transform ease-in-out z-40 dark:bg-mist-950
+    @apply fixed inset-y-0 left-0 z-40 h-full w-64 -translate-x-full bg-mist-100 transition-transform ease-in-out dark:bg-mist-950;
   }
   .sidebar.open {
-    @apply translate-x-0 
+    @apply z-60 translate-x-0;
   }
   .shadow-card {
     box-shadow: var(--shadow-card);
   }
   .text-secondary {
-    @apply text-mist-700 dark:text-mist-300
+    @apply text-mist-700 dark:text-mist-300;
   }
   .card {
-    @apply bg-white border border-mist-200 dark:bg-mist-900 dark:border-mist-800
+    @apply border border-mist-200 bg-white dark:border-mist-800 dark:bg-mist-900;
   }
   .back-btn {
-    @apply absolute top-15
+    @apply absolute top-15;
   }
   .ended {
     @apply text-red-800 dark:text-red-300;
@@ -75,30 +84,33 @@
     @apply text-sky-800 dark:text-sky-300;
   }
   .pagination-btn {
-    @apply text-mist-800 p-1.5 rounded-md w-fit bg-transparent dark:text-mist-300 cursor-pointer;
+    @apply w-fit cursor-pointer rounded-md bg-transparent p-1.5 text-mist-800 dark:text-mist-300;
   }
   .pagination-btn-disabled {
     @apply cursor-not-allowed opacity-70;
   }
   .pagination-btn-active {
-    @apply font-bold bg-mist-200 dark:bg-mist-800;
+    @apply bg-mist-200 font-bold dark:bg-mist-800;
   }
   .toast-container {
-    @apply fixed top-18 right-8 flex flex-col gap-2.5 z-1000 w-fit;
+    @apply fixed top-26 right-1 z-80 flex w-fit flex-col gap-2.5;
   }
   .toast {
-    @apply px-5 py-4 rounded-md flex justify-center items-center gap-4 opacity-100 transition ease-in-out;
+    @apply flex items-center justify-center gap-4 rounded-md px-5 py-4 opacity-100 transition ease-in-out;
   }
-  .toast.success{
-    @apply text-green-800 bg-green-200;
+  .toast.success {
+    @apply bg-green-200 text-green-800;
   }
-  .toast.error{
-    @apply text-red-800 bg-red-200;
+  .toast.error {
+    @apply bg-red-200 text-red-800;
   }
   .toast.warning {
-    @apply text-orange-800 bg-orange-200;
+    @apply bg-orange-200 text-orange-800;
+  }
+  .toast.info {
+    @apply bg-indigo-200 text-indigo-800;
   }
   .btn[aria-disabled="true"] {
-    @apply opacity-90 cursor-not-allowed pointer-events-none
+    @apply pointer-events-none cursor-not-allowed opacity-90;
   }
 }

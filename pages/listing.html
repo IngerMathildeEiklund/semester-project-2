@@ -3,13 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bidbot | Listing </title>
+    <title>Bidbot | Listing</title>
     <link rel="stylesheet" href="../src/style.css" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
-<link rel="manifest" href="/favicon/site.webmanifest">
-    <meta property="og:title" content="Bidbot.com | Bid on a listing on Bidbot.com today" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/favicon/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/favicon/favicon-16x16.png"
+    />
+    <link rel="manifest" href="/favicon/site.webmanifest" />
+    <meta
+      property="og:title"
+      content="Bidbot.com | Bid on a listing on Bidbot.com today"
+    />
     <meta
       property="og:description"
       content="Sell smarter with bidbot, get the best price for your items. Bid on a listing"
@@ -22,15 +39,15 @@
       property="og:url"
       content="https://ingermathildeeiklund.github.io/semester-project-2/"
     />
-    </head>
-  <body>
+  </head>
+  <body class="flex min-h-dvh flex-col">
     <dialog
       id="update-listing-modal"
-      class="m-auto w-full max-w-xl rounded-md p-0 backdrop:bg-black/50"
+      class="card z-40 m-auto w-full max-w-xl rounded-md p-0 backdrop:bg-black/50"
     ></dialog>
     <dialog
       id="delete-listing-modal"
-      class="m-auto w-full max-w-xl rounded-md p-0 backdrop:bg-black/50"
+      class="card z-40 m-auto w-full max-w-xl rounded-md p-0 backdrop:bg-black/50"
     ></dialog>
     <a
       class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-2 focus:underline"
@@ -41,7 +58,7 @@
     <main
       id="main"
       tabindex="-1"
-      class="container mx-auto mt-8 flex flex-col p-2"
+      class="container mx-auto mt-8 mb-6 flex flex-col p-2"
     >
       <div id="toast-container" role="status" aria-live="polite"></div>
       <button
@@ -69,10 +86,27 @@
           >
             <p
               id="ended-listing-no-bids"
-              class="mt-4 mb-4 hidden rounded-md border bg-red-200 p-4 text-red-800 "
+              class="mt-4 mb-4 hidden rounded-md border bg-red-200 p-4 text-red-800"
             >
               <b>Listing is over!</b> This listing is expired and placing bids
               is not available
+            </p>
+            <p
+              id="bids-disabled-guest"
+              class="border-blue-960 mt-2 mb-2 hidden rounded-md border bg-blue-100 p-4 text-blue-950"
+            >
+              <b>Note!</b> Only registered users can place bids on listings.
+              Click
+              <a href="/semester-project-2/pages/login.html" class="font-bold"
+                >here</a
+              >
+              to go to the login page, or
+              <a
+                href="/semester-project-2/pages/register.html"
+                class="font-bold"
+                >here</a
+              >
+              to register.
             </p>
             <table class="w-full border-collapse p-4">
               <caption class="sr-only">
@@ -103,26 +137,16 @@
               <tbody id="bids-body" class="border-2-blue-600"></tbody>
             </table>
           </div>
-          <p
-            id="bids-disabled-guest"
-            class="border-blue-960 mt-2 mb-2 hidden rounded-2xl border bg-blue-100 p-4 text-blue-950"
-          >
-            <b>Note!</b> Only registered users can place bids on listings. Click
-            <a href="/semester-project-2/pages/login.html" class="font-bold"
-              >here</a
-            >
-            to go to the login page, or
-            <a href="/semester-project-2/pages/register.html" class="font-bold"
-              >here</a
-            >
-            to register.
-          </p>
+
           <form id="add-bid-form" class="mt-auto flex flex-col gap-2 pt-4">
             <label for="add-bid-input"> Bid amount </label>
             <p id="add-bid-hint" class="text-sm">
               Enter an amount in dollars, e.g 10
             </p>
-            <p id="add-bid-error" class="text-sm text-red-800 dark:text-red-400"></p>
+            <p
+              id="add-bid-error"
+              class="text-sm text-red-800 dark:text-red-400"
+            ></p>
             <div class="flex flex-col gap-4">
               <input
                 id="add-bid-input"
@@ -141,6 +165,20 @@
         </section>
       </section>
     </main>
+    <footer
+      class="mt-auto flex h-70 flex-row justify-center border border-mist-800 bg-mist-900 p-10"
+    >
+      <div class="mt-auto flex flex-col items-center justify-center gap-2">
+        <a href="./index.html" class="flex flex-col justify-center">
+          <img
+            src="/logo/logolight.svg"
+            alt="Bidbot Home"
+            class="h-8 justify-center"
+          />
+        </a>
+        <p class="text-sm text-mist-300">© Bidbot | Established 2022</p>
+      </div>
+    </footer>
     <script type="module" src="/src/listing.ts"></script>
     <script type="module" src="/src/components/addBid.ts"></script>
     <script type="module" src="/src/components/updateListingModal.ts"></script>

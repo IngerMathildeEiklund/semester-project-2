@@ -157,7 +157,6 @@ export async function updateProfileFormModal() {
     if (errors.length > 0) {
       resetSubmit();
       showFieldErrors(errors);
-      toastNotification("Please fix the highlighted fields", "warning");
       return;
     }
 

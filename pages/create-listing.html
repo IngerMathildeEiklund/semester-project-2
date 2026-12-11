@@ -5,10 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Bidbot | Create a new listing</title>
     <link rel="stylesheet" href="../src/style.css" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
-<link rel="manifest" href="/favicon/site.webmanifest">
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/favicon/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/favicon/favicon-16x16.png"
+    />
+    <link rel="manifest" href="/favicon/site.webmanifest" />
     <meta property="og:title" content="Bidbot.com | Create a new listing" />
     <meta
       property="og:description"
@@ -23,7 +37,7 @@
       content="https://ingermathildeeiklund.github.io/semester-project-2/"
     />
   </head>
-  <body>
+  <body class="flex min-h-dvh flex-col">
     <a
       class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-2 focus:underline"
       href="#main"
@@ -33,8 +47,9 @@
     <main
       id="main"
       tabindex="-1"
-      class="container mx-auto mt-8 flex flex-col p-2"
+      class="container mx-auto mt-8 mb-6 flex flex-col p-2"
     >
+      <div id="toast-container" role="status" aria-live="polite"></div>
       <button
         type="button"
         id="back-btn"
@@ -43,112 +58,160 @@
       >
         <span aria-hidden="true">&larr;</span>Back
       </button>
-      <h1 class="mb-4 text-2xl">Create a new listing</h1>
+
       <div
         id="successful-listing"
-        class="hidden items-center justify-center rounded-2xl border border-green-800 bg-green-100 p-4 text-green-800"
+        class="mx-auto mb-4 flex hidden w-fit flex-row items-center justify-center gap-4 rounded-md border border-indigo-800 bg-indigo-100 p-4 text-indigo-800"
         aria-live="polite"
         role="status"
       >
-        <p class="text-green-900">Listing successfully created</p>
-        <a href="" class="text-green-900">
-          Click here to view the newly created listing
+        <p class="font-semibold text-indigo-900">
+          Listing successfully created!
+        </p>
+        <a href="" class="text-indigo-900">
+          Click <b>here</b> to check out your new listing!
         </a>
-      </div>
-      <form
-        id="create-listing-form"
-        class="flex flex-col gap-2 md:gap-4"
-        novalidate
-      >
-        <p id="status" role="status" class="sr-only"></p>
-        <label for="listing-title"> Title (required) </label>
-        <p id="title-hint" class="text-sm">
-          Add a descriptive title up to 160 characters
-        </p>
-        <input
-          class="input"
-          id="listing-title"
-          aria-describedby="title-error title-hint"
-          name="title"
-          type="text"
-          maxlength="160"
-          required
-        />
-        <p id="title-error" class="text-sm text-red-800 dark:text-red-400" aria-live="polite"></p>
-
-        <label for="listing-description"> Description </label>
-        <p id="description-hint" class="text-sm">
-          Add a description about what you're selling
-        </p>
-        <textarea
-          class="input"
-          id="listing-description"
-          aria-describedby="description-hint description-error"
-          maxlength="260"
-          name="description"
-          type="text"
-        ></textarea>
-        <p
-          id="description-error"
-          class="text-sm text-red-800 dark:text-red-400"
-          aria-live="polite"
-        ></p>
-
-        <label for="listing-tags">Tags</label>
-        <p id="tags-hint" class="text-sm">
-          Add tags separated with commas, eg "train, collectible"
-        </p>
-        <input
-          class="input"
-          id="listing-tags"
-          aria-describedby="tags-hint tags-error"
-          name="tags"
-          type="text"
-          maxlength="24"
-        />
-        <p id="tags-error" class="text-sm text-red-800 dark:text-red-400" aria-live="polite"></p>
-
-        <p
-          id="avatar-banner-url-hint"
-          class="mt-2 mb-2 rounded-2xl border border-sky-900 bg-sky-100 p-4 text-sky-900"
+        <svg
+          aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg"
+          width="35"
+          height="35"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="icon icon-tabler icons-tabler-outline icon-tabler-robot-user"
         >
-          <b>Hint! </b>Get an accessible image url and banner url by right
-          clicking an image and selecting "copy image address"
-        </p>
-        <div id="images-container" class="flex flex-col"></div>
-        <p id="image-status" class="sr-only" role="status"></p>
-        <button class="btn-secondary" id="add-image-btn" type="button">
-          Add image
-        </button>
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <path d="M12 2v2" />
+          <path
+            d="M8 4h8a4 4 0 0 1 4 4v1a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4v-1a4 4 0 0 1 4 -4"
+          />
+          <path d="M9 7.5v2" />
+          <path d="M15 7.5v2" />
+          <path d="M8 21h8a1 1 0 0 0 1 -1a5 3 0 0 0 -10 0a1 1 0 0 0 1 1" />
+        </svg>
+      </div>
+      <div class="card shadow-card mx-auto mb-8 w-full rounded-md p-4 md:p-8">
+        <h1 class="mb-4 text-2xl">Create a new listing</h1>
+        <form
+          id="create-listing-form"
+          class="flex flex-col gap-2 md:gap-4"
+          novalidate
+        >
+          <p id="status" role="status" class="sr-only"></p>
+          <label for="listing-title"> Title (required) </label>
+          <p id="title-hint" class="text-sm">
+            Add a descriptive title up to 160 characters
+          </p>
+          <input
+            class="input"
+            id="listing-title"
+            aria-describedby="title-error title-hint"
+            name="title"
+            type="text"
+            maxlength="160"
+            required
+          />
+          <p
+            id="title-error"
+            class="text-sm text-red-800 dark:text-red-400"
+            aria-live="polite"
+          ></p>
 
-        <label for="listing-endtime"> Expiration (required) </label>
-        <p id="endtime-hint" class="text-sm">
-          Select date and time the listing ends
-        </p>
-        <input
-          class="input"
-          type="datetime-local"
-          name="endsAt"
-          id="listing-endtime"
-          aria-describedby="endtime-error endtime-hint"
-          value=""
-          required
-        />
-        <p
-          id="endtime-error"
-          class="text-sm text-red-800 dark:text-red-400"
-          aria-live="polite"
-        ></p>
-        <p id="status" role="status" aria-live="polite" class="text-sm"></p>
+          <label for="listing-description"> Description </label>
+          <p id="description-hint" class="text-sm">
+            Add a description about what you're selling
+          </p>
+          <textarea
+            class="input"
+            id="listing-description"
+            aria-describedby="description-hint description-error"
+            maxlength="260"
+            name="description"
+            type="text"
+          ></textarea>
+          <p
+            id="description-error"
+            class="text-sm text-red-800 dark:text-red-400"
+            aria-live="polite"
+          ></p>
 
-        <div class="mt-8 flex flex-row items-center justify-center gap-4">
-          <button class="btn-secondary">
-            <a href="./index.html">Return to homepage </a>
+          <label for="listing-tags">Tags</label>
+          <p id="tags-hint" class="text-sm">
+            Add tags separated with commas, eg "train, collectible"
+          </p>
+          <input
+            class="input"
+            id="listing-tags"
+            aria-describedby="tags-hint tags-error"
+            name="tags"
+            type="text"
+            maxlength="24"
+          />
+          <p
+            id="tags-error"
+            class="text-sm text-red-800 dark:text-red-400"
+            aria-live="polite"
+          ></p>
+
+          <p
+            id="avatar-banner-url-hint"
+            class="mt-2 mb-2 rounded-md border border-sky-900 bg-sky-100 p-4 text-sky-900"
+          >
+            <b>Hint! </b>Get an accessible image url and banner url by right
+            clicking an image and selecting "copy image address"
+          </p>
+          <div id="images-container" class="flex flex-col"></div>
+          <p id="image-status" class="sr-only" role="status"></p>
+          <button class="btn-secondary" id="add-image-btn" type="button">
+            Add image
           </button>
-          <button id="create-listing-btn" class="btn">Create listing</button>
-        </div>
-      </form>
+
+          <label for="listing-endtime"> Expiration (required) </label>
+          <p id="endtime-hint" class="text-sm">
+            Select date and time the listing ends
+          </p>
+          <input
+            class="input"
+            type="datetime-local"
+            name="endsAt"
+            id="listing-endtime"
+            aria-describedby="endtime-error endtime-hint"
+            value=""
+            required
+          />
+          <p
+            id="endtime-error"
+            class="text-sm text-red-800 dark:text-red-400"
+            aria-live="polite"
+          ></p>
+          <p id="status" role="status" aria-live="polite" class="text-sm"></p>
+
+          <div class="mt-8 flex flex-row items-center justify-center gap-4">
+            <a href="./index.html" class="btn-secondary">Return to homepage </a>
+
+            <button id="create-listing-btn" class="btn">Create listing</button>
+          </div>
+        </form>
+      </div>
     </main>
+    <footer
+      class="mt-auto flex h-70 flex-row justify-center border border-mist-800 bg-mist-900 p-10"
+    >
+      <div class="mt-auto flex flex-col items-center justify-center gap-2">
+        <a href="./index.html" class="flex flex-col justify-center">
+          <img
+            src="/logo/logolight.svg"
+            alt="Bidbot Home"
+            class="h-8 justify-center"
+          />
+        </a>
+        <p class="text-sm text-mist-300">© Bidbot | Established 2022</p>
+      </div>
+    </footer>
     <script type="module" src="/src/createListing.ts"></script>
     <script type="module" src="/src/utils/backbtn.ts"></script>
   </body>

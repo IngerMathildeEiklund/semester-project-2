@@ -163,9 +163,13 @@ Prompt: My sidebar/header is being rendered twice all over the app, what is caus
 
 Changes made: Added a guard against double rendering.
 
-
 09:12.2026
 
-Prompt: How can I change the logo image depending on if the user has dark mode on or not? 
+Prompt: How can I change the logo image depending on if the user has dark mode on or not?
 
 Changes made: Added an arrowfunction that checks the value put in whether darkmode is true or not and returns the appropriate path string.
+
+11:12.2026
+
+Prompt: I want to use new Set on the listings the user has bid on so that if the id of the listings appears more than once it is ignored. how can I do that in my existing code?
+Changes made: Because of type narrowing had to also use flatMap to return the listing directly. Undefined becomes an empty array so it flattens away.

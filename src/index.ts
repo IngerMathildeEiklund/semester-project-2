@@ -5,11 +5,23 @@ import { storage } from "./storage/storage";
 import type { Listing, ListingResponse } from "./utils/types";
 import { toastNotification } from "./messages/toastnotifications";
 
-import { isGuest } from "./storage/session";
+import { getDisplayUser, isGuest } from "./storage/session";
 import { ALL_LISTINGS_URL } from "./api/constants";
 import { init } from "./components/sidebar";
 
 init();
+greetUser();
+
+function greetUser(): void {
+  if (storage.load("greeting")) {
+    const currentUser = getDisplayUser();
+    toastNotification(
+      `Welcome back ${currentUser.name}! Have a wonderful day!`,
+      "info",
+    );
+    storage.remove("greeting");
+  }
+}
 
 const createListingBTN = document.getElementById(
   "add-listing-btn",
@@ -38,7 +50,7 @@ const tagInput = document.getElementById("tag-filter") as HTMLInputElement;
 const statusSelect = document.getElementById(
   "status-filter",
 ) as HTMLSelectElement;
-const errorMSG = document.getElementById("error-msg") as HTMLParagraphElement;
+const errorMSG = document.getElementById("error-msg") as HTMLUListElement;
 
 let tagTimer: number | undefined;
 let searchTimer: number | undefined;

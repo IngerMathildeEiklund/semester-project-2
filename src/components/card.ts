@@ -7,8 +7,7 @@ import {
 import { editListingFormPopUp } from "./updateListingModal";
 import { buildDeleteListingModal } from "./deleteListing";
 
-export const NO_IMAGE =
-  `${import.meta.env.BASE_URL}src/assets/io-images-photo-1103595_640.png`;
+export const NO_IMAGE: string = `${import.meta.env.BASE_URL}io-images-photo-1103595_640.png`;
 
 export function formatCurrency(amount: number | string): string {
   const CURRENCY = "$";
@@ -25,7 +24,7 @@ type MediaItem = { url?: string | null; alt?: string | null };
 function createImageGallery(
   media: MediaItem[],
   title: string,
-  heightClass = "h-100",
+  heightClasses: string[] = ["h-50", "md:h-96", "lg:h-200"],
 ): HTMLElement {
   const images: MediaItem[] =
     media.length > 0 ? media : [{ url: NO_IMAGE, alt: "" }];
@@ -35,7 +34,7 @@ function createImageGallery(
   galleryContainer.classList.add("relative");
 
   const img = document.createElement("img");
-  img.classList.add("w-full", heightClass, "object-cover", "rounded-2xl");
+  img.classList.add("w-full", ...heightClasses, "object-cover", "rounded-md");
   img.onerror = () => {
     img.onerror = null;
     img.src = NO_IMAGE;
@@ -57,6 +56,7 @@ function createImageGallery(
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = label;
+    button.classList.add("font-sm");
     button.setAttribute(
       "aria-label",
       step < 0 ? "Previous image" : "Next image",
@@ -86,8 +86,8 @@ function createImageGallery(
 
   if (images.length > 1) {
     galleryContainer.append(
-      createGalleryButton(`<`, -1),
-      createGalleryButton(`>`, 1),
+      createGalleryButton(`Prev`, -1),
+      createGalleryButton(`Next`, 1),
     );
   }
   show(0);
@@ -102,7 +102,7 @@ function getPriceText(bidList: Bid[] | undefined, hasEnded: boolean): string {
   const highestBid = Math.max(...bidList.map((bid) => Number(bid.amount)));
   return hasEnded
     ? `Sold for ${formatCurrency(highestBid)}`
-    : `Current price: ${formatCurrency(highestBid)}`;
+    : `${formatCurrency(highestBid)}`;
 }
 
 export function createBidList(
@@ -153,7 +153,12 @@ export function createSellerInfo(seller: SellerProfile): HTMLElement {
 
   const sellerAvatar = document.createElement("img");
   sellerAvatar.classList.add("w-10", "h-10", "rounded-full", "object-cover");
-  sellerAvatar.src = seller.avatar?.url ?? NO_IMAGE;
+  sellerAvatar.src = seller.avatar?.url ?? "";
+  sellerAvatar.onerror = () => {
+    sellerAvatar.onerror = null;
+    sellerAvatar.src = NO_IMAGE;
+  };
+
   sellerAvatar.alt = "";
   sellerWrapper.addEventListener("click", async () => {
     window.location.href = `${import.meta.env.BASE_URL}pages/profile.html?name=${encodeURIComponent(seller.name)}`;
@@ -322,14 +327,12 @@ export function createCard(
     title.textContent = listing.title;
     desc.classList.remove("break-words", "line-clamp-1");
     const tagContainer = document.createElement("div");
-    tagContainer.classList.add("flex", "flex-row", "gap-2", 'flex-wrap');
+    tagContainer.classList.add("flex", "flex-row", "gap-2", "flex-wrap");
 
     listing.tags.forEach((tag) => {
       const tagElement = document.createElement("span");
       tagElement.textContent = `# ${tag}`;
-      tagElement.classList.add(
-        'tags'
-      );
+      tagElement.classList.add("tags");
       tagContainer.appendChild(tagElement);
     });
 
