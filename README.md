@@ -43,14 +43,17 @@ Bidbot is an auction application for creating your own listings, placing bids an
 git clone https://github.com/IngerMathildeEiklund/semester-project-2.git
 cd semester-project-2
 ```
+
 2. Install dependencies
 ```bash
 npm install
 ```
+
 3. Configure env. examples
 ```bash
 cp .env.example .env
 ```
+
 Example env
 ```bash
 VITE_API_KEY="api key"
