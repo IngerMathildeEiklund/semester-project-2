@@ -2,6 +2,8 @@
 
 Bidbot is an auction application for creating your own listings, placing bids and browse a broad array of listings. Bidbot is fully accessible, responsive and provides dark mode / light mode.
 
+[Bidbot Live demo](https://ingermathildeeiklund.github.io/semester-project-2/pages/login.html)
+
 | Light mode                                                                                                                                                 | Dark mode                                                                                                                                                  |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | <img width="437" height="953" alt="Skjermbilde 2026-12-11 133524" src="https://github.com/user-attachments/assets/6676a7fd-ce17-416f-8f9d-e0c28b9c2d89" /> | <img width="438" height="955" alt="Skjermbilde 2026-12-11 133537" src="https://github.com/user-attachments/assets/bbe0a625-86d9-4d6e-b991-b84b404c4a03" /> |
