@@ -248,6 +248,7 @@ const loadWonListings = profileName
 const profileContainer = document.getElementById(
   "profile-container",
 ) as HTMLElement;
+profileContainer.setAttribute('aria-label', 'View profile information');
 
 export async function getOneProfile(
   container: HTMLElement | null = profileContainer,
