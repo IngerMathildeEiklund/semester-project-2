@@ -179,7 +179,7 @@ registrationForm?.addEventListener("submit", async (event) => {
   try {
     await registerUser(formData);
     storage.save("successfulRegister", "1");
-    window.location.href = `${import.meta.env.BASE_URL}pages/login.html`
+    window.location.href = `${import.meta.env.BASE_URL}pages/login.html`;
   } catch (error) {
     if (error instanceof ApiError) {
       switch (error.status) {

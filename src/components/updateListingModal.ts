@@ -123,7 +123,6 @@ export async function editListingFormPopUp() {
     if (errors.length > 0) {
       resetSubmit();
       showFieldErrors(errors);
-      toastNotification("Please fix the highlighted fields", "warning");
       return;
     }
     submitBTN.disabled = true;
@@ -144,14 +143,13 @@ export async function editListingFormPopUp() {
   cancelBTN?.addEventListener("click", () => {
     modal.close();
   });
-
   modal.showModal();
 }
 
 function buildEditListingForm(listing: Listing) {
   return `
     
-        <form id="update-listing-form" class="flex flex-col m-auto gap-2 p-4 dark:bg-mist-900 dark:text-mist-300" novalidate>
+        <form id="update-listing-form" class="flex flex-col gap-4 p-4 rounded-md dark:bg-mist-900 dark:text-mist-300" novalidate>
         <p class="text-2xl mb-4">Update listing</p>
         <label for="listing-title">Title</label>
         <p id="title-hint" class="text-sm">Add a descriptive title up to 160 characters </p>

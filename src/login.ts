@@ -82,6 +82,7 @@ loginForm?.addEventListener("submit", async (event) => {
 
   try {
     await loginUser(credentials);
+    storage.save("greeting", "true");
     window.location.href = `${import.meta.env.BASE_URL}index.html`;
   } catch (error) {
     const message = getErrorMessage(error);

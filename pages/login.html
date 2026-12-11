@@ -5,10 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Bidbot | Login</title>
     <link rel="stylesheet" href="../src/style.css" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
-<link rel="manifest" href="/favicon/site.webmanifest">
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/favicon/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="/favicon/favicon-16x16.png"
+    />
+    <link rel="manifest" href="/favicon/site.webmanifest" />
     <meta property="og:title" content="Bidbot.com | Login to your account" />
     <meta
       property="og:description"
@@ -22,28 +36,32 @@
       property="og:url"
       content="https://ingermathildeeiklund.github.io/semester-project-2/"
     />
-    </head>
-  <body>
+  </head>
+  <body class="flex min-h-dvh flex-col">
     <a
       class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-2 focus:underline"
       href="#main"
     >
       Skip to content</a
     >
+    <header class="mb-6 flex flex-row justify-center p-4">
+      <img src="/logo/logodark.svg" alt="" class="h-10" />
+    </header>
     <main
       id="main"
       tabindex="-1"
       class="container mx-auto mt-8 flex flex-col p-2"
     >
       <div id="toast-container" role="status" aria-live="polite"></div>
-
-      <h1 class="mb-4 text-center text-3xl font-bold md:mb-9">Login</h1>
-      <section id="login-section">
-        <form
-          id="login-form"
-          class="flex flex-col justify-center gap-6 p-4 md:gap-16 md:p-9"
-        >
-          <div class="flex w-full flex-col gap-2 self-center md:w-96">
+      <div
+        class="card shadow-card mb-8 max-w-4xl rounded-md p-4 md:mx-auto md:p-8"
+      >
+        <h1 class="mb-4 text-left text-3xl font-bold md:mb-9">Login</h1>
+        <section id="login-section">
+          <form
+            id="login-form"
+            class="flex flex-col justify-center gap-6 md:gap-8"
+          >
             <label for="login-email-input"> Email address </label>
 
             <input
@@ -55,8 +73,7 @@
               required
             />
             <p id="login-error" class="text-red-800 dark:text-red-400"></p>
-          </div>
-          <div class="flex w-full flex-col gap-2 self-center md:w-96">
+
             <label for="login-password-input"> Password </label>
             <input
               id="login-password-input"
@@ -66,22 +83,41 @@
               type="password"
               required
             />
+
+            <button id="login-button" class="btn mb-4" type="submit">
+              Login
+            </button>
+          </form>
+          <p class="mb-4 text-center">Don't have an account?</p>
+          <div
+            class="flex flex-col items-center justify-center gap-8 lg:flex-row"
+          >
+            <button type="button" class="btn">
+              <a href="/semester-project-2/pages/register.html">
+                Register an account
+              </a>
+            </button>
+            <button type="button" id="continue-as-guest-btn" class="btn">
+              Continue as a guest
+            </button>
           </div>
-          <button id="login-button" class="btn" type="submit">Login</button>
-        </form>
-        <p class="mb-4 text-center">Don't have an account?</p>
-        <div class="flex flex-col lg:flex-row items-center justify-center gap-4">
-          <button type="button" class="btn">
-            <a href="/semester-project-2/pages/register.html">
-              Register an account
-            </a>
-          </button>
-          <button type="button" id="continue-as-guest-btn" class="btn">
-            Continue as a guest
-          </button>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
+    <footer
+      class="mt-auto flex h-70 flex-row justify-center border border-mist-800 bg-mist-900 p-10"
+    >
+      <div class="mt-auto flex flex-col items-center justify-center gap-2">
+        <a href="./index.html" class="flex flex-col justify-center">
+          <img
+            src="/logo/logolight.svg"
+            alt="Bidbot Home"
+            class="h-8 justify-center"
+          />
+        </a>
+        <p class="text-sm text-mist-300">© Bidbot | Established 2022</p>
+      </div>
+    </footer>
     <script type="module" src="/src/login.ts"></script>
     <script type="module" src="/src/utils/backbtn.ts"></script>
   </body>

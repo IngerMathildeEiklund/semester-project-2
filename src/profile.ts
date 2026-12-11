@@ -79,19 +79,26 @@ export async function fetchAllListingsUserHasBidOn({
   if (!response?.data) {
     throw new Error("Failed to get listings");
   }
+  const seen = new Set<string | number>();
+  const uniqueListings = response.data
+    .flatMap((bid) => (bid.listing ? [bid.listing] : []))
+    .filter((listing) => {
+      if (!listing || seen.has(listing.id)) return false;
+      seen.add(listing.id);
+      return true;
+    });
+
   const listings = await Promise.all(
-    response.data
-      .filter((bid) => bid.listing)
-      .map(async (bid) => {
-        try {
-          const single = await get<OneListingResponse>(
-            `${ALL_LISTINGS_URL}/${bid.listing!.id}?bids=true`,
-          );
-          return single?.data ?? bid.listing!;
-        } catch {
-          return bid.listing!;
-        }
-      }),
+    uniqueListings.map(async (listing) => {
+      try {
+        const single = await get<OneListingResponse>(
+          `${ALL_LISTINGS_URL}/${listing.id}?bids=true`,
+        );
+        return single?.data ?? listing;
+      } catch {
+        return listing;
+      }
+    }),
   );
   return { data: listings, meta: response.meta };
 }
@@ -275,6 +282,13 @@ export function renderOneProfile(profile: OneProfile): HTMLElement {
   const currentUser = getLoggedInUser();
   if (currentUser && currentUser.name === profile.name) {
     const editProfileBTN = document.createElement("button");
+    editProfileBTN.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-user-edit">
+	<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+	<path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+	<path d="M6 21v-2a4 4 0 0 1 4 -4h3.5" />
+	<path d="M18.42 15.61a2.1 2.1 0 0 1 2.97 2.97l-3.39 3.42h-3v-3l3.42 -3.39" />
+</svg> Edit profile`;
+    editProfileBTN.classList.add("flex", "flex-row", "items-center", "gap-2");
     editProfileBTN.addEventListener("click", () => {
       updateProfileFormModal();
     });
@@ -284,10 +298,16 @@ export function renderOneProfile(profile: OneProfile): HTMLElement {
     });
     editProfileBTN.id = "edit-profile-btn";
     logOutBTN.id = "logout-btn";
-    editProfileBTN.textContent = "Edit profile";
-    logOutBTN.textContent = "Logout";
+    logOutBTN.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-logout">
+	<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+	<path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" />
+	<path d="M9 12h12l-3 -3" />
+	<path d="M18 15l3 -3" />
+</svg> Logout`;
+    logOutBTN.classList.add("flex", "flex-row", "items-center", "gap-2");
     editProfileBTN.classList.add("btn");
     logOutBTN.classList.add("btn");
+    bio.classList.add("line-clamp-2", "break-words");
     detailsWrapper.append(username, bio, credits, editProfileBTN, logOutBTN);
   } else {
     detailsWrapper.append(username, bio);
@@ -322,7 +342,13 @@ export function renderOneProfile(profile: OneProfile): HTMLElement {
     "justify-center",
   );
   bannerAvatarWrapper.classList.add("relative", "w-full", "h-64");
-  banner.classList.add("w-full", "object-cover", "h-64", "rounded-2xl");
+  banner.classList.add(
+    "w-full",
+    "object-cover",
+    "h-64",
+    "rounded-t-md",
+    "drop-shadow",
+  );
   avatar.classList.add(
     "absolute",
     "left-1/2",
