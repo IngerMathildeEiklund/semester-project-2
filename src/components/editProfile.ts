@@ -19,6 +19,7 @@ import {
   clearFieldErrors,
 } from "../utils/helpers";
 import { ALL_PROFILES_URL } from "../api/constants";
+import { loadingSpinner, removeLoadingSpinner } from "../utils/loadingspinner";
 
 export async function updateProfile(
   name: string,
@@ -172,13 +173,15 @@ export async function updateProfileFormModal() {
 
     submitBTN.textContent = "Please wait...";
     statusText.textContent = "Updating your profile...";
-
+    loadingSpinner();
     try {
       await updateProfile(profile.name, updatedFormData);
+      removeLoadingSpinner();
       toastNotification("Profile successfully updated", "success");
       modal.close();
       await reRenderProfilePage();
     } catch (error) {
+      removeLoadingSpinner();
       toastNotification(getErrorMessage(error), "error");
     } finally {
       resetSubmit();

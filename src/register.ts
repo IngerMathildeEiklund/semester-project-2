@@ -12,6 +12,7 @@ import type {
   FieldError,
   RegisterFormElements,
 } from "./utils/types";
+import { loadingSpinner, removeLoadingSpinner } from "./utils/loadingspinner";
 
 const registrationForm = document.getElementById(
   "registration-form",
@@ -175,13 +176,15 @@ registrationForm?.addEventListener("submit", async (event) => {
 
   submitBTN.textContent = "Please wait...";
   statusText.textContent = "Creating your account...";
-
+  loadingSpinner();
   try {
     await registerUser(formData);
+    removeLoadingSpinner();
     storage.save("successfulRegister", "1");
     window.location.href = `${import.meta.env.BASE_URL}pages/login.html`;
   } catch (error) {
     if (error instanceof ApiError) {
+      removeLoadingSpinner();
       switch (error.status) {
         case 409:
           toastNotification("Credentials already in use.", "warning");
@@ -206,8 +209,10 @@ registrationForm?.addEventListener("submit", async (event) => {
           toastNotification("Please try again later.", "error");
       }
     } else if (error instanceof Error) {
+      removeLoadingSpinner();
       toastNotification(error.message, "error");
     } else {
+      removeLoadingSpinner();
       toastNotification(getErrorMessage(error), "error");
     }
   } finally {

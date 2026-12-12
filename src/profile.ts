@@ -19,6 +19,7 @@ import { updateProfileFormModal } from "./components/editProfile";
 import { isGuest } from "./storage/session";
 import { storage } from "./storage/storage";
 import { init } from "./components/sidebar";
+import { loadingSpinner, removeLoadingSpinner } from "./utils/loadingspinner";
 
 init();
 redirectToLogin();
@@ -136,11 +137,13 @@ function createPaginatedList({
     next.disabled = true;
     container.setAttribute("aria-busy", "true");
     status.textContent = `${label}: loading...`;
+    loadingSpinner();
     try {
       const response = await fetchPage(page);
       meta = response.meta;
 
       container.replaceChildren();
+      removeLoadingSpinner();
 
       if (response.data.length === 0) {
         const errorMSG = document.createElement("li");
@@ -167,6 +170,7 @@ function createPaginatedList({
       }
       status.textContent = `${label}: page ${meta.currentPage} of ${meta.pageCount}`;
     } catch (error) {
+      removeLoadingSpinner();
       status.textContent = "";
       toastNotification(getErrorMessage(error), "error");
     } finally {
@@ -259,6 +263,7 @@ export async function getOneProfile(
   const name = getNameByParams() ?? getLoggedInUser()?.name;
 
   if (!name) return;
+  loadingSpinner();
   try {
     const response = await fetchProfileByName(name);
     container.append(renderOneProfile(response.data));
@@ -266,7 +271,9 @@ export async function getOneProfile(
     loadOwnListings?.(1);
     loadBidOnListings?.(1);
     loadWonListings?.(1);
+    removeLoadingSpinner();
   } catch (error) {
+    removeLoadingSpinner();
     toastNotification(getErrorMessage(error), "error");
   }
 }

@@ -8,6 +8,7 @@ import { toastNotification } from "./messages/toastnotifications";
 import { getDisplayUser, isGuest } from "./storage/session";
 import { ALL_LISTINGS_URL } from "./api/constants";
 import { init } from "./components/sidebar";
+import { loadingSpinner, removeLoadingSpinner } from "./utils/loadingspinner";
 
 init();
 greetUser();
@@ -136,6 +137,7 @@ if (searchFilterForm) {
   });
 }
 async function getAllListings(): Promise<boolean> {
+  loadingSpinner();
   try {
     const response = await fetchAllListings({
       q: state.q || undefined,
@@ -145,13 +147,14 @@ async function getAllListings(): Promise<boolean> {
       sort: state.sort,
       sortOrder: state.sortOrder,
     });
-
+    removeLoadingSpinner();
     renderListings(response.data, listingsContainer);
     updateTags(response.data);
     updatePagination(response.meta);
     errorMSG.textContent = "";
     return true;
   } catch {
+    removeLoadingSpinner();
     if (errorMSG) {
       errorMSG.textContent = `Could not get listings, please try again later`;
     }
