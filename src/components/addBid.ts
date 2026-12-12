@@ -6,6 +6,10 @@ import { reRenderOneListing } from "../listing.ts";
 import { getIdByParams } from "../utils/helpers.ts";
 import { isGuest } from "../storage/session.ts";
 import { ALL_LISTINGS_URL } from "../api/constants.ts";
+import {
+  loadingSpinner,
+  removeLoadingSpinner,
+} from "../utils/loadingspinner.ts";
 
 export async function addBid(amount: number, id: string): Promise<BidResponse> {
   const bidBody: BidAmount = { amount };
@@ -49,7 +53,7 @@ addBidForm?.addEventListener("submit", async (event) => {
 
   if (addBidBTN.getAttribute("aria-disabled") === "true") return;
   addBidBTN.setAttribute("aria-disabled", "true");
-
+  loadingSpinner();
   try {
     const id = getIdByParams();
     if (!id) {
@@ -58,10 +62,11 @@ addBidForm?.addEventListener("submit", async (event) => {
     }
     await addBid(amount, id);
     reRenderOneListing();
-
+    removeLoadingSpinner();
     addBidForm.reset();
     toastNotification("Bid successfully placed.", "success");
   } catch (error) {
+    removeLoadingSpinner();
     toastNotification(getErrorMessage(error), "error");
   } finally {
     addBidBTN.removeAttribute("aria-disabled");

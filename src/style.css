@@ -110,6 +110,9 @@
   .toast.info {
     @apply bg-indigo-200 text-indigo-800;
   }
+  .spinner {
+    @apply h-12.5 w-12.5 animate-spin rounded-full border-4 border-indigo-800 border-l-transparent dark:border-indigo-500;
+  }
   .btn[aria-disabled="true"] {
     @apply pointer-events-none cursor-not-allowed opacity-90;
   }

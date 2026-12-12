@@ -17,6 +17,7 @@ import { fetchOneListing, reRenderOneListing } from "../listing";
 import { toastNotification } from "../messages/toastnotifications";
 import { getErrorMessage } from "../error/apiError";
 import { setupImageFields, collectListingMedia } from "../utils/imageFields";
+import { loadingSpinner, removeLoadingSpinner } from "../utils/loadingspinner";
 
 export async function editListing(
   listingId: string,
@@ -127,13 +128,16 @@ export async function editListingFormPopUp() {
     }
     submitBTN.disabled = true;
     submitBTN.setAttribute("aria-busy", "true");
+    loadingSpinner();
     try {
       await editListing(listing.id, updatedFormData);
+      removeLoadingSpinner();
       submitBTN.textContent = "Saving changes...";
       reRenderOneListing();
       toastNotification("Listing successfully updated", "success");
       modal.close();
     } catch (error) {
+      removeLoadingSpinner();
       toastNotification(getErrorMessage(error), "error");
     } finally {
       resetSubmit();

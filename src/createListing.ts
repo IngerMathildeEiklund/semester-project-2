@@ -16,6 +16,7 @@ import {
   validateImageFields,
 } from "./utils/helpers";
 import { init } from "./components/sidebar";
+import { loadingSpinner, removeLoadingSpinner } from "./utils/loadingspinner";
 
 init();
 
@@ -123,6 +124,7 @@ createListingForm?.addEventListener("submit", async (event) => {
   }
   submitFormBTN.disabled = true;
   createListingForm.setAttribute("aria-busy", "true");
+  loadingSpinner();
   try {
     const response = await createNewListing(
       formData.title,
@@ -131,6 +133,7 @@ createListingForm?.addEventListener("submit", async (event) => {
       formData.tags,
       formData.media,
     );
+    removeLoadingSpinner();
     submitFormBTN.textContent = "Creating listing...";
     successDiv.classList.remove("hidden");
     createListingForm.reset();
@@ -138,8 +141,10 @@ createListingForm?.addEventListener("submit", async (event) => {
     successLink.href = `${import.meta.env.BASE_URL}pages/listing.html?id=${response.data.id}`;
     successDiv.focus();
   } catch (error) {
+    removeLoadingSpinner();
     toastNotification(getErrorMessage(error), "error");
   } finally {
     resetSubmit();
+    scrollTo({ top: 0 });
   }
 });

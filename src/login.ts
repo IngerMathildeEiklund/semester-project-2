@@ -4,6 +4,7 @@ import { toastNotification } from "./messages/toastnotifications";
 import { storage } from "./storage/storage";
 import type { LoginFormElements } from "./utils/types";
 import { continueAsAGuest } from "./storage/session";
+import { loadingSpinner, removeLoadingSpinner } from "./utils/loadingspinner";
 
 const loginError = document.getElementById(
   "login-error",
@@ -79,12 +80,14 @@ loginForm?.addEventListener("submit", async (event) => {
     email: elements.email.value.trim().toLowerCase(),
     password: elements.password.value,
   };
-
+  loadingSpinner();
   try {
     await loginUser(credentials);
     storage.save("greeting", "true");
+    removeLoadingSpinner();
     window.location.href = `${import.meta.env.BASE_URL}index.html`;
   } catch (error) {
+    removeLoadingSpinner();
     const message = getErrorMessage(error);
     toastNotification(message, "error");
     showLoginError(message);

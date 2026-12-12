@@ -5,6 +5,9 @@ import { createCard } from "./components/card";
 import { getIdByParams } from "./utils/helpers";
 import { isGuest } from "./storage/session";
 import { init } from "./components/sidebar";
+import { loadingSpinner, removeLoadingSpinner } from "./utils/loadingspinner";
+import { toastNotification } from "./messages/toastnotifications";
+import { getErrorMessage } from "./error/apiError";
 
 init();
 
@@ -52,9 +55,15 @@ function renderOneListing(
 async function getOneListing(): Promise<void> {
   const id = getIdByParams();
   if (!id) return;
-
-  const response = await fetchOneListing(id);
-  renderOneListing(response, oneListingContainer);
+  loadingSpinner();
+  try {
+    const response = await fetchOneListing(id);
+    renderOneListing(response, oneListingContainer);
+    removeLoadingSpinner();
+  } catch (error) {
+    removeLoadingSpinner();
+    toastNotification(getErrorMessage(error), "error");
+  }
 }
 
 export async function reRenderOneListing(): Promise<void> {
